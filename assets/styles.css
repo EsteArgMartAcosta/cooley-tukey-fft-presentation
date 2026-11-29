@@ -88,3 +88,181 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* ───────────────────────────────────────────────────────────────────────
+   SCENE 02 / THE DFT — cinematic mathematics, not a static slide
+   ─────────────────────────────────────────────────────────────────────── */
+.scene-frequency {
+  overflow: hidden;
+  isolation: isolate;
+  background: #f5f3ed;
+}
+.frequency-ambient {
+  position: absolute; inset: 0; pointer-events: none; opacity: .8;
+  background:
+    radial-gradient(ellipse 44% 48% at 53% 56%,rgba(161,190,171,.15),transparent 78%),
+    radial-gradient(ellipse 31% 37% at 90% 55%,rgba(198,163,124,.105),transparent 75%),
+    linear-gradient(90deg,rgba(255,255,255,.18),transparent 65%);
+}
+.frequency-header { position: absolute; z-index: 3; top: clamp(29px,5.7vh,68px); left: var(--page-gutter); right: var(--page-gutter); }
+.frequency-kicker {
+  display: flex; align-items: center; gap: 13px; margin: 0 0 clamp(18px,2.2vh,25px);
+  color: #728276; font: 600 10px/1.4 var(--ui); letter-spacing: .185em;
+}
+.frequency-kicker-mark { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; transform: rotate(45deg); background: #ae7b5e; }
+.frequency-title {
+  margin: 0; color: #21372b; font: 400 clamp(49px,6.25vw,101px)/1.03 var(--display);
+  letter-spacing: -.063em; text-wrap: nowrap;
+  animation: title-enter .8s cubic-bezier(.22,.8,.29,1) both;
+}
+.frequency-title em { font-weight: 400; color: #a46c4f; font-style: italic; }
+.frequency-header-meta {
+  display: flex; align-items: center; gap: 17px; margin-top: 17px;
+  color: #76867a; font: 600 10px/1.3 var(--ui); letter-spacing: .15em;
+}
+.frequency-header-meta i { font: italic 15px/1 var(--display); letter-spacing: 0; }
+.frequency-header-meta sub { font-size: 8px; letter-spacing: 0; }
+.frequency-meta-divider { display: block; width: 3px; height: 3px; border-radius: 50%; background: #b5aca0; }
+.dft-stage { position: absolute; z-index: 2; top: 29%; left: 0; width: 100%; height: 50%; }
+#dft-canvas { width: 100%; height: 100%; display: block; touch-action: manipulation; }
+.dft-frequency-picker {
+  position: absolute; z-index: 4; right: 5.2%; bottom: 0; display: flex; align-items: center; gap: 7px;
+  opacity: 0; transform: translateY(9px); pointer-events: none;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.scene-frequency[data-step="3"] .dft-frequency-picker { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.frequency-picker-label { margin-right: 11px; color: #859187; font: 600 9px/1.5 var(--ui); letter-spacing: .14em; }
+.dft-frequency-picker button {
+  border: 1px solid #bec9be; border-radius: 99px; background: rgba(255,255,255,.30);
+  color: #68776c; padding: 9px 13px; font: 600 12px/1 var(--ui); font-variant-numeric: tabular-nums;
+  cursor: pointer; transition: background .22s, color .22s, border-color .22s, transform .22s;
+}
+.dft-frequency-picker button span { font: 400 10px/1 var(--ui); }
+.dft-frequency-picker button:hover { background: #fff; transform: translateY(-2px); }
+.dft-frequency-picker button:focus-visible { outline: 2px solid #aa7454; outline-offset: 3px; }
+.dft-frequency-picker button.is-active { color: #f5f3ed; border-color: #3d7459; background: #3d7459; }
+.frequency-bottom {
+  position: absolute; z-index: 3; left: var(--page-gutter); right: var(--page-gutter); bottom: clamp(74px,8.7vh,94px);
+  display: grid; grid-template-columns: minmax(270px,1fr) minmax(410px,1.25fr); gap: clamp(24px,6vw,100px); align-items: end;
+}
+.frequency-story { display: flex; gap: 17px; min-width: 0; align-items: flex-start; }
+.frequency-story-count { font: 400 31px/1 var(--display); color: #c19a81; font-variant-numeric: tabular-nums; padding-top: 4px; }
+.frequency-story-copy { border-left: 1px solid #c7cec5; padding-left: 20px; }
+.frequency-story h3 { margin: 0 0 8px; color: #2b4034; font: 400 clamp(22px,2.4vw,33px)/1.1 var(--display); letter-spacing: -.022em; }
+.frequency-story p { margin: 0; max-width: 365px; color: #758278; font: 400 13px/1.55 var(--ui); }
+.dft-equation-shell {
+  justify-self: end; text-align: right; color: #263d31;
+  opacity: 0; transform: translateY(13px); visibility: hidden;
+  transition: opacity .5s, transform .5s, visibility .5s;
+}
+.scene-frequency[data-step="2"] .dft-equation-shell,
+.scene-frequency[data-step="3"] .dft-equation-shell { opacity: 1; transform: none; visibility: visible; }
+.dft-equation-eyebrow { margin-bottom: 4px; color: #a1745b; font: 600 10px/1.2 var(--ui); letter-spacing: .16em; }
+
+.dft-math {
+  display: flex; justify-content: flex-end; align-items: center; gap: 11px;
+  height: 63px; white-space: nowrap; color: #263d31;
+  font: italic 400 clamp(27px,2.75vw,39px)/1 var(--display);
+}
+.dft-math-variable sub { font-size: .55em; vertical-align: -.25em; }
+.dft-math-equals { font-style: normal; padding: 0 2px; }
+.dft-math-sum { display: grid; grid-template-rows: 12px 31px 12px; align-items: center; justify-items: center; margin: 0 2px; }
+.dft-math-upper,.dft-math-lower { font: italic 400 13px/1 var(--display); }
+.dft-math-sigma { font: normal 400 45px/1 var(--display); }
+.dft-math-exp { display: inline-flex; align-items: flex-start; }
+.dft-math-exp sup { display: inline-flex; align-items: flex-start; font-size: .45em; vertical-align: super; font-style: normal; transform: translateY(-.32em); line-height: 1; }
+.dft-exp-fraction { display: inline-flex; flex-direction: column; text-align: center; font-size: 1em; font-style: italic; line-height: 1.12; }
+.dft-exp-fraction span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px 2px; }
+.dft-exp-fraction span:last-child { padding-top: 2px; }
+
+.dft-equation-outcome { margin: 10px 0 0; color: #77867c; font: 400 12px/1.2 var(--ui); letter-spacing: .015em; }
+.dft-equation-outcome strong { font-weight: 600; color: #ac7155; font-variant-numeric: tabular-nums; }
+.frequency-metric-rule { display: inline-block; height: 13px; width: 1px; vertical-align: middle; margin: 0 14px; background: #c5cfc3; }
+.dft-stage-footer {
+  position: absolute; z-index: 3; bottom: clamp(44px,5.4vh,65px); left: var(--page-gutter); right: var(--page-gutter);
+  display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+}
+.dft-navigation-hint { color: #7f9684; font: 500 12px/1.4 var(--ui); letter-spacing: .06em; }
+.dft-navigation-hint span { padding-left: 7px; color: #9da79d; font-size: 9px; letter-spacing: .15em; }
+.dft-step-progress { display: flex; gap: 7px; }
+.dft-step-progress span { width: 26px; height: 2px; background: #d5dcd2; transition: background .45s ease, width .45s ease; }
+.dft-step-progress span.is-current { width: 34px; background: #4d876a; }
+@media (max-width: 1120px) and (min-width: 761px) {
+  .frequency-title { font-size: clamp(44px,6.2vw,76px); }
+  .frequency-bottom { grid-template-columns: 1fr 1.1fr; gap: 30px; }
+  .dft-math { font-size: 28px; }
+  .dft-frequency-picker { right: 4.5%; }
+  .frequency-picker-label { display: none; }
+  .frequency-story p { font-size: 12px; max-width: 310px; }
+}
+@media (max-height: 740px) and (min-width: 761px) {
+  .frequency-header { top: 4%; }
+  .frequency-title { font-size: clamp(40px,5.8vw,73px); }
+  .frequency-kicker { margin-bottom: 12px; }
+  .frequency-header-meta { margin-top: 8px; }
+  .dft-stage { top: 29%; height: 51%; }
+  .frequency-bottom { bottom: 10%; }
+  .dft-stage-footer { bottom: 5.8%; }
+  .frequency-story p { font-size: 11px; }
+  .frequency-story h3 { font-size: 23px; }
+  .dft-math { font-size: 26px; }
+}
+@media (max-width: 760px) {
+  .frequency-header { top: 5.3%; }
+  .frequency-kicker { font-size: 9px; margin-bottom: 21px; letter-spacing: .13em; }
+  .frequency-title { text-wrap: wrap; font-size: clamp(43px,9.8vw,68px); max-width: 540px; line-height: 1.02; }
+  .frequency-title em { white-space: nowrap; }
+  .frequency-header-meta { margin-top: 18px; flex-wrap: wrap; font-size: 9px; gap: 10px; }
+  .dft-stage { top: 28%; height: 43%; }
+  .dft-frequency-picker { bottom: -38px; right: var(--page-gutter); gap: 5px; }
+  .frequency-picker-label { display: none; }
+  .dft-frequency-picker button { padding: 7px 11px; font-size: 11px; }
+  .frequency-bottom { display: block; left: var(--page-gutter); right: var(--page-gutter); bottom: 13%; }
+  .frequency-story { gap: 12px; }
+  .frequency-story-count { font-size: 26px; }
+  .frequency-story-copy { padding-left: 14px; }
+  .frequency-story h3 { font-size: 24px; margin-bottom: 4px; }
+  .frequency-story p { font-size: 12px; max-width: 320px; }
+  .dft-equation-shell { position: absolute; right: 0; bottom: calc(100% + 15px); width: 100%; }
+  .dft-equation-eyebrow { display: none; }
+  .dft-math { font-size: clamp(22px,5.3vw,28px); height: 48px; gap: 7px; }
+  .dft-math-sum { grid-template-rows: 9px 23px 9px; }
+  .dft-math-sigma { font-size: 32px; }
+  .dft-math-upper,.dft-math-lower { font-size: 10px; }
+  .dft-equation-outcome { margin: 5px 0 0; font-size: 11px; }
+  .dft-stage-footer { bottom: 7.8%; }
+  .dft-navigation-hint { font-size: 10px; }
+  .dft-navigation-hint span { display: none; }
+  .dft-step-progress span { width: 16px; }
+  .dft-step-progress span.is-current { width: 24px; }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .frequency-header { top: 4%; }
+  .frequency-kicker { margin-bottom: 12px; }
+  .frequency-title { font-size: clamp(36px,8.8vw,55px); }
+  .frequency-header-meta { margin-top: 8px; }
+  .dft-stage { top: 26%; height: 41%; }
+  .frequency-bottom { bottom: 14%; }
+  .dft-equation-shell { bottom: calc(100% + 5px); }
+  .dft-math { font-size: 21px; height: 44px; gap: 6px; }
+  .frequency-story h3 { font-size: 22px; }
+  .frequency-story p { font-size: 11px; }
+  .dft-frequency-picker { bottom: -36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-frequency *, .scene-frequency *:before, .scene-frequency *:after {
+    animation-duration: .01ms!important; transition-duration: .01ms!important;
+  }
+}
+/* Descriptive formula and captions must never obstruct the spectrum controls. */
+.frequency-bottom { pointer-events: none; }
+@media (max-height: 740px) and (min-width: 761px) {
+  .dft-stage { top: 28%; height: 45%; }
+}
+
+/* The phasor formula is the focus of beat 03; once the spectral controls are
+   revealed on compact screens, keep those controls unobstructed. */
+@media (max-width: 760px) {
+  .scene-frequency[data-step="3"] .dft-equation-shell { opacity: 0; visibility: hidden; }
+}

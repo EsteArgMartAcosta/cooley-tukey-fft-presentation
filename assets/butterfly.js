@@ -1,11 +1,11 @@
-export /**
+/**
  * True radix-2, 16-point FFT flow diagram.
  * Every column is one stage. For each butterfly pair (i, i+2^s),
  * horizontal wires preserve the two inputs while crossed wires feed
  * the paired output; the actual arithmetic can be introduced in a later scene.
  * Visual timing is illustrative and does not represent measured FFT runtime.
  */
-function createButterfly(canvas, onStageChanged = () => {}) {
+export function createButterfly(canvas, onStageChanged = () => {}) {
   const ctx = canvas.getContext('2d', { alpha: true });
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const N = 16;
@@ -36,6 +36,7 @@ function createButterfly(canvas, onStageChanged = () => {}) {
   let scale = 1;
   let stage = 0;
   let paused = reducedMotion.matches;
+  let active = true;
   let raf = 0;
   let lastFrame = -1;
   let timeOffset = 0;
@@ -93,7 +94,7 @@ function createButterfly(canvas, onStageChanged = () => {}) {
   }
 
   function draw(elapsed) {
-    if (!ctx || !width || !height) return;
+    if (!ctx || width < 50 || height < 50 || !active) return;
     ctx.clearRect(0, 0, width, height);
     const { x, y } = geometry();
     const major = stage;
@@ -170,6 +171,7 @@ function createButterfly(canvas, onStageChanged = () => {}) {
 
   function renderFrame(timestamp) {
     raf = 0;
+    if (!active || document.hidden) return;
     if (!lastTimestamp) lastTimestamp = timestamp;
     const delta = Math.min(timestamp - lastTimestamp, 100);
     lastTimestamp = timestamp;
@@ -186,7 +188,7 @@ function createButterfly(canvas, onStageChanged = () => {}) {
   }
 
   function start() {
-    if (raf) return;
+    if (raf || !active || paused || document.hidden) return;
     lastTimestamp = 0;
     raf = window.requestAnimationFrame(renderFrame);
   }
@@ -200,7 +202,7 @@ function createButterfly(canvas, onStageChanged = () => {}) {
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     draw(time);
-    if (!paused) start();
+    if (!paused && active) start();
   }
 
   function changeStage(nextStage, manual = true, timestamp = performance.now()) {
@@ -249,6 +251,16 @@ function createButterfly(canvas, onStageChanged = () => {}) {
     nextStage: () => changeStage(stage + 1),
     previousStage: () => changeStage(stage - 1),
     toggleMotion: () => setMotion(!paused),
+    setActive(next) {
+      active = Boolean(next);
+      if (!active) {
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = 0;
+      } else {
+        resize();
+        if (!paused) start();
+      }
+    },
     destroy() {
       resizeObserver.disconnect();
       reducedMotion.removeEventListener('change', motionPreferenceChanged);

@@ -13,7 +13,6 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="./assets/styles.css">
     <title>Cooley–Tukey FFT | IMPA</title>
-    
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -50,6 +49,54 @@
                 <strong data-presenter>David Esteban Martínez Costa</strong>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section class="scene scene-frequency" id="signal-to-spectrum" data-scene-title="From Signal to Spectrum" data-step="0" aria-label="The discrete Fourier transform: from signal to spectrum">
+          <div class="frequency-ambient" aria-hidden="true"></div>
+          <header class="frequency-header">
+            <p class="frequency-kicker"><span class="frequency-kicker-mark" aria-hidden="true"></span> 02 / THE DISCRETE FOURIER TRANSFORM</p>
+            <h2 class="frequency-title">From motion <em>to frequency.</em></h2>
+            <div class="frequency-header-meta" aria-label="Sampling details">
+              <span>1 SECOND</span><span class="frequency-meta-divider"></span>
+              <span><i>N</i> = 64</span><span class="frequency-meta-divider"></span>
+              <span><i>f</i><sub>s</sub> = 64 Hz</span>
+            </div>
+          </header>
+
+          <div class="dft-stage" id="dft-stage">
+            <canvas id="dft-canvas" role="img" aria-label="Animated wave, its sampled values, actual complex DFT phasor sum, and one-sided amplitude spectrum. The two input frequencies are 3 and 8 hertz."></canvas>
+            <div class="dft-frequency-picker" id="dft-frequency-picker" aria-label="Choose a frequency bin to inspect">
+              <span class="frequency-picker-label">EXPLORE A COEFFICIENT</span>
+              <button type="button" data-bin="3" aria-pressed="true">03 <span>Hz</span></button>
+              <button type="button" data-bin="8" aria-pressed="false">08 <span>Hz</span></button>
+              <button type="button" data-bin="5" aria-pressed="false">05 <span>Hz</span></button>
+            </div>
+          </div>
+
+          <div class="frequency-bottom">
+            <div class="frequency-story" aria-live="polite" aria-atomic="true">
+              <span class="frequency-story-count" id="dft-step-number">01</span>
+              <div class="frequency-story-copy">
+                <h3 id="dft-step-title">Observe</h3>
+                <p id="dft-step-text">Two oscillations, 3 Hz and 8 Hz, form a single continuous signal.</p>
+              </div>
+            </div>
+            <div class="dft-equation-shell" aria-label="Discrete Fourier transform equation">
+              <div class="dft-equation-eyebrow">THE TRANSFORM</div>
+              <div class="dft-math" role="math" aria-label="X sub k equals the sum from n equals zero to N minus one of x sub n times e to the negative two pi i k n over N">
+                <span class="dft-math-variable">X<sub>k</sub></span><span class="dft-math-equals">=</span>
+                <span class="dft-math-sum" aria-hidden="true"><span class="dft-math-upper">N−1</span><span class="dft-math-sigma">∑</span><span class="dft-math-lower">n=0</span></span>
+                <span class="dft-math-variable">x<sub>n</sub></span>
+                <span class="dft-math-exp">e<sup>−<span class="dft-exp-fraction"><span>2πikn</span><span>N</span></span></sup></span>
+              </div>
+              <p class="dft-equation-outcome">k = <strong id="dft-selected-k">03</strong><span class="frequency-metric-rule"></span>2|X<sub>k</sub>| / N = <strong id="dft-magnitude">1.00</strong></p>
+            </div>
+          </div>
+
+          <div class="dft-stage-footer" aria-hidden="true">
+            <span class="dft-navigation-hint">← → <span>MOVE THROUGH THE MATHEMATICS</span></span>
+            <div class="dft-step-progress"><span class="is-current"></span><span></span><span></span><span></span></div>
           </div>
         </section>
       </main>

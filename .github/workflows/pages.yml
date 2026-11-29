@@ -24,6 +24,10 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Verify DFT and JavaScript
+        run: |
+          node tests-dft.mjs
+          for f in assets/*.js; do node --check "$f"; done
       - name: Prepare static site
         run: |
           mkdir -p _site

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { signal, N, SAMPLE_RATE, samples, dft, coefficients, oneSidedAmplitude, phasorPath } from './assets/dft-math.js';
+const near=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
+assert.equal(N,64);assert.equal(SAMPLE_RATE,64);
+for(let n=0;n<N;n++) near(samples[n],signal(n/SAMPLE_RATE));
+near(oneSidedAmplitude(3),1);
+near(oneSidedAmplitude(8),.48);
+for(const k of [0,1,2,4,5,6,7,9,10,16,32]) near(oneSidedAmplitude(k),0);
+near(coefficients[3].re,0); near(coefficients[3].im,-N/2);
+near(coefficients[8].re,0); near(coefficients[8].im,-.48*N/2);
+near(coefficients[61].re,coefficients[3].re);
+near(coefficients[61].im,-coefficients[3].im);
+let energy=0, specEnergy=0;
+for(const value of samples) energy+=value*value;
+for(const coeff of coefficients)specEnergy+=coeff.magnitude**2/N;
+near(energy,specEnergy,1e-8);
+for(const k of [0,3,5,8,16,32]){
+ const path=phasorPath(k);
+ assert.equal(path.length,N+1);
+ near(path.at(-1).re,2*coefficients[k].re/N);
+ near(path.at(-1).im,2*coefficients[k].im/N);
+}
+assert.throws(()=>dft(samples,64),RangeError);
+console.log('DFT spectral accuracy, bin symmetry, Parseval and phasor geometry verified.');

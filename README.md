@@ -1,27 +1,39 @@
-# Cooley–Tukey FFT — Interactive Presentation
+# Cooley–Tukey FFT — Interactive Lecture
 
-A standalone interactive presentation for **Numerical Analysis at IMPA**, presented by **David Esteban Martínez Costa**.
+A standalone, animated presentation for **Numerical Analysis · IMPA** by **David Esteban Martínez Costa**.
 
-**Website:** https://esteargmartacosta.github.io/cooley-tukey-fft-presentation/
+**Live website:** https://esteargmartacosta.github.io/cooley-tukey-fft-presentation/
 
-This project is independent of the older `FFTColeyTukey` atlas; no files or settings in that repository are used or modified.
+Independent of the previous `FFTColeyTukey` (FFT Atlas) repository. This site uses plain HTML, CSS, and vanilla JavaScript without a build step.
 
-## Current experience
-The first scene is a full-screen cover featuring an animated, real radix-2, 16-point butterfly network, mathematical serif typography, the course, IMPA, the presenter, and a minimal scene counter. The design adapts to mobile screens and honors reduced-motion preferences.
+## Presentation
 
-## Develop locally
-No dependencies or build step. From the root folder run `python3 -m http.server 8000`, then open http://localhost:8000.
+**Scene 01 — Cover:** restrained serif typography and a full-screen, animated 16-point radix-2 butterfly background.
 
-## Update the presentation
-- `index.html`: sections with class `scene`; first scene is the cover.
-- `assets/styles.css`: typography, layout, motion, and reveal transitions.
-- `assets/butterfly.js`: animated butterfly graph, stage animation, motion preferences.
-- `assets/app.js`: navigation and sequential reveal orchestration.
-- `.github/workflows/pages.yml`: deploy website automatically from `main`.
+**Scene 02 — From motion to frequency:** a mathematical visualization of the discrete Fourier transform with four consecutive beats:
 
-Within a scene, add `data-reveal` to any element that should be revealed step by step. Presentation shortcuts: Right arrow / Space to advance, Left arrow to go back, **F** for fullscreen, **B** to toggle background animation. The cover has no visible toolbar.
+1. Observe the continuous signal `s(t) = sin(2π·3t) + 0.48 sin(2π·8t)` for one second.
+2. Sample 64 equally spaced values at 64 Hz (`xₙ = s(n/64)`).
+3. For selected frequency bin `k`, rotate and accumulate each sample via `exp(-2πikn/N)` in the complex plane.
+4. Reveal the one-sided spectrum, with peaks of amplitudes 1.00 at 3 Hz and 0.48 at 8 Hz. Select bins 3 Hz, 8 Hz, or 5 Hz to compare.
 
-## GitHub Pages
-The workflow deploys on every push to `main` and can also be run from Actions. If deployment is not enabled yet, open **Settings → Pages → Build and deployment → Source: GitHub Actions**. Once Pages reports a successful deployment, the site should be reachable at the website URL above.
+The plot uses the direct DFT, not an FFT. It establishes *what* is calculated before later scenes explain *how* Cooley–Tukey accelerates the computation. The complex sum is scaled by `2/N` for visualization and the one-sided amplitude spectrum, with appropriate handling of DC/Nyquist. Real-valued samples yield conjugate frequency pairs.
 
-The repository contains static assets; no external secret, build tool, or private credential is needed.
+## Run, verify, and present
+
+Serve the root folder with `python3 -m http.server 8000`, then open http://localhost:8000. Advance using **Right arrow** or **Space**; go back with **Left arrow**. Press **F** for fullscreen, **B** to pause/resume animations. Frequency labels are clickable/tappable. The scene counter displays `01 / 02` and `02 / 02`.
+
+Run mathematical tests with `node tests-dft.mjs`. Tests check sample values, the two amplitude peaks, zero-valued bins, conjugate symmetry, Parseval's identity, and consistency of the phasor construction. GitHub Actions runs these tests and republishes GitHub Pages on each push to `main`.
+
+## Structure
+
+- `index.html` — presentation scenes and semantic mathematical labels
+- `assets/styles.css` — academic visual system and responsive layouts
+- `assets/app.js` — navigation, scene state, and reveal management
+- `assets/butterfly.js` — animated radix-2 butterfly
+- `assets/dft-math.js` — DFT numerical core
+- `assets/dft-lab.js` — animated signal, samples, phasors, and spectrum
+- `tests-dft.mjs` — independent numerical consistency checks
+- `.github/workflows/pages.yml` — static publication workflow
+
+No third-party JavaScript dependencies; fonts use online Google Fonts with system fallbacks. This is educational demonstration code, not an official IMPA publication.
