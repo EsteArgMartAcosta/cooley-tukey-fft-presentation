@@ -560,6 +560,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     <link rel="stylesheet" href="./assets/matrix-story.css">
     <link rel="stylesheet" href="./assets/fourier-modes.css">
     <link rel="stylesheet" href="./assets/foundations.css">
+    <link rel="stylesheet" href="./assets/cooley-general.css">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -879,6 +880,16 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   </div>
   <div class="fdn-footer"><div class="fdn-lesson" id="fdn-lesson">Complex roots lie on the unit circle.</div><div class="fdn-chapter-progress" id="fdn-chapter-progress" aria-label="Progress through six proof sections"></div><div class="fdn-hint">← &nbsp; → <span>STEP BY STEP</span><span class="fdn-hint-r">R TO REPLAY</span></div></div>
 </section>
+      <section class="scene ctg-scene" id="cooley-general" data-step="0" data-scene-title="The general Cooley–Tukey factorization" aria-label="Animated derivation of the twelve-point mixed-radix Cooley–Tukey factorization including the permutation, phase identity, short DFTs, Kronecker products and full matrix proof">
+  <div class="ctg-atmosphere" aria-hidden="true"></div>
+  <div class="ctg-topline"><div class="ctg-brand"><span class="ctg-number">08</span><span class="ctg-divider"></span><span>GENERAL COOLEY–TUKEY</span></div><div class="ctg-counter"><strong id="ctg-count">01</strong><span class="ctg-counter-line"></span><span id="ctg-count-max">25</span></div></div>
+  <header class="ctg-head"><h2 id="ctg-title">Twelve points. <em>Two coordinates.</em></h2><p class="ctg-subhead" id="ctg-subtitle">Start with a composite transform size.</p></header>
+  <div class="ctg-stage">
+    <div class="ctg-board"><div class="ctg-board-head"><span><i class="ctg-dot"></i><span id="ctg-visual-label">ORIGINAL DATA ORDER</span></span><span id="ctg-board-meta">N = 12</span></div><canvas id="ctg-canvas" role="img" aria-label="Animated indexed data grid, phase decomposition, small Fourier transforms and matrix factorization"></canvas><div class="ctg-visual-caption" id="ctg-visual-caption">The twelve samples form one vector.</div></div>
+    <div class="ctg-formula-panel" aria-label="Fully detailed algebraic derivation"><div class="ctg-proof-top"><span id="ctg-proof-tag">REINDEX</span><span id="ctg-mini-step" class="ctg-proof-side">CHAPTER 01 · INDEXING</span></div><div class="ctg-equations" id="ctg-equations" aria-live="polite"></div><div class="ctg-conclusion" id="ctg-takeaway"></div></div>
+  </div>
+  <div class="ctg-footer"><div class="ctg-timeline" aria-label="Proof progression"><div class="ctg-timeline-segment active"><span>01 INDEX</span><i></i></div><div class="ctg-timeline-segment"><span>02 FACTOR</span><i></i></div><div class="ctg-timeline-segment"><span>03 REUSE</span><i></i></div><div class="ctg-timeline-segment"><span>04 KRONECKER</span><i></i></div><div class="ctg-timeline-segment"><span>05 MATRIX</span><i></i></div></div><div class="ctg-control-hint">← &nbsp; → &nbsp; <b>R</b> REPLAY</div></div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -893,6 +904,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   <script src="./assets/matrix-story.js"></script>
   <script src="./assets/fourier-modes.js"></script>
   <script src="./assets/foundations.js"></script>
+  <script src="./assets/cooley-general.js"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1477,6 +1489,7 @@ const fftFlow = window.createFFTFlow(document.getElementById('fft-recursion'));
 const matrixStory = window.createMatrixStory(document.getElementById('dft-linear-map'));
 const modeScene = window.createFourierModesScene(document.getElementById('fourier-modes'));
 const foundationsScene = window.createFourierFoundationsScene(document.getElementById('fourier-foundations'));
+const generalScene = window.createGeneralFactorizationScene(document.getElementById('cooley-general'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1511,6 +1524,8 @@ class PresentationDeck {
     else modeScene.deactivate();
     if (this.scenes[this.index]?.id === 'fourier-foundations') foundationsScene.activate();
     else foundationsScene.deactivate();
+    if (this.scenes[this.index]?.id === 'cooley-general') generalScene.activate();
+    else generalScene.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1526,6 +1541,7 @@ class PresentationDeck {
     if (scene.id === 'dft-linear-map' && matrixStory.next()) return;
     if (scene.id === 'fourier-modes' && modeScene.next()) return;
     if (scene.id === 'fourier-foundations' && foundationsScene.next()) return;
+    if (scene.id === 'cooley-general' && generalScene.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1545,6 +1561,7 @@ class PresentationDeck {
     if (scene.id === 'dft-linear-map' && matrixStory.previous()) return;
     if (scene.id === 'fourier-modes' && modeScene.previous()) return;
     if (scene.id === 'fourier-foundations' && foundationsScene.previous()) return;
+    if (scene.id === 'cooley-general' && generalScene.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1578,6 +1595,8 @@ document.addEventListener('keydown', event => {
     modeScene.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'fourier-foundations' && !event.ctrlKey && !event.metaKey) {
     foundationsScene.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'cooley-general' && !event.ctrlKey && !event.metaKey) {
+    generalScene.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
@@ -1586,6 +1605,7 @@ document.addEventListener('keydown', event => {
     matrixStory.toggleMotion();
     modeScene.toggleMotion();
     foundationsScene.toggleMotion();
+    generalScene.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1596,11 +1616,13 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); },
   replayFFTFlow: () => fftFlow.reset(),
   replayDFTMatrix: () => matrixStory.reset(),
   replayFourierModes: () => modeScene.reset(),
   replayFourierFoundations: () => foundationsScene.reset(),
+  replayGeneralCooleyTukey: () => generalScene.reset(),
+  chooseGeneralCooleyTukeyStep: s => generalScene.setStep(s),
   chooseFourierFoundationsStep: s => foundationsScene.setStep(s),
   chooseFourierBeat: b => modeScene.setBeat(b,true),
   chooseDFTMatrixBeat: b => matrixStory.setBeat(b),

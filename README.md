@@ -67,3 +67,8 @@ An animated, single-screen sequence with seven keyboard-controlled beats: the ro
 ## Scene 07 — Fourier mathematics, sections 3.1–3.6
 
 Twenty keyboard-stepped proof moments follow the full handwritten derivations: Euler/roots of unity and periodicity, the finite geometric-series lemma, sums of roots, the entry-by-entry proof F_N*F_N=NI, the inverse F_N^{-1}=F_N*/N, the normalized unitary matrix U_N=F_N/sqrt(N), Parseval, and the orthogonal Fourier basis with coefficient X_k/N. Each beat has native MathML and a mathematically meaningful illustration (unit circle, cancelling phasors, matrix diagonalization, inversion, norm conservation and wave modes). Use Left/Right to move between proof steps, R to replay and B to pause illustration motion. The slide is titled Mathematical Foundations, with six chapter cues; no separate UI buttons.
+
+
+## Scene 08 — General mixed-radix Cooley–Tukey, 12 = 3 × 4
+
+Twenty-five arrow-key proof steps in one responsive dark-green scene. Covers the 3-by-4 input rearrangement, the unique quotient/remainder representation (without a lengthy lemma proof), the permutation P, the distinction from iterative radix-2 bit reversal, complete expansion and simplification of (a+N₁b)(c+N₂d), the full DFT double sum, three length-4 DFTs, twiddle corrections, four length-3 DFTs, Kronecker-product blocks, and entrywise verification of F₁₂=(F₃⊗I₄)D(I₃⊗F₄)P. All mathematical equations are native MathML produced by a local TeX compiler; the published page has no runtime math-rendering dependency. Keyboard: Left/Right proof steps, R restart, F fullscreen, B toggle movement. No new visible UI buttons. The exact factorization, permutation and bit-reversal distinction are independently regression-tested in tests-cooley-general.mjs.
