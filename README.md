@@ -82,3 +82,8 @@ Eighteen keyboard-stepped, algebraically exact moments in one dark-green animate
 ## Scene 10 — Radix-2 butterfly (7.1–7.3)
 
 An immersive 21-step animation that follows the mathematical study notes, deriving the butterfly directly from the DFT sum: even/odd split, length-M sums Eₖ and Oₖ, periodicity and the crucial negative sign in the second output, then the N=8,k=1 example, the 2×2 matrix B(w)=[[1,w],[1,−w]], and exact inverse a=(y₀+y₁)/2, b=conj(w)(y₀−y₁)/2. The diagram animates both crossing paths, shared twiddle rotation, two outputs and a reverse information flow. English typography, native MathML, no external math-rendering dependency, existing scenes intact. Left/Right steps; R replay, B pause motion, F fullscreen. Regression tests verify the formulas for N=2,4,8,16,32 and several complex phases.
+
+
+## Scene 11 — Bit reversal, iterative FFT, and operation count
+
+Eighteen interactive proof beats with native SVG animations (no image assets): the exact N=8 recursive even/odd index tree and permutation 0,4,2,6,1,5,3,7; explicit binary-digit reversal; the complete three-stage DIT butterfly network (L=2,4,8), N/2 butterflies per stage, exact complex-product/addition counts, and the recurrence T(N)=2T(N/2)+cN. The recurrence is solved by writing N=2^m, dividing by 2^m, defining g_m=T(2^m)/2^m, obtaining g_m=g_{m-1}+c, then g_m=mc and T(N)=cNlog₂N. No large top or bottom slogan/banner from the design references. Left/Right advances, R resets, F fullscreen, B toggles motion. Mathematical tests compare the actual iterative FFT with the direct DFT, verify the bit-reversal indexing, complex operation counts, impulse spectrum, and recurrence.

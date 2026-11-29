@@ -563,6 +563,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     <link rel="stylesheet" href="./assets/cooley-general.css">
     <link rel="stylesheet" href="./assets/polynomial-09.css">
     <link rel="stylesheet" href="./assets/butterfly-10.css">
+    <link rel="stylesheet" href="./assets/bit-reversal-11.css">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -920,6 +921,61 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   </div>
   <div class="bt10-footer"><div class="bt10-progress" aria-label="Three mathematical parts"><div class="bt10-chapter current"><span>01 · DERIVE BOTH OUTPUTS</span><i></i></div><div class="bt10-chapter"><span>02 · BUTTERFLY OPERATOR</span><i></i></div><div class="bt10-chapter"><span>03 · EXACT REVERSIBILITY</span><i></i></div></div><div class="bt10-keys">← &nbsp; → &nbsp;&nbsp; <b>R</b> REPLAY</div></div>
 </section>
+      <section class="scene fft11-scene" id="bit-reversal-cost" data-scene-title="Bit reversal, FFT stages and complexity" data-beat="0" aria-label="Bit-reversal ordering, three iterative FFT stages, and the detailed radix-two recurrence proof">
+  <div class="fft11-ambient" aria-hidden="true"></div>
+  <div class="fft11-layout">
+    <div class="fft11-columns">
+      <div class="fft11-panel fft11-order-panel">
+        <header class="fft11-panel-head">
+          <span class="fft11-number">01</span>
+          <div><div class="fft11-overline">FROM RECURSION TO ITERATION</div><h2>Bit-reversed <em>order</em></h2></div>
+        </header>
+        <div class="fft11-order-intro"><span>8 SAMPLES</span><span class="fft11-order-rule"></span><span>3 BINARY DIGITS</span></div>
+        <div class="fft11-ribbon-label">ORIGINAL POSITIONS</div>
+        <div class="fft11-ribbon" id="fft11-original"></div>
+        <div class="fft11-routing-shell">
+          <svg id="fft11-routing" viewBox="0 0 400 104" preserveAspectRatio="none" aria-label="Eight indices are permuted by reversing their three binary digits"></svg>
+        </div>
+        <div class="fft11-ribbon-label">BIT-REVERSED INPUT FOR ITERATIVE DIT</div>
+        <div class="fft11-ribbon" id="fft11-reordered"></div>
+        <div class="fft11-mapping-highlight" id="fft11-mapping-highlight">Reverse the three bits of the index.</div>
+        <div class="fft11-mini-caption">THE RECURSION EXPLAINS THE PERMUTATION</div>
+        <svg id="fft11-split-tree" viewBox="0 0 420 229" role="img" aria-label="Even and odd split, then quarter-length groups, then leaves in bit-reversed order"></svg>
+        <div class="fft11-bit-table" id="fft11-bit-table" aria-label="Binary index reversal table"></div>
+      </div>
+      <div class="fft11-panel fft11-network-panel">
+        <header class="fft11-panel-head">
+          <span class="fft11-number">02</span>
+          <div><div class="fft11-overline">THE SAME FOURIER TRANSFORM</div><h2>Butterfly <em>stages</em></h2></div>
+        </header>
+        <div class="fft11-net-top"><span>BIT-REVERSED INPUT</span><span>STAGES OF LENGTH 2, 4, 8</span><span>DFT OUTPUT</span></div>
+        <div class="fft11-fft-container">
+          <svg id="fft11-network" viewBox="0 0 800 515" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Exact 8-point DIT butterfly network with three stages, showing complex phase multipliers and shared additions"></svg>
+        </div>
+        <div class="fft11-stage-track">
+          <div class="fft11-stage-tag" data-fft11-stage="1"><span>01</span><strong>L = 2</strong></div>
+          <div class="fft11-stage-tag" data-fft11-stage="2"><span>02</span><strong>L = 4</strong></div>
+          <div class="fft11-stage-tag" data-fft11-stage="3"><span>03</span><strong>L = 8</strong></div>
+        </div>
+        <div class="fft11-butterfly-equation">
+          <div class="fft11-butterfly-mini"><svg viewBox="0 0 94 56" role="presentation"><path d="M9 13 Q45 13 84 43" stroke="#84dec4"/><path d="M9 43 Q45 43 84 13" stroke="#e9bf83"/><circle cx="9" cy="13" r="3.5"/><circle cx="9" cy="43" r="3.5"/><circle cx="84" cy="13" r="3.5"/><circle cx="84" cy="43" r="3.5"/></svg></div>
+          <div class="fft11-butterfly-copy"><div class="fft11-formula-inline" id="fft11-butterfly-formula"><i>t</i> = <i>w b</i> &nbsp;·&nbsp; <i>y</i><sub>0</sub> = <i>a</i> + <i>t</i> &nbsp;·&nbsp; <i>y</i><sub>1</sub> = <i>a</i> − <i>t</i></div><div class="fft11-equation-detail">One shared product; two complementary outputs.</div></div>
+        </div>
+      </div>
+      <div class="fft11-panel fft11-cost-panel">
+        <header class="fft11-panel-head">
+          <span class="fft11-number">03</span>
+          <div><div class="fft11-overline">COUNTING THE WORK</div><h2>Why <em>N log N?</em></h2></div>
+        </header>
+        <div class="fft11-proof-keyline" id="fft11-proof-keyline">One transform, reorganized into smaller problems.</div>
+        <div class="fft11-proof-math" id="fft11-proof-math" aria-live="polite"></div>
+        <div class="fft11-cost-tree-wrap"><svg id="fft11-cost-tree" viewBox="0 0 450 270" role="img" aria-label="FFT recurrence tree with equal total combination work cN at each non-leaf level"></svg></div>
+        <div class="fft11-step-foot" id="fft11-step-foot">Recursion and staged computation describe the same algorithm.</div>
+      </div>
+    </div>
+    <div class="fft11-progress" aria-label="Progress within the mathematical scene"><div class="fft11-progress-caption"><span id="fft11-chapter">BIT-REVERSED ORDER</span><span id="fft11-progress-count">01 / 18</span></div><div class="fft11-progress-rail"><span id="fft11-progress-fill"></span></div></div>
+  </div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -937,6 +993,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   <script src="./assets/cooley-general.js"></script>
   <script src="./assets/polynomial-09.js"></script>
   <script src="./assets/butterfly-10.js"></script>
+  <script src="./assets/bit-reversal-11.js"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1524,6 +1581,7 @@ const foundationsScene = window.createFourierFoundationsScene(document.getElemen
 const generalScene = window.createGeneralFactorizationScene(document.getElementById('cooley-general'));
 const polynomialScene = window.createPolynomialScene(document.getElementById('polynomial-radix2'));
 const butterflyProof = window.createButterflyProofScene(document.getElementById('radix2-butterfly'));
+const bitCostScene = window.createBitReversalCostScene(document.getElementById('bit-reversal-cost'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1564,6 +1622,8 @@ class PresentationDeck {
     else polynomialScene.deactivate();
     if (this.scenes[this.index]?.id === 'radix2-butterfly') butterflyProof.activate();
     else butterflyProof.deactivate();
+    if (this.scenes[this.index]?.id === 'bit-reversal-cost') bitCostScene.activate();
+    else bitCostScene.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1582,6 +1642,7 @@ class PresentationDeck {
     if (scene.id === 'cooley-general' && generalScene.next()) return;
     if (scene.id === 'polynomial-radix2' && polynomialScene.next()) return;
     if (scene.id === 'radix2-butterfly' && butterflyProof.next()) return;
+    if (scene.id === 'bit-reversal-cost' && bitCostScene.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1604,6 +1665,7 @@ class PresentationDeck {
     if (scene.id === 'cooley-general' && generalScene.previous()) return;
     if (scene.id === 'polynomial-radix2' && polynomialScene.previous()) return;
     if (scene.id === 'radix2-butterfly' && butterflyProof.previous()) return;
+    if (scene.id === 'bit-reversal-cost' && bitCostScene.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1643,6 +1705,8 @@ document.addEventListener('keydown', event => {
     polynomialScene.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'radix2-butterfly' && !event.ctrlKey && !event.metaKey) {
     butterflyProof.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'bit-reversal-cost' && !event.ctrlKey && !event.metaKey) {
+    bitCostScene.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
@@ -1654,6 +1718,7 @@ document.addEventListener('keydown', event => {
     generalScene.toggleMotion();
     polynomialScene.toggleMotion();
     butterflyProof.toggleMotion();
+    bitCostScene.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1664,7 +1729,7 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); polynomialScene.toggleMotion(); butterflyProof.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); polynomialScene.toggleMotion(); butterflyProof.toggleMotion(); bitCostScene.toggleMotion(); },
   replayFFTFlow: () => fftFlow.reset(),
   replayDFTMatrix: () => matrixStory.reset(),
   replayFourierModes: () => modeScene.reset(),
@@ -1672,6 +1737,8 @@ window.CooleyTukeyLecture = {
   replayGeneralCooleyTukey: () => generalScene.reset(),
   replayPolynomialRadix2: () => polynomialScene.reset(),
   replayRadix2Butterfly: () => butterflyProof.reset(),
+  replayBitReversalComplexity: () => bitCostScene.reset(),
+  chooseBitReversalComplexityStep: step => bitCostScene.setStep(step),
   chooseRadix2ButterflyStep: step => butterflyProof.setStep(step),
   choosePolynomialRadix2Step: step => polynomialScene.setStep(step),
   chooseGeneralCooleyTukeyStep: s => generalScene.setStep(s),
