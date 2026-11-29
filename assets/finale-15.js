@@ -241,8 +241,8 @@
       denseG.style.opacity=active===0?'1':active===6?'.07':'.42';
       butterflyG.style.opacity=active===0?'.15':active===6?'.09':'1';
       heatG.style.opacity=active>=4&&active<6?'1':active===6?'.06':'.28';
+      if(moving && active>=1 && active<6) phase=(phase+.004)%1;
       if(active>=4){
-        phase=moving?(phase+.0026)%1:phase;
         const t=step.time+(moving?.045*Math.sin(phase*TAU):0);
         solution.setAttribute('d',lineAt(Math.max(.01,t)));
       }else solution.setAttribute('d',lineAt(.16));
