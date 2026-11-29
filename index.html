@@ -565,6 +565,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     <link rel="stylesheet" href="./assets/butterfly-10.css">
     <link rel="stylesheet" href="./assets/bit-reversal-11.css?v=tree-levels-2">
     <link rel="stylesheet" href="./assets/heat-application-12.css?v=heat-deck-2">
+    <link rel="stylesheet" href="./assets/finale-15.css?v=fft-finale-1">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -996,6 +997,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   <script src="./assets/butterfly-10.js"></script>
   <script src="./assets/bit-reversal-11.js?v=tree-levels-2"></script>
   <script src="./assets/heat-application-12.js?v=heat-deck-2"></script>
+  <script src="./assets/finale-15.js?v=fft-finale-1"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1585,6 +1587,7 @@ const polynomialScene = window.createPolynomialScene(document.getElementById('po
 const butterflyProof = window.createButterflyProofScene(document.getElementById('radix2-butterfly'));
 const bitCostScene = window.createBitReversalCostScene(document.getElementById('bit-reversal-cost'));
 const heatScenes = window.createHeatApplicationScenes();
+const finaleScenes = window.createFFTFinaleScenes();
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1633,6 +1636,10 @@ class PresentationDeck {
     else heatScenes.fourier.deactivate();
     if (this.scenes[this.index]?.id === 'heat-analysis') heatScenes.analysis.activate();
     else heatScenes.analysis.deactivate();
+    if (this.scenes[this.index]?.id === 'fft-limitations') finaleScenes.limitations.activate();
+    else finaleScenes.limitations.deactivate();
+    if (this.scenes[this.index]?.id === 'fft-conclusion') finaleScenes.conclusion.activate();
+    else finaleScenes.conclusion.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1655,6 +1662,8 @@ class PresentationDeck {
     if (scene.id === 'heat-problem' && heatScenes.problem.next()) return;
     if (scene.id === 'heat-fourier' && heatScenes.fourier.next()) return;
     if (scene.id === 'heat-analysis' && heatScenes.analysis.next()) return;
+    if (scene.id === 'fft-limitations' && finaleScenes.limitations.next()) return;
+    if (scene.id === 'fft-conclusion' && finaleScenes.conclusion.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1681,6 +1690,8 @@ class PresentationDeck {
     if (scene.id === 'heat-problem' && heatScenes.problem.previous()) return;
     if (scene.id === 'heat-fourier' && heatScenes.fourier.previous()) return;
     if (scene.id === 'heat-analysis' && heatScenes.analysis.previous()) return;
+    if (scene.id === 'fft-limitations' && finaleScenes.limitations.previous()) return;
+    if (scene.id === 'fft-conclusion' && finaleScenes.conclusion.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1728,6 +1739,10 @@ document.addEventListener('keydown', event => {
     heatScenes.fourier.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'heat-analysis' && !event.ctrlKey && !event.metaKey) {
     heatScenes.analysis.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'fft-limitations' && !event.ctrlKey && !event.metaKey) {
+    finaleScenes.limitations.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'fft-conclusion' && !event.ctrlKey && !event.metaKey) {
+    finaleScenes.conclusion.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
@@ -1743,6 +1758,8 @@ document.addEventListener('keydown', event => {
     heatScenes.problem.toggleMotion();
     heatScenes.fourier.toggleMotion();
     heatScenes.analysis.toggleMotion();
+    finaleScenes.limitations.toggleMotion();
+    finaleScenes.conclusion.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1753,7 +1770,7 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); polynomialScene.toggleMotion(); butterflyProof.toggleMotion(); bitCostScene.toggleMotion(); heatScenes.problem.toggleMotion(); heatScenes.fourier.toggleMotion(); heatScenes.analysis.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); polynomialScene.toggleMotion(); butterflyProof.toggleMotion(); bitCostScene.toggleMotion(); heatScenes.problem.toggleMotion(); heatScenes.fourier.toggleMotion(); heatScenes.analysis.toggleMotion(); finaleScenes.limitations.toggleMotion(); finaleScenes.conclusion.toggleMotion(); },
   replayFFTFlow: () => fftFlow.reset(),
   replayDFTMatrix: () => matrixStory.reset(),
   replayFourierModes: () => modeScene.reset(),
@@ -1763,6 +1780,8 @@ window.CooleyTukeyLecture = {
   replayRadix2Butterfly: () => butterflyProof.reset(),
   replayBitReversalComplexity: () => bitCostScene.reset(),
   replayHeatApplication: () => { heatScenes.problem.reset(); heatScenes.fourier.reset(); heatScenes.analysis.reset(); },
+  replayFinale: () => { finaleScenes.limitations.reset(); finaleScenes.conclusion.reset(); },
+  chooseFinaleStep: (scene, step) => { if (finaleScenes[scene]) finaleScenes[scene].setStep(step); },
   chooseHeatApplicationStep: (scene, step) => { const s=heatScenes[scene]; if(s) s.setStep(step); },
   chooseBitReversalComplexityStep: step => bitCostScene.setStep(step),
   chooseRadix2ButterflyStep: step => butterflyProof.setStep(step),
