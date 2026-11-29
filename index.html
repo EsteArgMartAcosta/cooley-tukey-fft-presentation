@@ -557,6 +557,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
 @media(max-width:690px){ .cost-formula math { font-size: 1.03em; } .cost-root-definition { display: inline; margin-left: 8px; font-size: .63em; } }
 </style>
     <link rel="stylesheet" href="./assets/scene04-v1.css">
+    <link rel="stylesheet" href="./assets/fft-flow.css">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -705,6 +706,36 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   </div>
 </section>
 
+<section class="scene fft-flow-scene" id="fft-recursion" data-beat="0" data-scene-title="From N squared to N log N" aria-label="Animated transition from the quadratic direct Fourier transform to the Cooley–Tukey recursion tree">
+  <div class="fft-flow-atmosphere" aria-hidden="true"></div>
+  <div class="fft-flow-inner">
+    <header class="fft-flow-header">
+      <p class="fft-flow-eyebrow">05 <span aria-hidden="true">/</span> THE COOLEY–TUKEY IDEA</p>
+      <h2>From quadratic work<br><em>to recursive structure.</em></h2>
+    </header>
+    <div class="fft-flow-panels" aria-label="Direct DFT, even–odd splitting, and recursive FFT tree">
+      <div class="fft-flow-panel fft-flow-dense" aria-label="Dense dependencies in the direct discrete Fourier transform">
+        <div class="fft-flow-panel-head"><span>DIRECT DFT</span><strong>O(N²)</strong></div>
+        <svg id="fft-dense-viz" viewBox="0 0 440 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      </div>
+      <div class="fft-flow-panel fft-flow-split" aria-label="Grouping inputs into even and odd indices">
+        <div class="fft-flow-panel-head"><span>SPLIT THE INPUT</span><strong>Even · Odd</strong></div>
+        <svg id="fft-split-viz" viewBox="0 0 440 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      </div>
+      <div class="fft-flow-panel fft-flow-tree" aria-label="Recursive tree: N, N over two, N over four, N over eight">
+        <div class="fft-flow-panel-head"><span>RECURSIVE FFT</span><strong>log₂ N levels</strong></div>
+        <svg id="fft-tree-viz" viewBox="0 0 440 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="fft-flow-bottom">
+      <p class="fft-flow-description" id="fft-flow-description" aria-live="polite">Every output depends on every input.</p>
+      <div class="fft-flow-complexity" aria-label="The computational complexity is reduced from N squared to N log N">
+        <span>O(N²)</span><span class="fft-flow-arrow" aria-hidden="true">⟶</span><strong>O(N log₂ N)</strong>
+      </div>
+    </div>
+    <div class="fft-flow-keyboard-hint" aria-hidden="true">← &nbsp; → <span>R TO REPLAY</span></div>
+  </div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -716,6 +747,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
       </footer>
     </div>
   <script src="./assets/scene04-v1.js"></script>
+  <script src="./assets/fft-flow.js"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1297,6 +1329,7 @@ const butterfly = createButterfly(document.getElementById('butterfly'));
 const dftLab = createDFTLab(document.getElementById('signal-to-spectrum'));
 const costLab = window.createCostScene(document.getElementById('direct-dft-cost'));
 const structureLab = window.createStructureScene(document.getElementById('cooley-tukey-idea'));
+const fftFlow = window.createFFTFlow(document.getElementById('fft-recursion'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1325,6 +1358,8 @@ class PresentationDeck {
     else costLab.deactivate();
     if (this.scenes[this.index]?.id === 'cooley-tukey-idea') structureLab.activate();
     else structureLab.deactivate();
+    if (this.scenes[this.index]?.id === 'fft-recursion') fftFlow.activate();
+    else fftFlow.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1337,6 +1372,7 @@ class PresentationDeck {
     }
     if (scene.id === 'direct-dft-cost' && costLab.next()) return;
     if (scene.id === 'cooley-tukey-idea' && structureLab.next()) return;
+    if (scene.id === 'fft-recursion' && fftFlow.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1353,6 +1389,7 @@ class PresentationDeck {
     }
     if (scene.id === 'direct-dft-cost' && costLab.previous()) return;
     if (scene.id === 'cooley-tukey-idea' && structureLab.previous()) return;
+    if (scene.id === 'fft-recursion' && fftFlow.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1380,11 +1417,14 @@ document.addEventListener('keydown', event => {
     costLab.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'cooley-tukey-idea' && !event.ctrlKey && !event.metaKey) {
     structureLab.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'fft-recursion' && !event.ctrlKey && !event.metaKey) {
+    fftFlow.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
     costLab.toggleMotion();
     structureLab.toggleMotion();
+    fftFlow.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1395,8 +1435,9 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); structureLab.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); structureLab.toggleMotion(); fftFlow.toggleMotion(); },
   replayStructure: () => structureLab.reset(),
+  replayFFTFlow: () => fftFlow.reset(),
   resetCostScene: () => costLab.reset(),
   selectFrequency: k => dftLab.selectFrequency(k),
   chooseDFTStep: s => dftLab.setStep(s),
