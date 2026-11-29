@@ -32,6 +32,7 @@ jobs:
           node tests-butterfly.mjs
           node tests-bit-reversal.mjs
           node tests-heat-application.mjs
+          node tests-finale.mjs
           for f in assets/*.js; do node --check "$f"; done
       - name: Prepare static site
         run: |
