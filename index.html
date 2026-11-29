@@ -557,6 +557,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
 @media(max-width:690px){ .cost-formula math { font-size: 1.03em; } .cost-root-definition { display: inline; margin-left: 8px; font-size: .63em; } }
 </style>
     <link rel="stylesheet" href="./assets/fft-flow.css">
+    <link rel="stylesheet" href="./assets/matrix-story.css">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -717,6 +718,31 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     <div class="fft-flow-keyboard-hint" aria-hidden="true">← &nbsp; → <span>R TO REPLAY</span></div>
   </div>
 </section>
+
+<section class="scene matrix-story-scene" id="dft-linear-map" data-beat="0" data-scene-title="The DFT as a linear map" aria-label="Animated mathematical definition of the discrete Fourier transform">
+  <div class="ms-glow ms-glow-a" aria-hidden="true"></div><div class="ms-glow ms-glow-b" aria-hidden="true"></div>
+  <div class="ms-flow-hairlines" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="ms-header"><div class="ms-eyebrow"><span>05</span><i>/</i> THE MATHEMATICS OF THE DFT</div><h2>The discrete <em>Fourier transform.</em></h2><p class="ms-subtitle">A linear map, revealed through its matrix.</p></div>
+  <div class="ms-main">
+    <div class="ms-abstract ms-layout" aria-label="Input vector, linear transformation and output vector">
+      <div class="ms-abstract-input"><span class="ms-mini-label">INPUT VECTOR</span><div class="ms-abstract-input-math"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">[</mo><mtable rowspacing="0.5em" columnspacing="1.25em"><mtr ><mtd><msub><mi>x</mi><mi>0</mi></msub></mtd></mtr><mtr ><mtd><msub><mi>x</mi><mi>1</mi></msub></mtd></mtr><mtr ><mtd><msub><mi>x</mi><mi>2</mi></msub></mtd></mtr><mtr ><mtd><mo>⋮</mo></mtd></mtr><mtr ><mtd><msub><mi>x</mi><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr></mtable><mo fence="true" stretchy="true">]</mo></mrow></mrow></math></div><span class="ms-membership"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>∈</mo><msup><mi mathvariant="double-struck">C</mi><mi>N</mi></msup></mrow></math></span></div>
+      <div class="ms-abstract-map"><div class="ms-arrow ms-arrow-left"></div><span class="ms-mini-label">LINEAR MAP</span><div class="ms-operator"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>F</mi><mi>N</mi></msub><mo>:</mo><msup><mi mathvariant="double-struck">C</mi><mi>N</mi></msup><mo>→</mo><msup><mi mathvariant="double-struck">C</mi><mi>N</mi></msup></mrow></math></div><div class="ms-equation-mini"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi><mo>=</mo><msub><mi>F</mi><mi>N</mi></msub><mi>x</mi></mrow></math></div><div class="ms-arrow ms-arrow-right"></div></div>
+      <div class="ms-abstract-output"><span class="ms-mini-label">OUTPUT VECTOR</span><div class="ms-abstract-output-math"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">[</mo><mtable rowspacing="0.5em" columnspacing="1.25em"><mtr ><mtd><msub><mi>X</mi><mi>0</mi></msub></mtd></mtr><mtr ><mtd><msub><mi>X</mi><mi>1</mi></msub></mtd></mtr><mtr ><mtd><msub><mi>X</mi><mi>2</mi></msub></mtd></mtr><mtr ><mtd><mo>⋮</mo></mtd></mtr><mtr ><mtd><msub><mi>X</mi><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr></mtable><mo fence="true" stretchy="true">]</mo></mrow></mrow></math></div><span class="ms-membership"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi><mo>∈</mo><msup><mi mathvariant="double-struck">C</mi><mi>N</mi></msup></mrow></math></span></div>
+    </div>
+    <div class="ms-formal ms-layout" aria-label="The symbolic DFT matrix and its input and output vectors">
+      <div class="ms-formal-input"><span class="ms-mini-label">INPUT</span><div class="ms-formal-vec"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">[</mo><mtable rowspacing="0.5em" columnspacing="1.25em"><mtr ><mtd><msub><mi>x</mi><mi>0</mi></msub></mtd></mtr><mtr ><mtd><msub><mi>x</mi><mi>1</mi></msub></mtd></mtr><mtr ><mtd><msub><mi>x</mi><mi>2</mi></msub></mtd></mtr><mtr ><mtd><mo>⋮</mo></mtd></mtr><mtr ><mtd><msub><mi>x</mi><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr></mtable><mo fence="true" stretchy="true">]</mo></mrow></mrow></math></div></div>
+      <div class="ms-formal-core"><span class="ms-mini-label">FOURIER MATRIX</span><div class="ms-symbolic-matrix"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>F</mi><mi>N</mi></msub><mo>=</mo><mrow><mo fence="true" stretchy="true">[</mo><mtable rowspacing="0.5em" columnspacing="1.25em"><mtr ><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd><mtd><mo>⋯</mo></mtd><mtd><mn>1</mn></mtd></mtr><mtr ><mtd><mn>1</mn></mtd><mtd><msub><mi>ω</mi><mi>N</mi></msub></mtd><mtd><msup><msub><mi>ω</mi><mi>N</mi></msub><mn>2</mn></msup></mtd><mtd><mo>⋯</mo></mtd><mtd><msup><msub><mi>ω</mi><mi>N</mi></msub><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd></mtr><mtr ><mtd><mn>1</mn></mtd><mtd><msup><msub><mi>ω</mi><mi>N</mi></msub><mn>2</mn></msup></mtd><mtd><msup><msub><mi>ω</mi><mi>N</mi></msub><mn>4</mn></msup></mtd><mtd><mo>⋯</mo></mtd><mtd><msup><msub><mi>ω</mi><mi>N</mi></msub><mrow><mn>2</mn><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></msup></mtd></mtr><mtr ><mtd><mo>⋮</mo></mtd><mtd><mo>⋮</mo></mtd><mtd><mo>⋮</mo></mtd><mtd><mo>⋱</mo></mtd><mtd><mo>⋮</mo></mtd></mtr><mtr ><mtd><mn>1</mn></mtd><mtd><msup><msub><mi>ω</mi><mi>N</mi></msub><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msup></mtd><mtd><msup><msub><mi>ω</mi><mi>N</mi></msub><mrow><mn>2</mn><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></msup></mtd><mtd><mo>⋯</mo></mtd><mtd><msup><msub><mi>ω</mi><mi>N</mi></msub><msup><mrow><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></msup></mtd></mtr></mtable><mo fence="true" stretchy="true">]</mo></mrow></mrow></math></div><div class="ms-under-matrix"><div class="ms-tag ms-root"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ω</mi><mi>N</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow><mi>N</mi></mfrac></mrow></msup></mrow></math></div><div class="ms-tag ms-entry"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><msub><mi>F</mi><mi>N</mi></msub><mrow><mi>k</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>=</mo><msup><msub><mi>ω</mi><mi>N</mi></msub><mrow><mi>k</mi><mi>n</mi></mrow></msup></mrow></math></div></div></div>
+      <div class="ms-formal-output"><span class="ms-mini-label">OUTPUT</span><div class="ms-formal-vec"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>X</mi><mo>=</mo><mrow><mo fence="true" stretchy="true">[</mo><mtable rowspacing="0.5em" columnspacing="1.25em"><mtr ><mtd><msub><mi>X</mi><mi>0</mi></msub></mtd></mtr><mtr ><mtd><msub><mi>X</mi><mi>1</mi></msub></mtd></mtr><mtr ><mtd><msub><mi>X</mi><mi>2</mi></msub></mtd></mtr><mtr ><mtd><mo>⋮</mo></mtd></mtr><mtr ><mtd><msub><mi>X</mi><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msub></mtd></mtr></mtable><mo fence="true" stretchy="true">]</mo></mrow></mrow></math></div></div>
+      <div class="ms-all-nonzero"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>∀</mi><mi>k</mi><mo>,</mo><mi>n</mi><mo>∈</mo><mrow><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>}</mo></mrow></mrow></math><span>Every entry has unit magnitude.</span><div class="ms-nonzero-math"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><msup><msub><mi>ω</mi><mi>N</mi></msub><mrow><mi>k</mi><mi>n</mi></mrow></msup><mo>|</mo><mo>=</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></mrow></math></div></div>
+    </div>
+    <div class="ms-example ms-layout" aria-label="Four-point Fourier transform calculated as an exact matrix-vector product">
+      <div class="ms-ex-top"><span class="ms-mini-label">A CONCRETE EXAMPLE</span><div class="ms-ex-tags"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>=</mo><mn>4</mn></mrow></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ω</mi><mn>4</mn></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow><mn>4</mn></mfrac></mrow></msup><mo>=</mo><mo>−</mo><mi>i</mi></mrow></math></span></div></div>
+      <div class="ms-ex-multiplication"><div class="ms-ex-factor"><span class="ms-ex-factor-label">FOURIER MATRIX · F₄</span><div class="ms-ex-fourier-matrix"><div class="ms-ex-matrix-bracket"><div class="ms-ex-matrix-row" data-example-row="0"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span></div><div class="ms-ex-matrix-row" data-example-row="1"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mi>i</mi></mrow></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>1</mn></mrow></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math></span></div><div class="ms-ex-matrix-row" data-example-row="2"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>1</mn></mrow></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>1</mn></mrow></math></span></div><div class="ms-ex-matrix-row" data-example-row="3"><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>1</mn></mrow></math></span><span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mi>i</mi></mrow></math></span></div></div></div></div><div class="ms-ex-product"><div class="ms-ex-times">×</div><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo fence="true" stretchy="true">[</mo><mtable rowspacing="0.5em" columnspacing="1.25em"><mtr ><mtd><mn>1</mn></mtd></mtr><mtr ><mtd><mn>2</mn></mtd></mtr><mtr ><mtd><mn>3</mn></mtd></mtr><mtr ><mtd><mn>4</mn></mtd></mtr></mtable><mo fence="true" stretchy="true">]</mo></mrow></math></div><div class="ms-ex-equals">=</div><div class="ms-ex-result"><span class="ms-ex-factor-label">FOURIER COEFFICIENTS</span><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo fence="true" stretchy="true">[</mo><mtable rowspacing="0.5em" columnspacing="1.25em"><mtr ><mtd><mn>10</mn></mtd></mtr><mtr ><mtd><mrow><mo>−</mo><mn>2</mn><mo>+</mo><mn>2</mn><mi>i</mi></mrow></mtd></mtr><mtr ><mtd><mrow><mo>−</mo><mn>2</mn></mrow></mtd></mtr><mtr ><mtd><mrow><mo>−</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>i</mi></mrow></mtd></mtr></mtable><mo fence="true" stretchy="true">]</mo></mrow></math></div></div>
+      <div class="ms-ex-explanation"><div class="ms-example-row-label">ROW <span id="ms-active-row-number">01</span> / 04</div><div id="ms-row-equation" aria-live="polite"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>X</mi><mi>0</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow></math></div></div>
+    </div>
+  </div>
+  <div class="ms-bottom"><div class="ms-bottom-caption" id="ms-caption">Begin with N complex-valued inputs.</div><div class="ms-beat-index">0<span id="ms-beat-counter">1</span> <span class="ms-beat-dash"></span> 06</div></div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -728,6 +754,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
       </footer>
     </div>
   <script src="./assets/fft-flow.js"></script>
+  <script src="./assets/matrix-story.js"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1309,6 +1336,7 @@ const butterfly = createButterfly(document.getElementById('butterfly'));
 const dftLab = createDFTLab(document.getElementById('signal-to-spectrum'));
 const costLab = window.createCostScene(document.getElementById('direct-dft-cost'));
 const fftFlow = window.createFFTFlow(document.getElementById('fft-recursion'));
+const matrixStory = window.createMatrixStory(document.getElementById('dft-linear-map'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1337,6 +1365,8 @@ class PresentationDeck {
     else costLab.deactivate();
     if (this.scenes[this.index]?.id === 'fft-recursion') fftFlow.activate();
     else fftFlow.deactivate();
+    if (this.scenes[this.index]?.id === 'dft-linear-map') matrixStory.activate();
+    else matrixStory.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1349,6 +1379,7 @@ class PresentationDeck {
     }
     if (scene.id === 'direct-dft-cost' && costLab.next()) return;
     if (scene.id === 'fft-recursion' && fftFlow.next()) return;
+    if (scene.id === 'dft-linear-map' && matrixStory.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1365,6 +1396,7 @@ class PresentationDeck {
     }
     if (scene.id === 'direct-dft-cost' && costLab.previous()) return;
     if (scene.id === 'fft-recursion' && fftFlow.previous()) return;
+    if (scene.id === 'dft-linear-map' && matrixStory.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1392,11 +1424,14 @@ document.addEventListener('keydown', event => {
     costLab.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'fft-recursion' && !event.ctrlKey && !event.metaKey) {
     fftFlow.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'dft-linear-map' && !event.ctrlKey && !event.metaKey) {
+    matrixStory.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
     costLab.toggleMotion();
     fftFlow.toggleMotion();
+    matrixStory.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1407,8 +1442,10 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); },
   replayFFTFlow: () => fftFlow.reset(),
+  replayDFTMatrix: () => matrixStory.reset(),
+  chooseDFTMatrixBeat: b => matrixStory.setBeat(b),
   resetCostScene: () => costLab.reset(),
   selectFrequency: k => dftLab.selectFrequency(k),
   chooseDFTStep: s => dftLab.setStep(s),

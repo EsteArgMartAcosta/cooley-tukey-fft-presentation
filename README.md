@@ -49,6 +49,11 @@ A conceptual, animated bridge from the dense direct DFT to a structured radix-2 
 The palette matches the preceding dark-green scenes. The scene animates without visible buttons, supports Right/Left to advance or rewind and **R** to replay, and presents zoomed stage views on small screens. The animated diagram is implemented in `assets/scene04-v1.js` and `assets/scene04-v1.css`.
 
 
-## Scene 05 — From quadratic work to recursive structure
+## Scene 04 — From quadratic work to recursive structure
 
 A full-screen, six-beat animated transition from a dense DFT dependency network to even/odd grouping and a radix-2 recursion tree labelled N, N/2, N/4 and N/8. The design uses two color families for the branches and stays in the dark-green academic presentation style. All on-screen labels are in English. No numerical experiments or UI buttons are used. The sequence plays automatically, Right/Left move by beat, **R** replays it, **F** toggles fullscreen, and **B** pauses motion. The summary O(N log₂ N) assumes a radix-2 size and O(N) combining work per level.
+
+
+## Scene 05 — The discrete Fourier transform as a linear map
+
+Six seamless mathematical beats, styled to match the forest-green narrative, with native MathML (no math-rendering CDN). The sequence reveals x∈ℂᴺ, Fₙ:ℂᴺ→ℂᴺ, the full symbolic N×N Fourier matrix, ωₙ=e^(−2πi/N), the nonzero/unit-magnitude entry property, and a precise four-point matrix-vector example. In the last beat, the highlighted row and its explicit computation advance one at a time. All text is English. Arrow keys reveal or reverse steps; R restarts and B pauses. Native MathML provides selectable mathematical content. Existing scenes remain unchanged.

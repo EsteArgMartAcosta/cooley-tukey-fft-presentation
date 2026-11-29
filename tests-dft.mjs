@@ -22,3 +22,13 @@ for(const k of [0,3,5,8,16,32]){
 }
 assert.throws(()=>dft(samples,64),RangeError);
 console.log('DFT spectral accuracy, bin symmetry, Parseval and phasor geometry verified.');
+
+// Exact four-point matrix-vector example from the mathematical study notes.
+const fourPointInput=[1,2,3,4];
+const fourPointExpected=[[10,0],[-2,2],[-2,0],[-2,-2]];
+for(let k=0;k<4;k++){
+  const coeff=dft(fourPointInput,k);
+  near(coeff.re,fourPointExpected[k][0]);
+  near(coeff.im,fourPointExpected[k][1]);
+}
+console.log('Exact four-point DFT matrix-vector example verified.');
