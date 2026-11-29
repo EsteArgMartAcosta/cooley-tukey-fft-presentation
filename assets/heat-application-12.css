@@ -1,0 +1,109 @@
+/* Heat equation · Spectral FFT application. Three linked scenes after the complexity proof. */
+.heat12-scene{--h-ink:#eef5eb;--h-mint:#9ce9c8;--h-amber:#f0c28a;--h-soft:#a1b9a9;--h-serif:"STIX Two Text",Georgia,serif;position:relative;isolation:isolate;overflow:hidden;color:var(--h-ink);font-family:"DM Sans",system-ui,sans-serif;background:radial-gradient(ellipse 52% 55% at 22% 36%,rgba(37,139,100,.17),transparent 82%),radial-gradient(ellipse 44% 60% at 85% 77%,rgba(199,152,79,.10),transparent 82%),#081d16}
+.heat12-scene *{box-sizing:border-box}
+.heat12-scene:before{content:"";pointer-events:none;position:absolute;inset:0;opacity:.19;background:repeating-linear-gradient(0deg,transparent 0 67px,rgba(161,208,181,.13) 68px),repeating-linear-gradient(90deg,transparent 0 96px,rgba(161,208,181,.12) 97px);mask-image:linear-gradient(to bottom,transparent,black 15%,black 82%,transparent)}
+.heat12-scene .h12-shell{position:relative;height:100%;width:100%;padding:clamp(20px,2.7vh,36px) clamp(22px,3.4vw,70px) clamp(72px,8vh,96px);display:flex;flex-direction:column;gap:clamp(14px,1.8vh,22px)}
+.heat12-scene .h12-header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px;min-height:clamp(106px,14vh,155px)}
+.heat12-scene .h12-eyebrow{font:600 11px/1.4 "DM Sans",sans-serif;letter-spacing:.18em;color:#9dcbb0;text-transform:uppercase;margin-bottom:10px}
+.heat12-scene .h12-title{font:400 clamp(36px,4.25vw,78px)/1.0 var(--h-serif);letter-spacing:-.045em;color:#f6f5eb;margin:0}
+.heat12-scene .h12-title em{font-weight:400;color:#a1e4c5}
+.heat12-scene .h12-summary{color:#b5c9b9;font-size:clamp(12px,1vw,17px);line-height:1.45;max-width:76ch;margin:10px 0 0}
+.heat12-scene .h12-slide-index{text-align:right;align-self:start;color:#9db7a4;font-size:10px;letter-spacing:.2em}
+.heat12-scene .h12-slide-index strong{display:block;margin-top:8px;color:#eac79a;font:italic 400 clamp(26px,3.5vw,51px) var(--h-serif);letter-spacing:-.04em}
+.heat12-scene .h12-main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(330px,.92fr);gap:clamp(13px,1.5vw,25px);min-height:0;flex:1}
+.heat12-scene .h12-panel{position:relative;min-width:0;border:1px solid rgba(153,214,175,.18);border-radius:clamp(16px,1.8vw,28px);background:linear-gradient(145deg,rgba(19,52,39,.78),rgba(6,26,21,.88));box-shadow:inset 0 1px rgba(246,255,234,.07),0 24px 66px rgba(0,0,0,.16);overflow:hidden;padding:clamp(16px,1.65vw,29px)}
+.heat12-scene .h12-panel:after{content:"";position:absolute;height:1px;top:0;left:12%;right:12%;background:linear-gradient(to right,transparent,rgba(161,233,187,.38),transparent);pointer-events:none}
+.heat12-scene .h12-panel-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a6c8b4;font-size:10px;letter-spacing:.135em;text-transform:uppercase;font-weight:600;margin-bottom:clamp(14px,2vh,24px)}
+.heat12-scene .h12-light{display:inline-flex;align-items:center;gap:8px;color:#e5d1ae}
+.heat12-scene .h12-light:before{content:"";width:7px;height:7px;border-radius:50%;background:#b8e9ba;box-shadow:0 0 14px #65db9c}
+.heat12-scene .h12-primary{display:flex;flex-direction:column;gap:7px}
+.heat12-scene .h12-chart-wrap{position:relative;flex:1;min-height:260px;display:flex}
+.heat12-scene .h12-chart-wrap svg{width:100%;height:100%;overflow:visible}
+.heat12-scene svg text{font:400 15px "DM Sans",sans-serif;fill:#9fb8aa}
+.heat12-scene .h12-gridline{stroke:#7fa48e;stroke-opacity:.20;stroke-width:1}
+.heat12-scene .h12-zero{stroke:#d1dfcf;stroke-opacity:.27;stroke-dasharray:4 9;stroke-width:1.2}
+.heat12-scene .h12-reference{stroke:#d6b68c;stroke-width:2;stroke-dasharray:7 8;opacity:.47;fill:none}
+.heat12-scene .h12-curve-glow{stroke:#82efca;stroke-width:11;opacity:.15;fill:none;filter:blur(6px)}
+.heat12-scene .h12-curve{stroke:#a5f5d5;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 6px rgba(79,208,148,.28))}
+.heat12-scene .h12-dot{fill:#eac18a;stroke:#102b22;stroke-width:1.5;transition:opacity .5s ease}
+.heat12-scene .h12-tip{fill:#a4eccb}
+.heat12-scene .h12-legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:11px;color:#bed1c1}
+.heat12-scene .h12-legend i{display:inline-block;width:20px;height:3px;margin-right:7px;vertical-align:middle;border-radius:10px}
+.heat12-scene .h12-legend .h12-l-current{background:#a7f1cc}
+.heat12-scene .h12-legend .h12-l-initial{background:#d5b283}
+.heat12-scene .h12-rod-shell{padding-top:clamp(14px,1.8vh,25px)}
+.heat12-scene .h12-rod-title{color:#afcab9;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:12px}
+.heat12-scene .h12-rod{height:clamp(22px,3.8vh,40px);width:100%;border-radius:28px;box-shadow:0 0 26px rgba(89,191,142,.09);border:1px solid rgba(240,239,222,.22);position:relative;background:#376959;overflow:hidden}
+.heat12-scene .h12-rod:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.16),transparent 42%,rgba(0,0,0,.24));pointer-events:none}
+.heat12-scene .h12-time{display:flex;gap:17px;align-items:center;margin-top:18px}
+.heat12-scene .h12-time-name{color:#bbd5c4;font-size:11px;letter-spacing:.13em;white-space:nowrap}
+.heat12-scene .h12-time-track{position:relative;height:5px;flex:1;border-radius:10px;background:rgba(157,196,171,.16)}
+.heat12-scene .h12-time-progress{position:absolute;height:100%;left:0;top:0;border-radius:10px;background:linear-gradient(90deg,#3eaf89,#c0eabb);transition:width .2s linear}
+.heat12-scene .h12-time-thumb{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#c4f3d7;transform:translate(-50%,-50%);box-shadow:0 0 13px #61bd99}
+.heat12-scene .h12-time-val{font:italic 25px var(--h-serif);white-space:nowrap;color:#e5d0ae}
+.heat12-scene .h12-aside{display:flex;flex-direction:column;gap:14px}
+.heat12-scene .h12-aside-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:17px}
+.heat12-scene .h12-eyeline{color:#98c5a8;font-weight:600;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.heat12-scene .h12-focus{font:400 clamp(22px,2.0vw,39px)/1.19 var(--h-serif);letter-spacing:-.025em;color:#f6f1de;margin:12px 0}
+.heat12-scene .h12-focus em{color:#a9e9cc;font-weight:400}
+.heat12-scene .h12-description{color:#b7cbba;font-size:clamp(13px,1.1vw,18px);line-height:1.55;margin:0}
+.heat12-scene .h12-equation{font:400 clamp(18px,1.7vw,31px)/1.3 "STIX Two Math","Cambria Math",Georgia,serif;letter-spacing:-.025em;color:#eee9db;text-align:center;padding:clamp(15px,2.3vh,30px) 10px;border-top:1px solid rgba(159,201,167,.16);border-bottom:1px solid rgba(159,201,167,.16)}
+.heat12-scene .h12-equation strong{font-weight:400;color:#aef2d0}
+.heat12-scene .h12-mode-row{display:grid;grid-template-columns:65px 1fr 62px;gap:11px;align-items:center;color:#d2dfce;font-size:12px}
+.heat12-scene .h12-mode-track{height:8px;border-radius:9px;background:#244333;overflow:hidden}
+.heat12-scene .h12-mode-fill{height:100%;background:linear-gradient(90deg,#388d77,#9de9c9);border-radius:9px;transition:width .18s}
+.heat12-scene .h12-mode-row:last-child .h12-mode-fill{background:linear-gradient(90deg,#966b41,#f2c68d)}
+.heat12-scene .h12-mode-row strong{font:400 16px var(--h-serif);text-align:right}
+.heat12-scene .h12-progress{margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}
+.heat12-scene .h12-beat-label{color:#9ec6b0;font-size:10px;letter-spacing:.15em;font-weight:600}
+.heat12-scene .h12-beat-count{font:italic 19px var(--h-serif);color:#e4c192}
+.heat12-scene .h12-progress-rail{height:3px;background:rgba(126,171,147,.23);grid-column:1/-1;border-radius:5px;overflow:hidden}
+.heat12-scene .h12-progress-rail span{display:block;height:100%;width:0%;background:linear-gradient(to right,#88dfba,#e5be8a);transition:width .4s}
+.heat12-scene .h12-spectrum-chart{width:100%;height:100%}
+.heat12-scene .h12-spectrum-bar{fill:#78d5ac;opacity:.92;transition:opacity .6s}
+.heat12-scene .h12-spectrum-bar.h12-special{fill:#e7bd85}
+.heat12-scene .h12-spectrum-bar.h12-silent{fill:#789885;opacity:.23}
+.heat12-scene .h12-spectrum-n{font:600 12px "DM Sans",sans-serif;fill:#bacfbf}
+.heat12-scene .h12-spectral-grid{stroke:#8eae99;stroke-opacity:.20;stroke-width:1}
+.heat12-scene .h12-spectral-glow{filter:drop-shadow(0 0 8px rgba(119,232,168,.16))}
+.heat12-scene .h12-pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.heat12-scene .h12-pipe-box{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;justify-content:center;min-height:78px;padding:12px 7px;border-radius:12px;border:1px solid rgba(168,212,174,.19);background:rgba(17,54,39,.76);color:#c4d2c5;transition:background .55s,border-color .55s,transform .55s,box-shadow .55s}
+.heat12-scene .h12-pipe-box b{color:#e2efdf;font:500 clamp(15px,1.2vw,21px) var(--h-serif)}
+.heat12-scene .h12-pipe-box small{color:#9bb9a6;font-size:10px;letter-spacing:.11em}
+.heat12-scene .h12-pipe-box.is-lit{transform:translateY(-5px);background:rgba(37,109,75,.58);border-color:#84ddb2;box-shadow:0 5px 25px rgba(81,191,141,.15)}
+.heat12-scene .h12-pipe-box.is-gold{background:rgba(109,81,42,.4);border-color:#d2b07a}
+.heat12-scene .h12-spectral-formula{font:400 clamp(20px,1.8vw,33px) "STIX Two Math",Georgia,serif;text-align:center;letter-spacing:-.02em;color:#ebf1df;padding:12px 8px;border-radius:13px;background:rgba(10,33,24,.47);border:1px solid rgba(134,191,153,.13)}
+.heat12-scene .h12-spectral-formula .h12-equation-highlight{color:#ecca95}
+.heat12-scene .h12-divider{height:1px;background:linear-gradient(to right,transparent,rgba(143,211,172,.33),transparent)}
+.heat12-scene .h12-k-comparison{display:flex;gap:12px;align-items:stretch}
+.heat12-scene .h12-k-box{flex:1;text-align:center;background:rgba(10,38,27,.8);border:1px solid rgba(134,183,150,.17);border-radius:13px;padding:15px 7px;min-width:0}
+.heat12-scene .h12-k-box small{display:block;color:#acc2b0;letter-spacing:.12em;font-size:9px}
+.heat12-scene .h12-k-box strong{display:block;color:#e9ddbc;font:italic 400 clamp(20px,2vw,37px) var(--h-serif);margin-top:5px}
+.heat12-scene .h12-matrix-top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-bottom:8px}
+.heat12-scene .h12-analytics-chart{width:100%;min-height:220px;flex:1}
+.heat12-scene .h12-analytics-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.heat12-scene .h12-chip{font-size:10px;color:#adc4b0;border:1px solid rgba(153,217,165,.19);border-radius:30px;padding:8px 12px;letter-spacing:.07em;transition:background .4s,color .4s,border-color .4s}
+.heat12-scene .h12-chip.is-active{background:rgba(98,206,156,.16);border-color:rgba(164,238,187,.54);color:#e8f4df}
+.heat12-scene .h12-op-row{display:grid;grid-template-columns:125px 1fr 86px;gap:14px;align-items:center;margin:12px 0;font-size:12px;color:#c1d1c3}
+.heat12-scene .h12-op-track{height:16px;border-radius:5px;background:rgba(143,190,158,.10);overflow:hidden}
+.heat12-scene .h12-op-bar{height:100%;width:0%;border-radius:5px;transition:width .6s ease}
+.heat12-scene .h12-op-bar.dft{background:linear-gradient(90deg,#7e6547,#edba79)}
+.heat12-scene .h12-op-bar.fft{background:linear-gradient(90deg,#38886d,#a1efc9)}
+.heat12-scene .h12-op-row strong{text-align:right;font:italic 17px var(--h-serif);color:#edf3e6}
+.heat12-scene .h12-big-number{font:400 clamp(31px,3.5vw,62px)/1 var(--h-serif);color:#e7cd9f;letter-spacing:-.05em}
+.heat12-scene .h12-meaning{font-size:11px;color:#adbfaf;line-height:1.5}
+.heat12-scene .h12-error-table{width:100%;border-collapse:collapse;color:#d4e2d3;font-size:12px}
+.heat12-scene .h12-error-table th{text-align:left;letter-spacing:.10em;color:#94b8a2;font-size:10px;padding:9px 5px;border-bottom:1px solid rgba(154,200,163,.24)}
+.heat12-scene .h12-error-table td{padding:9px 5px;border-bottom:1px solid rgba(154,200,163,.1);font-variant-numeric:tabular-nums}
+.heat12-scene .h12-error-table td:first-child{color:#e6bd87}
+.heat12-scene .h12-stat-note{padding:13px 15px;border-left:2px solid #c6ac83;background:rgba(144,113,69,.10);color:#d7dccb;font-size:12px;line-height:1.5;border-radius:0 8px 8px 0}
+.heat12-scene .h12-analysis-right{display:flex;flex-direction:column;gap:14px}
+.heat12-scene .h12-analysis-right .h12-panel{flex:1}
+.heat12-scene .h12-metric-top{display:flex;align-items:center;justify-content:space-between}
+.heat12-scene .h12-step-foot{font-size:12px;color:#9fbba9;line-height:1.45}
+@keyframes h12-sweep{0%{opacity:.15}50%{opacity:1}100%{opacity:.15}}
+.heat12-scene .h12-live-pulse{width:7px;height:7px;display:inline-block;border-radius:50%;background:#9ce9c8;animation:h12-sweep 2.1s ease-in-out infinite;box-shadow:0 0 12px #6ce0ae}
+@media(max-width:1150px){.heat12-scene .h12-main{grid-template-columns:minmax(0,1.4fr) minmax(290px,.91fr)}.heat12-scene .h12-title{font-size:clamp(32px,4vw,55px)}.heat12-scene .h12-shell{padding-left:22px;padding-right:22px}.heat12-scene .h12-focus{font-size:clamp(23px,2vw,33px)}.heat12-scene .h12-equation{font-size:20px}}
+@media(max-width:850px){.heat12-scene{overflow-y:auto}.heat12-scene .h12-shell{height:auto;min-height:100%;padding:26px 14px 86px}.heat12-scene .h12-header{min-height:0}.heat12-scene .h12-title{font-size:clamp(37px,7vw,63px)}.heat12-scene .h12-main{display:flex;flex-direction:column}.heat12-scene .h12-panel{padding:21px}.heat12-scene .h12-primary{min-height:490px}.heat12-scene .h12-chart-wrap{min-height:300px}.heat12-scene .h12-aside{min-height:355px}.heat12-scene .h12-analytics-chart{min-height:280px}.heat12-scene .h12-analysis-right .h12-panel{min-height:300px}.heat12-scene .h12-progress{margin-top:10px}}
+@media(max-width:520px){.heat12-scene .h12-header{grid-template-columns:1fr 55px}.heat12-scene .h12-title{font-size:35px}.heat12-scene .h12-summary{font-size:12px}.heat12-scene .h12-slide-index strong{font-size:26px}.heat12-scene .h12-primary{min-height:425px}.heat12-scene .h12-chart-wrap{min-height:245px}.heat12-scene .h12-panel{padding:15px}.heat12-scene .h12-pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.heat12-scene .h12-op-row{grid-template-columns:85px 1fr 64px;gap:6px;font-size:10px}.heat12-scene .h12-op-row strong{font-size:13px}.heat12-scene .h12-error-table{font-size:10px}.heat12-scene .h12-k-comparison{gap:6px}.heat12-scene .h12-description{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.heat12-scene *, .heat12-scene *:before,.heat12-scene *:after{animation:none!important;transition:none!important}}
