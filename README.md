@@ -62,3 +62,8 @@ Six seamless mathematical beats, styled to match the forest-green narrative, wit
 ## Scene 06 — Unit circle, Fourier modes, and sixteen-sample spectrum
 
 An animated, single-screen sequence with seven keyboard-controlled beats: the roots of unity on the complex unit circle; the positive-exponent mode vectors v_k; the Hermitian inner product X_k=⟨v_k,x⟩ and the negative-exponent DFT; geometric cancellation for orthogonality; the real sixteen-sample signal cos(2π·3n/16)+0.45 cos(2π·5n/16); its Euler exponential decomposition; and the exact four spectral peaks X3=X13=8, X5=X11=3.6. The circle and the plotted data are generated mathematically by JavaScript; they are not screenshot images. Original scenes and their interactive controls are preserved. All rendered text is in English; requested legacy 2.1–2.2 and 'Roots, modes, and Fourier coordinates' headings are absent.
+
+
+## Scene 07 — Fourier mathematics, sections 3.1–3.6
+
+Twenty keyboard-stepped proof moments follow the full handwritten derivations: Euler/roots of unity and periodicity, the finite geometric-series lemma, sums of roots, the entry-by-entry proof F_N*F_N=NI, the inverse F_N^{-1}=F_N*/N, the normalized unitary matrix U_N=F_N/sqrt(N), Parseval, and the orthogonal Fourier basis with coefficient X_k/N. Each beat has native MathML and a mathematically meaningful illustration (unit circle, cancelling phasors, matrix diagonalization, inversion, norm conservation and wave modes). Use Left/Right to move between proof steps, R to replay and B to pause illustration motion. The slide is titled Mathematical Foundations, with six chapter cues; no separate UI buttons.

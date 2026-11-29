@@ -559,6 +559,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     <link rel="stylesheet" href="./assets/fft-flow.css">
     <link rel="stylesheet" href="./assets/matrix-story.css">
     <link rel="stylesheet" href="./assets/fourier-modes.css">
+    <link rel="stylesheet" href="./assets/foundations.css">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -861,6 +862,23 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     <div class="fm-hint">← &nbsp; → <span>R TO REPLAY</span></div>
   </div>
 </section>
+      <section class="scene fdn-scene" id="fourier-foundations" data-step="0" data-scene-title="Fourier identities and their consequences" aria-label="Animated detailed proofs of roots of unity, geometric sums, Fourier orthogonality, inverse, Parseval, and Fourier mode expansion">
+  <div class="fdn-ambient" aria-hidden="true"></div>
+  <div class="fdn-topline"><div class="fdn-identity"><span class="fdn-numeral">07</span><span class="fdn-short-rule"></span><span>MATHEMATICAL FOUNDATIONS</span></div><div class="fdn-step"><span id="fdn-progress-number">01</span><span class="fdn-step-rule"></span><span id="fdn-progress-total">20</span></div></div>
+  <header class="fdn-heading" aria-live="polite"><p class="fdn-eyebrow" id="fdn-chapter">ROOTS OF UNITY</p><h2 id="fdn-title">One rotation. All the roots.</h2><p id="fdn-subtitle">Euler's formula gives the complex geometry behind the DFT.</p></header>
+  <div class="fdn-stage">
+    <div class="fdn-visual"><div class="fdn-visual-head"><span class="fdn-light-dot"></span><span id="fdn-visual-label">GEOMETRIC PICTURE</span><span class="fdn-visual-meta" id="fdn-visual-meta">N = 4</span></div>
+      <canvas id="fdn-canvas" role="img" aria-label="Animated unit circle, phasor sums, Fourier matrix orthogonality, normalization, and discrete Fourier modes"></canvas>
+      <div class="fdn-visual-caption" id="fdn-visual-caption">Clockwise rotations by −2π/N.</div>
+    </div>
+    <div class="fdn-proof" aria-label="Step-by-step mathematical proof">
+      <div class="fdn-proof-head"><span id="fdn-proof-tag">DEFINITION</span><span class="fdn-proof-index" id="fdn-proof-index">1 / 4</span></div>
+      <div class="fdn-lines" id="fdn-lines" aria-live="polite"></div>
+      <div class="fdn-conclusion" id="fdn-conclusion"></div>
+    </div>
+  </div>
+  <div class="fdn-footer"><div class="fdn-lesson" id="fdn-lesson">Complex roots lie on the unit circle.</div><div class="fdn-chapter-progress" id="fdn-chapter-progress" aria-label="Progress through six proof sections"></div><div class="fdn-hint">← &nbsp; → <span>STEP BY STEP</span><span class="fdn-hint-r">R TO REPLAY</span></div></div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -874,6 +892,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   <script src="./assets/fft-flow.js"></script>
   <script src="./assets/matrix-story.js"></script>
   <script src="./assets/fourier-modes.js"></script>
+  <script src="./assets/foundations.js"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1457,6 +1476,7 @@ const costLab = window.createCostScene(document.getElementById('direct-dft-cost'
 const fftFlow = window.createFFTFlow(document.getElementById('fft-recursion'));
 const matrixStory = window.createMatrixStory(document.getElementById('dft-linear-map'));
 const modeScene = window.createFourierModesScene(document.getElementById('fourier-modes'));
+const foundationsScene = window.createFourierFoundationsScene(document.getElementById('fourier-foundations'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1489,6 +1509,8 @@ class PresentationDeck {
     else matrixStory.deactivate();
     if (this.scenes[this.index]?.id === 'fourier-modes') modeScene.activate();
     else modeScene.deactivate();
+    if (this.scenes[this.index]?.id === 'fourier-foundations') foundationsScene.activate();
+    else foundationsScene.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1503,6 +1525,7 @@ class PresentationDeck {
     if (scene.id === 'fft-recursion' && fftFlow.next()) return;
     if (scene.id === 'dft-linear-map' && matrixStory.next()) return;
     if (scene.id === 'fourier-modes' && modeScene.next()) return;
+    if (scene.id === 'fourier-foundations' && foundationsScene.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1521,6 +1544,7 @@ class PresentationDeck {
     if (scene.id === 'fft-recursion' && fftFlow.previous()) return;
     if (scene.id === 'dft-linear-map' && matrixStory.previous()) return;
     if (scene.id === 'fourier-modes' && modeScene.previous()) return;
+    if (scene.id === 'fourier-foundations' && foundationsScene.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1552,6 +1576,8 @@ document.addEventListener('keydown', event => {
     matrixStory.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'fourier-modes' && !event.ctrlKey && !event.metaKey) {
     modeScene.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'fourier-foundations' && !event.ctrlKey && !event.metaKey) {
+    foundationsScene.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
@@ -1559,6 +1585,7 @@ document.addEventListener('keydown', event => {
     fftFlow.toggleMotion();
     matrixStory.toggleMotion();
     modeScene.toggleMotion();
+    foundationsScene.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1569,10 +1596,12 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); },
   replayFFTFlow: () => fftFlow.reset(),
   replayDFTMatrix: () => matrixStory.reset(),
   replayFourierModes: () => modeScene.reset(),
+  replayFourierFoundations: () => foundationsScene.reset(),
+  chooseFourierFoundationsStep: s => foundationsScene.setStep(s),
   chooseFourierBeat: b => modeScene.setBeat(b,true),
   chooseDFTMatrixBeat: b => matrixStory.setBeat(b),
   resetCostScene: () => costLab.reset(),
