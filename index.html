@@ -11,7 +11,396 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="./assets/styles.css">
+    <style>/* COOLE Y–TUKEY LIVE — independent academic presentation.
+   Minimal, full-bleed opening; no web-site chrome or visible controls. */
+:root {
+  color-scheme: light;
+  --paper: #f5f3ed;
+  --ink: #1b2b25;
+  --muted: #65736a;
+  --accent: #ac7054;
+  --display: "STIX Two Text", "Cambria Math", Georgia, serif;
+  --ui: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --page-gutter: clamp(26px, 6.4vw, 112px);
+}
+* { box-sizing: border-box; }
+html { height: 100%; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); font-family: var(--ui); }
+::selection { background: #b7896f; color: #fff; }
+.app-shell { position: relative; height: 100dvh; min-height: 560px; isolation: isolate; overflow: hidden; background: var(--paper); }
+.paper-grain { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .34; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E"); }
+.background-grid { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .16; background-image: linear-gradient(to right, rgba(60,93,76,.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(60,93,76,.1) 1px, transparent 1px); background-size: 76px 76px; }
+.presentation, .scene { position: relative; width: 100%; height: 100%; }
+.scene { display: none; }
+.scene.is-active { display: block; }
+.scene-cover { overflow: hidden; }
+.visual-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+.butterfly-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.visual-halo { position: absolute; z-index: 0; width: min(70vw, 1100px); height: min(82vh, 850px); top: 43%; right: -13%; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(ellipse,rgba(140,178,150,.15),rgba(151,168,139,.045) 48%,transparent 73%); animation: halo-breathe 17s ease-in-out infinite alternate; }
+.visual-halo-secondary { width: min(62vw,960px); height: min(67vh,660px); right: auto; left: -24%; top: 74%; background: radial-gradient(ellipse,rgba(196,160,123,.10),transparent 70%); animation-duration: 23s; animation-direction: alternate-reverse; }
+/* The network fills the entire viewport; a translucent wash protects title legibility without hiding it. */
+.visual-fade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(245,243,237,.67) 0%, rgba(245,243,237,.34) 33%, rgba(245,243,237,.06) 64%, rgba(245,243,237,.06) 100%), linear-gradient(0deg, rgba(245,243,237,.42), transparent 14%, transparent 83%, rgba(245,243,237,.15)); }
+.hero-content { position: absolute; z-index: 2; top: 48%; left: var(--page-gutter); right: var(--page-gutter); transform: translateY(-50%); width: auto; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; }
+.hero-title { display: flex; flex-direction: column; margin: 0; padding: 0; font-family: var(--display); font-weight: 400; letter-spacing: -.067em; color: var(--ink); text-wrap: nowrap; text-shadow: 0 0 34px rgba(245,243,237,.34); animation: title-enter 900ms cubic-bezier(.22,.8,.29,1) both; }
+.hero-title-first { display: block; font-size: clamp(65px, 9.05vw, 153px); line-height: 1.04; }
+.en-dash { color: #98735f; }
+.hero-title-second { display: block; align-self: flex-start; font-size: clamp(116px, 16.3vw, 264px); line-height: .97; font-style: italic; letter-spacing: -.077em; margin-top: -.06em; }
+.hero-accent { height: 2px; width: clamp(74px, 8vw, 130px); margin: clamp(16px, 2.9vh, 34px) 0 clamp(32px, 5.0vh, 54px) 5px; background: linear-gradient(to right,#ae7557 0%,#ae7557 66%,rgba(174,117,87,.12) 100%); animation: details-enter 900ms 180ms both; }
+.hero-metadata { display: flex; align-items: flex-start; flex-wrap: wrap; gap: clamp(24px,3.1vw,62px); margin-left: 5px; animation: details-enter 900ms 260ms both; }
+.meta-group { display: flex; flex-direction: column; gap: 10px; min-width: 128px; border-left: 1px solid rgba(82,114,91,.23); padding-left: clamp(14px,1.2vw,23px); }
+.meta-group:first-child { padding-left: 0; border-left: 0; }
+.meta-label { color: #89958b; font: 600 clamp(9px,.71vw,11px)/1.3 var(--ui); letter-spacing: .18em; }
+.meta-group strong { color: #2c4135; font: 500 clamp(14px,1.16vw,18px)/1.4 var(--ui); letter-spacing: -.015em; }
+.meta-presenter strong { max-width: 310px; }
+.presentation-footer { position: absolute; z-index: 5; left: 0; right: 0; bottom: clamp(25px,4.0vh,46px); display: flex; justify-content: center; pointer-events: none; }
+.footer-center { display: flex; align-items: center; gap: clamp(12px,1.5vw,24px); font: 600 11px/1 var(--ui); color: #60776a; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.footer-pagination-line { display: block; position: relative; height: 1px; width: clamp(95px,10vw,174px); background: rgba(79,119,92,.25); }
+.footer-pagination-line span { display: block; height: 2px; width: 100%; background: #799786; transform-origin: left center; transform: scaleX(1); transition: transform .42s ease; }
+/* Future slide reveals are built in and can be advanced with arrows/Space. */
+.scene [data-reveal]:not(.is-revealed) { opacity: 0; transform: translateY(18px); pointer-events: none; }
+.scene [data-reveal] { transition: opacity .52s ease, transform .52s ease; }
+.scene [data-reveal].is-revealed { opacity: 1; transform: translateY(0); }
+.scene [data-math] { font-family: var(--display); }
+@keyframes title-enter { from { opacity: 0; transform: translateY(15px); filter: blur(5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes details-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes halo-breathe { from { opacity: .7; scale: 1; } to { opacity: 1; scale: 1.07; } }
+@media (max-width: 1100px) {
+  .hero-title-first { font-size: clamp(56px, 9.25vw, 111px); }
+  .hero-title-second { font-size: clamp(106px, 18vw, 210px); }
+  .visual-fade { background: linear-gradient(90deg,rgba(245,243,237,.74),rgba(245,243,237,.38) 55%,rgba(245,243,237,.11)), linear-gradient(0deg,rgba(245,243,237,.4),transparent 20%,transparent 82%,rgba(245,243,237,.12)); }
+}
+@media (max-width: 700px) {
+  :root { --page-gutter: clamp(23px,6vw,42px); }
+  .app-shell { min-height: 610px; }
+  .hero-content { top: 45%; }
+  .hero-title-first { font-size: clamp(40px, 10.25vw, 73px); letter-spacing: -.068em; }
+  .hero-title-second { font-size: clamp(100px, 25vw, 178px); }
+  .hero-accent { margin: 24px 0 32px 1px; }
+  .hero-metadata { gap: 21px 25px; margin-left: 0; }
+  .meta-group { padding-left: 0; border-left: none; min-width: min(100%, 125px); gap: 6px; }
+  .meta-presenter { flex-basis: 100%; }
+  .meta-label { font-size: 9px; }
+  .meta-group strong { font-size: 13px; }
+  .visual-fade { background: linear-gradient(90deg,rgba(245,243,237,.70),rgba(245,243,237,.22)), linear-gradient(0deg,rgba(245,243,237,.48),transparent 20%,transparent 86%,rgba(245,243,237,.1)); }
+  .footer-center { font-size: 10px; }
+}
+@media (max-height: 630px) and (min-width: 701px) {
+  .hero-content { top: 46%; }
+  .hero-title-first { font-size: min(7.8vw, 95px); }
+  .hero-title-second { font-size: min(12.3vw, 145px); }
+  .hero-accent { margin: 15px 0 25px 3px; }
+  .hero-metadata { gap: 20px; }
+}
+@media (max-height: 710px) and (max-width: 700px) {
+  .hero-content { top: 43%; }
+  .hero-title-first { font-size: clamp(37px, 9.7vw, 67px); }
+  .hero-title-second { font-size: clamp(87px, 20vw, 139px); }
+  .hero-accent { margin: 14px 0 20px 0; }
+  .hero-metadata { gap: 14px 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+
+/* ───────────────────────────────────────────────────────────────────────
+   SCENE 02 / THE DFT — cinematic mathematics, not a static slide
+   ─────────────────────────────────────────────────────────────────────── */
+.scene-frequency {
+  overflow: hidden;
+  isolation: isolate;
+  background: #f5f3ed;
+}
+.frequency-ambient {
+  position: absolute; inset: 0; pointer-events: none; opacity: .8;
+  background:
+    radial-gradient(ellipse 44% 48% at 53% 56%,rgba(161,190,171,.15),transparent 78%),
+    radial-gradient(ellipse 31% 37% at 90% 55%,rgba(198,163,124,.105),transparent 75%),
+    linear-gradient(90deg,rgba(255,255,255,.18),transparent 65%);
+}
+.frequency-header { position: absolute; z-index: 3; top: clamp(29px,5.7vh,68px); left: var(--page-gutter); right: var(--page-gutter); }
+.frequency-kicker {
+  display: flex; align-items: center; gap: 13px; margin: 0 0 clamp(18px,2.2vh,25px);
+  color: #728276; font: 600 10px/1.4 var(--ui); letter-spacing: .185em;
+}
+.frequency-kicker-mark { display: inline-block; flex: 0 0 7px; width: 7px; height: 7px; transform: rotate(45deg); background: #ae7b5e; }
+.frequency-title {
+  margin: 0; color: #21372b; font: 400 clamp(49px,6.25vw,101px)/1.03 var(--display);
+  letter-spacing: -.063em; text-wrap: nowrap;
+  animation: title-enter .8s cubic-bezier(.22,.8,.29,1) both;
+}
+.frequency-title em { font-weight: 400; color: #a46c4f; font-style: italic; }
+.frequency-header-meta {
+  display: flex; align-items: center; gap: 17px; margin-top: 17px;
+  color: #76867a; font: 600 10px/1.3 var(--ui); letter-spacing: .15em;
+}
+.frequency-header-meta i { font: italic 15px/1 var(--display); letter-spacing: 0; }
+.frequency-header-meta sub { font-size: 8px; letter-spacing: 0; }
+.frequency-meta-divider { display: block; width: 3px; height: 3px; border-radius: 50%; background: #b5aca0; }
+.dft-stage { position: absolute; z-index: 2; top: 29%; left: 0; width: 100%; height: 50%; }
+#dft-canvas { width: 100%; height: 100%; display: block; touch-action: manipulation; }
+.dft-frequency-picker {
+  position: absolute; z-index: 4; right: 5.2%; bottom: 0; display: flex; align-items: center; gap: 7px;
+  opacity: 0; transform: translateY(9px); pointer-events: none;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.scene-frequency[data-step="3"] .dft-frequency-picker { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.frequency-picker-label { margin-right: 11px; color: #859187; font: 600 9px/1.5 var(--ui); letter-spacing: .14em; }
+.dft-frequency-picker button {
+  border: 1px solid #bec9be; border-radius: 99px; background: rgba(255,255,255,.30);
+  color: #68776c; padding: 9px 13px; font: 600 12px/1 var(--ui); font-variant-numeric: tabular-nums;
+  cursor: pointer; transition: background .22s, color .22s, border-color .22s, transform .22s;
+}
+.dft-frequency-picker button span { font: 400 10px/1 var(--ui); }
+.dft-frequency-picker button:hover { background: #fff; transform: translateY(-2px); }
+.dft-frequency-picker button:focus-visible { outline: 2px solid #aa7454; outline-offset: 3px; }
+.dft-frequency-picker button.is-active { color: #f5f3ed; border-color: #3d7459; background: #3d7459; }
+.frequency-bottom {
+  position: absolute; z-index: 3; left: var(--page-gutter); right: var(--page-gutter); bottom: clamp(74px,8.7vh,94px);
+  display: grid; grid-template-columns: minmax(270px,1fr) minmax(410px,1.25fr); gap: clamp(24px,6vw,100px); align-items: end;
+}
+.frequency-story { display: flex; gap: 17px; min-width: 0; align-items: flex-start; }
+.frequency-story-count { font: 400 31px/1 var(--display); color: #c19a81; font-variant-numeric: tabular-nums; padding-top: 4px; }
+.frequency-story-copy { border-left: 1px solid #c7cec5; padding-left: 20px; }
+.frequency-story h3 { margin: 0 0 8px; color: #2b4034; font: 400 clamp(22px,2.4vw,33px)/1.1 var(--display); letter-spacing: -.022em; }
+.frequency-story p { margin: 0; max-width: 365px; color: #758278; font: 400 13px/1.55 var(--ui); }
+.dft-equation-shell {
+  justify-self: end; text-align: right; color: #263d31;
+  opacity: 0; transform: translateY(13px); visibility: hidden;
+  transition: opacity .5s, transform .5s, visibility .5s;
+}
+.scene-frequency[data-step="2"] .dft-equation-shell,
+.scene-frequency[data-step="3"] .dft-equation-shell { opacity: 1; transform: none; visibility: visible; }
+.dft-equation-eyebrow { margin-bottom: 4px; color: #a1745b; font: 600 10px/1.2 var(--ui); letter-spacing: .16em; }
+
+.dft-math {
+  display: flex; justify-content: flex-end; align-items: center; gap: 11px;
+  height: 63px; white-space: nowrap; color: #263d31;
+  font: italic 400 clamp(27px,2.75vw,39px)/1 var(--display);
+}
+.dft-math-variable sub { font-size: .55em; vertical-align: -.25em; }
+.dft-math-equals { font-style: normal; padding: 0 2px; }
+.dft-math-sum { display: grid; grid-template-rows: 12px 31px 12px; align-items: center; justify-items: center; margin: 0 2px; }
+.dft-math-upper,.dft-math-lower { font: italic 400 13px/1 var(--display); }
+.dft-math-sigma { font: normal 400 45px/1 var(--display); }
+.dft-math-exp { display: inline-flex; align-items: flex-start; }
+.dft-math-exp sup { display: inline-flex; align-items: flex-start; font-size: .45em; vertical-align: super; font-style: normal; transform: translateY(-.32em); line-height: 1; }
+.dft-exp-fraction { display: inline-flex; flex-direction: column; text-align: center; font-size: 1em; font-style: italic; line-height: 1.12; }
+.dft-exp-fraction span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px 2px; }
+.dft-exp-fraction span:last-child { padding-top: 2px; }
+
+.dft-equation-outcome { margin: 10px 0 0; color: #77867c; font: 400 12px/1.2 var(--ui); letter-spacing: .015em; }
+.dft-equation-outcome strong { font-weight: 600; color: #ac7155; font-variant-numeric: tabular-nums; }
+.frequency-metric-rule { display: inline-block; height: 13px; width: 1px; vertical-align: middle; margin: 0 14px; background: #c5cfc3; }
+.dft-stage-footer {
+  position: absolute; z-index: 3; bottom: clamp(44px,5.4vh,65px); left: var(--page-gutter); right: var(--page-gutter);
+  display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+}
+.dft-navigation-hint { color: #7f9684; font: 500 12px/1.4 var(--ui); letter-spacing: .06em; }
+.dft-navigation-hint span { padding-left: 7px; color: #9da79d; font-size: 9px; letter-spacing: .15em; }
+.dft-step-progress { display: flex; gap: 7px; }
+.dft-step-progress span { width: 26px; height: 2px; background: #d5dcd2; transition: background .45s ease, width .45s ease; }
+.dft-step-progress span.is-current { width: 34px; background: #4d876a; }
+@media (max-width: 1120px) and (min-width: 761px) {
+  .frequency-title { font-size: clamp(44px,6.2vw,76px); }
+  .frequency-bottom { grid-template-columns: 1fr 1.1fr; gap: 30px; }
+  .dft-math { font-size: 28px; }
+  .dft-frequency-picker { right: 4.5%; }
+  .frequency-picker-label { display: none; }
+  .frequency-story p { font-size: 12px; max-width: 310px; }
+}
+@media (max-height: 740px) and (min-width: 761px) {
+  .frequency-header { top: 4%; }
+  .frequency-title { font-size: clamp(40px,5.8vw,73px); }
+  .frequency-kicker { margin-bottom: 12px; }
+  .frequency-header-meta { margin-top: 8px; }
+  .dft-stage { top: 29%; height: 51%; }
+  .frequency-bottom { bottom: 10%; }
+  .dft-stage-footer { bottom: 5.8%; }
+  .frequency-story p { font-size: 11px; }
+  .frequency-story h3 { font-size: 23px; }
+  .dft-math { font-size: 26px; }
+}
+@media (max-width: 760px) {
+  .frequency-header { top: 5.3%; }
+  .frequency-kicker { font-size: 9px; margin-bottom: 21px; letter-spacing: .13em; }
+  .frequency-title { text-wrap: wrap; font-size: clamp(43px,9.8vw,68px); max-width: 540px; line-height: 1.02; }
+  .frequency-title em { white-space: nowrap; }
+  .frequency-header-meta { margin-top: 18px; flex-wrap: wrap; font-size: 9px; gap: 10px; }
+  .dft-stage { top: 28%; height: 43%; }
+  .dft-frequency-picker { bottom: -38px; right: var(--page-gutter); gap: 5px; }
+  .frequency-picker-label { display: none; }
+  .dft-frequency-picker button { padding: 7px 11px; font-size: 11px; }
+  .frequency-bottom { display: block; left: var(--page-gutter); right: var(--page-gutter); bottom: 13%; }
+  .frequency-story { gap: 12px; }
+  .frequency-story-count { font-size: 26px; }
+  .frequency-story-copy { padding-left: 14px; }
+  .frequency-story h3 { font-size: 24px; margin-bottom: 4px; }
+  .frequency-story p { font-size: 12px; max-width: 320px; }
+  .dft-equation-shell { position: absolute; right: 0; bottom: calc(100% + 15px); width: 100%; }
+  .dft-equation-eyebrow { display: none; }
+  .dft-math { font-size: clamp(22px,5.3vw,28px); height: 48px; gap: 7px; }
+  .dft-math-sum { grid-template-rows: 9px 23px 9px; }
+  .dft-math-sigma { font-size: 32px; }
+  .dft-math-upper,.dft-math-lower { font-size: 10px; }
+  .dft-equation-outcome { margin: 5px 0 0; font-size: 11px; }
+  .dft-stage-footer { bottom: 7.8%; }
+  .dft-navigation-hint { font-size: 10px; }
+  .dft-navigation-hint span { display: none; }
+  .dft-step-progress span { width: 16px; }
+  .dft-step-progress span.is-current { width: 24px; }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .frequency-header { top: 4%; }
+  .frequency-kicker { margin-bottom: 12px; }
+  .frequency-title { font-size: clamp(36px,8.8vw,55px); }
+  .frequency-header-meta { margin-top: 8px; }
+  .dft-stage { top: 26%; height: 41%; }
+  .frequency-bottom { bottom: 14%; }
+  .dft-equation-shell { bottom: calc(100% + 5px); }
+  .dft-math { font-size: 21px; height: 44px; gap: 6px; }
+  .frequency-story h3 { font-size: 22px; }
+  .frequency-story p { font-size: 11px; }
+  .dft-frequency-picker { bottom: -36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-frequency *, .scene-frequency *:before, .scene-frequency *:after {
+    animation-duration: .01ms!important; transition-duration: .01ms!important;
+  }
+}
+/* Descriptive formula and captions must never obstruct the spectrum controls. */
+.frequency-bottom { pointer-events: none; }
+@media (max-height: 740px) and (min-width: 761px) {
+  .dft-stage { top: 28%; height: 45%; }
+}
+
+/* The phasor formula is the focus of beat 03; once the spectral controls are
+   revealed on compact screens, keep those controls unobstructed. */
+@media (max-width: 760px) {
+  .scene-frequency[data-step="3"] .dft-equation-shell { opacity: 0; visibility: hidden; }
+}
+</style>
+    <style>/* Scene 02 — one visual argument, minimal typography, and no controls. */
+.scene-frequency {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: #101715; color: #e9ebe3;
+  --intro-mint: #78b8a9; --intro-copper: #bf916c; --intro-muted: #a9b7ac;
+}
+.scene-frequency .intro-aura {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 62% 46% at 50% 52%, rgba(42,78,65,.26),transparent 78%),
+    radial-gradient(ellipse 43% 39% at 85% 14%,rgba(65,84,70,.07), transparent 76%);
+}
+.scene-frequency .intro-heading {
+  position: absolute; top: clamp(35px,6.5vh,75px);
+  width: 100%; padding: 0 clamp(22px,7vw,110px); text-align: center;
+}
+.scene-frequency .intro-overline {
+  margin: 0 0 clamp(12px,1.9vh,22px); color: #97aaa0;
+  font: 500 clamp(9px,.83vw,11px)/1.4 var(--ui);
+  letter-spacing: .23em;
+}
+.scene-frequency .intro-heading h2 {
+  margin: 0; color: #f0eee5;
+  font: 400 clamp(37px,4.5vw,72px)/1.12 var(--display);
+  letter-spacing: -.043em;
+}
+.scene-frequency .intro-heading h2 em {color: #a7c7b2; font-weight: 400; font-style: italic;}
+.scene-frequency .intro-figure {
+  width: min(92vw,1280px); height: clamp(230px,42vh,410px);
+  position: absolute; top: 46%; left: 50%; transform: translate(-50%,-50%);
+  border: 1px solid rgba(192,208,193,.15); border-radius: clamp(14px,1.8vw,24px);
+  background: linear-gradient(135deg,rgba(255,255,255,.015),rgba(255,255,255,.004));
+  box-shadow: 0 26px 80px rgba(0,0,0,.12); overflow: hidden;
+}
+.scene-frequency #intro-graphic { display: block; width:100%; height:100%; }
+.scene-frequency .intro-datum {stroke:#75857b;stroke-opacity:.19;stroke-width:1.4;}
+.scene-frequency .intro-wave {stroke: url(#intro-wave-gradient); stroke-width:3.5; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+.scene-frequency .intro-wave-halo {stroke:#68b9a8;stroke-opacity:.21;stroke-width:13;fill:none;filter:url(#intro-glow);}
+.scene-frequency .intro-sample-points circle {fill:#b7e4d8; stroke:#13231f;stroke-width:2; opacity:0;transition:opacity .4s ease, transform .6s ease; transform-box:fill-box;transform-origin:center;transform:scale(.25);}
+.scene-frequency[data-step="1"] .intro-sample-points circle,
+.scene-frequency[data-step="2"] .intro-sample-points circle,
+.scene-frequency[data-step="3"] .intro-sample-points circle {opacity:.9;transform:scale(1);}
+.scene-frequency .intro-tracer {fill:#d3b594;opacity:.92;}
+.scene-frequency .intro-tracer-halo {fill:#dcbd95;opacity:.12;}
+.scene-frequency .intro-machine {opacity:.22;transition:opacity .7s ease;}
+.scene-frequency[data-step="2"] .intro-machine, .scene-frequency[data-step="3"] .intro-machine {opacity:1;}
+.scene-frequency .intro-machine .input-wire {stroke:#c69b74;stroke-width:2.5;fill:none;stroke-opacity:.85;stroke-linecap:round;}
+.scene-frequency .intro-machine .output-wire {stroke:#77baa7;stroke-width:2.5;fill:none;stroke-opacity:.82;stroke-linecap:round;}
+.scene-frequency .intro-transform-ring {fill:#111c18;stroke:#668d79;stroke-opacity:.8;stroke-width:1.5;}
+.scene-frequency .intro-ring-small {fill:none;stroke-opacity:.13;}
+.scene-frequency .intro-sum-symbol {font: 400 40px var(--display);fill:#e8e9dd;}
+.scene-frequency .intro-particle {fill:#9ad1c1;filter:drop-shadow(0 0 4px rgba(139,214,185,.62));opacity:0;}
+.scene-frequency .intro-particle.warm {fill:#d3a47b;filter:drop-shadow(0 0 5px rgba(219,165,110,.55));}
+.scene-frequency[data-step="2"] .intro-particle,.scene-frequency[data-step="3"] .intro-particle {opacity:1;}
+.scene-frequency .intro-spectrum {opacity:.18;transition:opacity .8s ease;}
+.scene-frequency[data-step="3"] .intro-spectrum {opacity:1;}
+.scene-frequency .intro-spectrum .bar-zero {stroke:#80958a;stroke-opacity:.22;stroke-width:2.2;stroke-linecap:round;}
+.scene-frequency .intro-spectrum .bar {stroke:#91b7a7;stroke-opacity:.8;stroke-width:8;stroke-linecap:round;transform-box:fill-box;transform-origin:center bottom; transform:scaleY(.01);transition:transform .9s cubic-bezier(.24,.7,.18,1);}
+.scene-frequency .intro-spectrum .bar.peak {stroke:#83ccb2;stroke-width:11;stroke-opacity:1;filter: drop-shadow(0 0 7px rgba(118,195,168,.18));}
+.scene-frequency[data-step="3"] .intro-spectrum .bar {transform:scaleY(1);}
+.scene-frequency .intro-spectrum text {fill:#abc1b3;font: 400 15px var(--display);opacity:0;transition:opacity .7s .4s ease;}
+.scene-frequency[data-step="3"] .intro-spectrum text {opacity:1;}
+.scene-frequency .intro-labels text {fill:#eceae3;font:400 26px var(--display);letter-spacing:-.02em;}
+.scene-frequency .intro-figure-rule {position:absolute; width:1px;top:14%; bottom:20%;background:linear-gradient(transparent,rgba(191,207,189,.13),transparent);pointer-events:none;}
+.scene-frequency .intro-rule-left {left:33.3%;}.scene-frequency .intro-rule-right {left:66.7%;}
+.scene-frequency .intro-equation-area {
+  position: absolute; top: calc(46% + clamp(230px,42vh,410px)/2 + clamp(20px,3.2vh,38px));
+  left: 0; width: 100%; text-align:center; padding: 0 22px;
+}
+.scene-frequency .intro-sampling-line {
+  display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.2vw,50px);
+  white-space:nowrap; color:#e2e4d9;
+}
+.scene-frequency .intro-sampling-line math {font-family:"STIX Two Math","Cambria Math",var(--display);font-size:clamp(20px,2.5vw,34px);color:#eeeae1;}
+.scene-frequency .intro-sampling-line math:first-child {font-size:clamp(18px,2vw,28px);color:#a6c8b8;opacity:.36;transition:opacity .5s ease;}
+.scene-frequency[data-step="1"] .intro-sampling-line math:first-child,
+.scene-frequency[data-step="2"] .intro-sampling-line math:first-child,
+.scene-frequency[data-step="3"] .intro-sampling-line math:first-child {opacity:1;}
+.scene-frequency .intro-equation-bridge {height:1px;width:clamp(18px,4.2vw,68px);background:#8fa59b;opacity:.4;}
+.scene-frequency .intro-sampling-line math:last-child {opacity:.35;transition:opacity .7s ease;}
+.scene-frequency[data-step="2"] .intro-sampling-line math:last-child,
+.scene-frequency[data-step="3"] .intro-sampling-line math:last-child {opacity:1;}
+.scene-frequency .intro-caption {margin:clamp(14px,2.6vh,28px) 0 0;color:#99aca1;font:400 clamp(12px,1vw,15px)/1.45 var(--ui);letter-spacing:.01em;}
+.scene-frequency .intro-interaction-hint {position:absolute;bottom:clamp(68px,8.5vh,94px);right:clamp(26px,5.4vw,100px);color:#72897b;font:400 13px var(--ui);letter-spacing:.19em;}
+.app-shell:has(.scene-frequency.is-active) .footer-center {color:#a5c2ad;}
+.app-shell:has(.scene-frequency.is-active) .footer-pagination-line {background:rgba(162,192,171,.24);}
+.app-shell:has(.scene-frequency.is-active) #pagination-fill {background:#86b7a3;}
+@media(max-width:780px){
+  .scene-frequency .intro-heading {top:clamp(30px,5.6vh,45px);}
+  .scene-frequency .intro-heading h2 {font-size:clamp(32px,6.1vw,51px);}
+  .scene-frequency .intro-figure {width:96vw;height:clamp(250px,43vh,390px);top:48%;}
+  .scene-frequency .intro-equation-area {top:calc(48% + clamp(250px,43vh,390px)/2 + 17px);}
+  .scene-frequency .intro-sampling-line {gap:10px;flex-wrap:wrap;}
+  .scene-frequency .intro-sampling-line math {font-size:clamp(18px,3.7vw,27px);}
+  .scene-frequency .intro-sampling-line math:first-child {font-size:clamp(18px,3vw,22px);}
+  .scene-frequency .intro-equation-bridge {width:16px;}
+  .scene-frequency .intro-caption {margin-top:12px;font-size:11px;}
+  .scene-frequency .intro-figure-rule {top:19%;bottom:21%;}
+}
+@media(max-width:550px){
+  .scene-frequency .intro-overline {font-size:8px;}
+  .scene-frequency .intro-heading h2 {font-size:clamp(30px,7.5vw,43px);}
+  .scene-frequency .intro-figure {height:215px;min-height:215px;top:42%;}
+  .scene-frequency .intro-equation-area {top:calc(42% + 107px + 20px);}
+  .scene-frequency .intro-sampling-line {display:flex;flex-direction:column;gap:8px;}
+  .scene-frequency .intro-sampling-line math:first-child {font-size:18px;}
+  .scene-frequency .intro-sampling-line math:last-child {font-size:clamp(18px,4.7vw,25px);}
+  .scene-frequency .intro-equation-bridge {width:30px;}
+  .scene-frequency .intro-labels text {font-size:31px;}
+  .scene-frequency .intro-caption {margin-top:12px;}
+  .scene-frequency .intro-interaction-hint {bottom:58px;right:25px;}
+}
+@media(max-height:650px){
+  .scene-frequency .intro-heading {top:17px;}
+  .scene-frequency .intro-overline {margin-bottom:4px;}
+  .scene-frequency .intro-heading h2 {font-size:clamp(30px,5vw,49px);}
+  .scene-frequency .intro-figure {height:47vh;top:45%;}
+  .scene-frequency .intro-equation-area {top:calc(45% + 47vh/2 + 9px);}
+  .scene-frequency .intro-caption {margin-top:7px;}
+}
+@media(prefers-reduced-motion:reduce){.scene-frequency *{animation:none!important;transition:none!important;}}
+</style>
     <title>Cooley–Tukey FFT | IMPA</title>
   </head>
   <body>
@@ -52,52 +441,59 @@
           </div>
         </section>
 
-        <section class="scene scene-frequency" id="signal-to-spectrum" data-scene-title="From Signal to Spectrum" data-step="0" aria-label="The discrete Fourier transform: from signal to spectrum">
-          <div class="frequency-ambient" aria-hidden="true"></div>
-          <header class="frequency-header">
-            <p class="frequency-kicker"><span class="frequency-kicker-mark" aria-hidden="true"></span> 02 / THE DISCRETE FOURIER TRANSFORM</p>
-            <h2 class="frequency-title">From motion <em>to frequency.</em></h2>
-            <div class="frequency-header-meta" aria-label="Sampling details">
-              <span>1 SECOND</span><span class="frequency-meta-divider"></span>
-              <span><i>N</i> = 64</span><span class="frequency-meta-divider"></span>
-              <span><i>f</i><sub>s</sub> = 64 Hz</span>
-            </div>
+        <section class="scene scene-frequency" id="signal-to-spectrum" data-scene-title="Signal to Spectrum" data-step="0" aria-label="The discrete Fourier transform, from signal samples to frequencies">
+          <div class="intro-aura" aria-hidden="true"></div>
+          <header class="intro-heading">
+            <p class="intro-overline">02 &nbsp; / &nbsp; THE DISCRETE FOURIER TRANSFORM</p>
+            <h2>From signal <em>to spectrum.</em></h2>
           </header>
 
-          <div class="dft-stage" id="dft-stage">
-            <canvas id="dft-canvas" role="img" aria-label="Animated wave, its sampled values, actual complex DFT phasor sum, and one-sided amplitude spectrum. The two input frequencies are 3 and 8 hertz."></canvas>
-            <div class="dft-frequency-picker" id="dft-frequency-picker" aria-label="Choose a frequency bin to inspect">
-              <span class="frequency-picker-label">EXPLORE A COEFFICIENT</span>
-              <button type="button" data-bin="3" aria-pressed="true">03 <span>Hz</span></button>
-              <button type="button" data-bin="8" aria-pressed="false">08 <span>Hz</span></button>
-              <button type="button" data-bin="5" aria-pressed="false">05 <span>Hz</span></button>
-            </div>
+          <div class="intro-figure" aria-label="Animated diagram: sampled signal, discrete Fourier transform, and exact frequency spectrum">
+            <svg id="intro-graphic" viewBox="0 0 1200 365" role="img" aria-label="A sampled two-tone signal at left passes through a DFT illustration to produce frequencies 3 hertz and 8 hertz at right">
+              <defs>
+                <linearGradient id="intro-wave-gradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#85c8b9"/><stop offset="1" stop-color="#50afa8"/></linearGradient>
+                <linearGradient id="intro-spectrum-gradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9e0c7"/><stop offset="1" stop-color="#4fa99f"/></linearGradient>
+                <filter id="intro-glow" x="-110%" y="-110%" width="320%" height="320%"><feGaussianBlur stdDeviation="7"/></filter>
+              </defs>
+              <line class="intro-datum" x1="48" y1="195" x2="1150" y2="195"/>
+              <path id="intro-wave-halo" class="intro-wave-halo" d=""/>
+              <path id="intro-wave" class="intro-wave" d=""/>
+              <g id="intro-sample-points" class="intro-sample-points"></g>
+              <circle id="intro-tracer-halo" class="intro-tracer-halo" r="12" cx="100" cy="190"/>
+              <circle id="intro-tracer" class="intro-tracer" r="4.2" cx="100" cy="190"/>
+              <g id="intro-machine" class="intro-machine">
+                <g id="intro-wires"></g>
+                <circle class="intro-transform-ring" cx="606" cy="195" r="43"/>
+                <circle class="intro-transform-ring intro-ring-small" cx="606" cy="195" r="30"/>
+                <text class="intro-sum-symbol" x="606" y="206" text-anchor="middle">∑</text>
+                <circle id="intro-particle-a" class="intro-particle" cx="500" cy="168" r="4"/>
+                <circle id="intro-particle-b" class="intro-particle warm" cx="700" cy="234" r="3.5"/>
+              </g>
+              <g id="intro-spectrum" class="intro-spectrum"></g>
+              <g class="intro-labels" aria-hidden="true">
+                <text x="223" y="339" text-anchor="middle">Signal</text>
+                <text x="606" y="339" text-anchor="middle">DFT</text>
+                <text x="968" y="339" text-anchor="middle">Spectrum</text>
+              </g>
+            </svg>
+            <div class="intro-figure-rule intro-rule-left" aria-hidden="true"></div>
+            <div class="intro-figure-rule intro-rule-right" aria-hidden="true"></div>
           </div>
 
-          <div class="frequency-bottom">
-            <div class="frequency-story" aria-live="polite" aria-atomic="true">
-              <span class="frequency-story-count" id="dft-step-number">01</span>
-              <div class="frequency-story-copy">
-                <h3 id="dft-step-title">Observe</h3>
-                <p id="dft-step-text">Two oscillations, 3 Hz and 8 Hz, form a single continuous signal.</p>
-              </div>
+          <div class="intro-equation-area" aria-label="Discrete Fourier transform definition">
+            <div class="intro-sampling-line">
+              <math aria-label="x sub n equals s of n over 64"><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mi>s</mi><mo>(</mo><mfrac><mi>n</mi><mn>64</mn></mfrac><mo>)</mo></math>
+              <span class="intro-equation-bridge" aria-hidden="true"></span>
+              <math aria-label="X sub k equals the sum from n equals zero to 63 of x sub n times e to the negative 2 pi i k n over 64">
+                <msub><mi>X</mi><mi>k</mi></msub><mo>=</mo>
+                <munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mn>63</mn></munderover>
+                <msub><mi>x</mi><mi>n</mi></msub>
+                <msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mi>n</mi></mrow><mn>64</mn></mfrac></mrow></msup>
+              </math>
             </div>
-            <div class="dft-equation-shell" aria-label="Discrete Fourier transform equation">
-              <div class="dft-equation-eyebrow">THE TRANSFORM</div>
-              <div class="dft-math" role="math" aria-label="X sub k equals the sum from n equals zero to N minus one of x sub n times e to the negative two pi i k n over N">
-                <span class="dft-math-variable">X<sub>k</sub></span><span class="dft-math-equals">=</span>
-                <span class="dft-math-sum" aria-hidden="true"><span class="dft-math-upper">N−1</span><span class="dft-math-sigma">∑</span><span class="dft-math-lower">n=0</span></span>
-                <span class="dft-math-variable">x<sub>n</sub></span>
-                <span class="dft-math-exp">e<sup>−<span class="dft-exp-fraction"><span>2πikn</span><span>N</span></span></sup></span>
-              </div>
-              <p class="dft-equation-outcome">k = <strong id="dft-selected-k">03</strong><span class="frequency-metric-rule"></span>2|X<sub>k</sub>| / N = <strong id="dft-magnitude">1.00</strong></p>
-            </div>
+            <p class="intro-caption" id="intro-caption" aria-live="polite">A signal composed of two frequencies.</p>
           </div>
-
-          <div class="dft-stage-footer" aria-hidden="true">
-            <span class="dft-navigation-hint">← → <span>MOVE THROUGH THE MATHEMATICS</span></span>
-            <div class="dft-step-progress"><span class="is-current"></span><span></span><span></span><span></span></div>
-          </div>
+          <div class="intro-interaction-hint" aria-hidden="true">← &nbsp; →</div>
         </section>
       </main>
 
@@ -109,6 +505,542 @@
         </div>
       </footer>
     </div>
-  <script type="module" src="./assets/app.js"></script>
+  <script>
+/**
+ * Discrete Fourier Transform demonstration, with an exact test signal.
+ * One second sampled at Fs=64 Hz => N=64. The nonzero positive-frequency
+ * bins are 3 Hz and 8 Hz, with one-sided amplitudes 1 and 0.48.
+ * In the DFT convention X_k = sum_n x_n exp(-2*pi*i*k*n/N).
+ */
+const N = 64;
+const SAMPLE_RATE = 64;
+const COMPONENTS = Object.freeze([{ hz: 3, amplitude: 1 }, { hz: 8, amplitude: 0.48 }]);
+function signal(t) {
+  return Math.sin(2 * Math.PI * 3 * t) + 0.48 * Math.sin(2 * Math.PI * 8 * t);
+}
+const samples = Float64Array.from({ length: N }, (_, n) => signal(n / SAMPLE_RATE));
+
+function dft(input, k) {
+  const length = input.length;
+  if (!Number.isInteger(k) || k < 0 || k >= length) throw new RangeError('Frequency bin out of range');
+  let re = 0, im = 0;
+  for (let n = 0; n < length; n += 1) {
+    const theta = -2 * Math.PI * k * n / length;
+    re += input[n] * Math.cos(theta);
+    im += input[n] * Math.sin(theta);
+  }
+  return { re, im, magnitude: Math.hypot(re, im) };
+}
+const coefficients = Array.from({ length: N }, (_, k) => dft(samples, k));
+function oneSidedAmplitude(k) {
+  if (!Number.isInteger(k) || k < 0 || k > N / 2) throw new RangeError('One-sided frequency bin out of range');
+  const weight = (k === 0 || k === N / 2) ? 1 : 2;
+  return weight * coefficients[k].magnitude / N;
+}
+
+/** Cumulative tip positions for the true complex sum, scaled by 2/N. */
+function phasorPath(k) {
+  if (!Number.isInteger(k) || k < 0 || k > N / 2) throw new RangeError('Frequency bin out of range');
+  const path = [{ re: 0, im: 0 }];
+  let re = 0, im = 0;
+  for (let n = 0; n < N; n += 1) {
+    const theta = -2 * Math.PI * k * n / N;
+    re += (2 / N) * samples[n] * Math.cos(theta);
+    im += (2 / N) * samples[n] * Math.sin(theta);
+    path.push({ re, im });
+  }
+  return path;
+}
+
+/**
+ * True radix-2, 16-point FFT flow diagram.
+ * Every column is one stage. For each butterfly pair (i, i+2^s),
+ * horizontal wires preserve the two inputs while crossed wires feed
+ * the paired output; the actual arithmetic can be introduced in a later scene.
+ * Visual timing is illustrative and does not represent measured FFT runtime.
+ */
+function createButterfly(canvas, onStageChanged = () => {}) {
+  const ctx = canvas.getContext('2d', { alpha: true });
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const N = 16;
+  const stageCount = 4;
+  const baseColors = [
+    [70, 112, 91],
+    [172, 116, 81],
+    [75, 123, 126],
+    [117, 110, 147],
+  ];
+  const wires = [];
+  for (let stage = 0; stage < stageCount; stage += 1) {
+    const stride = 2 ** stage;
+    for (let start = 0; start < N; start += 2 * stride) {
+      for (let j = 0; j < stride; j += 1) {
+        const top = start + j;
+        const bottom = top + stride;
+        wires.push({ stage, source: top, destination: top, crossed: false });
+        wires.push({ stage, source: bottom, destination: bottom, crossed: false });
+        wires.push({ stage, source: top, destination: bottom, crossed: true });
+        wires.push({ stage, source: bottom, destination: top, crossed: true });
+      }
+    }
+  }
+
+  let width = 0;
+  let height = 0;
+  let scale = 1;
+  let stage = 0;
+  let paused = reducedMotion.matches;
+  let active = true;
+  let raf = 0;
+  let lastFrame = -1;
+  let timeOffset = 0;
+  let lastTimestamp = 0;
+  let manualStageUntil = 0;
+  let mouseX = 0;
+  let mouseY = 0;
+  let time = 0;
+  const columnCount = stageCount + 1;
+
+  const stageDescriptions = [
+    'Stage 1 · stride 1 · eight butterflies',
+    'Stage 2 · stride 2 · eight butterflies',
+    'Stage 3 · stride 4 · eight butterflies',
+    'Stage 4 · stride 8 · eight butterflies',
+  ];
+
+  function geometry() {
+    const xMin = Math.max(24, width * 0.035);
+    const xMax = width * 0.965;
+    const yMin = height * 0.085;
+    const yMax = height * 0.915;
+    const x = Array.from({ length: columnCount }, (_, i) =>
+      xMin + ((xMax - xMin) * i) / stageCount + mouseX * (i - 2) * 3,
+    );
+    const y = Array.from({ length: N }, (_, i) =>
+      yMin + ((yMax - yMin) * i) / (N - 1) + mouseY * Math.sin(i * 0.42) * 2.3,
+    );
+    return { x, y };
+  }
+
+  function curvePoint(x0, y0, x1, y1, t) {
+    // Bézier control points ease the transitions without changing endpoints.
+    const c1x = x0 + (x1 - x0) * 0.51;
+    const c2x = x1 - (x1 - x0) * 0.51;
+    const mt = 1 - t;
+    const X = mt ** 3 * x0 + 3 * mt ** 2 * t * c1x + 3 * mt * t ** 2 * c2x + t ** 3 * x1;
+    const Y = mt ** 3 * y0 + 3 * mt ** 2 * t * y0 + 3 * mt * t ** 2 * y1 + t ** 3 * y1;
+    return { x: X, y: Y };
+  }
+
+  function drawCurve(x0, y0, x1, y1) {
+    const control = (x1 - x0) * 0.51;
+    ctx.moveTo(x0, y0);
+    ctx.bezierCurveTo(x0 + control, y0, x1 - control, y1, x1, y1);
+  }
+
+  function drawLine(x1, y1, x2, y2, rgba, lineWidth) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = rgba;
+    ctx.lineWidth = lineWidth;
+    ctx.stroke();
+  }
+
+  function draw(elapsed) {
+    if (!ctx || width < 50 || height < 50 || !active) return;
+    ctx.clearRect(0, 0, width, height);
+    const { x, y } = geometry();
+    const major = stage;
+    const centerY = (y[0] + y[N - 1]) / 2;
+
+    // Quiet architectural alignment marks, without labels on the cover.
+    ctx.setLineDash([2, 10]);
+    x.forEach(columnX => {
+      drawLine(columnX, y[0] - 20, columnX, y[N - 1] + 20,
+        'rgba(68, 110, 84, .095)', .7);
+    });
+    ctx.setLineDash([]);
+
+    // Draw inactive wiring first, then the active radix-2 stage on top.
+    for (const active of [false, true]) {
+      for (const wire of wires) {
+        if ((wire.stage === major) !== active) continue;
+        const rgba = baseColors[wire.stage];
+        const x0 = x[wire.stage], x1 = x[wire.stage + 1];
+        const y0 = y[wire.source], y1 = y[wire.destination];
+        const alpha = active
+          ? wire.crossed ? 0.30 : 0.37
+          : wire.crossed ? 0.125 : 0.16;
+        ctx.beginPath();
+        drawCurve(x0, y0, x1, y1);
+        ctx.lineWidth = active ? (wire.crossed ? 1.32 : 1.22) : 0.75;
+        ctx.strokeStyle = `rgba(${rgba[0]}, ${rgba[1]}, ${rgba[2]}, ${alpha})`;
+        ctx.stroke();
+      }
+    }
+
+    // Data packets travel across ALL stages, so the entire page remains alive.
+    // The packets are illustrative rather than measured runtime data.
+    const activeWires = wires.filter(wire => wire.crossed);
+    activeWires.forEach((wire, i) => {
+      if ((i + Math.floor(i / 4)) % 4 !== 0) return;
+      const x0 = x[wire.stage], x1 = x[wire.stage + 1];
+      const y0 = y[wire.source], y1 = y[wire.destination];
+      const t = (elapsed * (0.047 + (i % 3) * .006) + (i * .131) + wire.stage * .11) % 1;
+      const p = curvePoint(x0, y0, x1, y1, t);
+      const edgeFade = Math.min(1, t * 6, (1 - t) * 6);
+      const [r, g, b] = baseColors[wire.stage];
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${edgeFade * (wire.stage === major ? .19 : .10)})`;
+      ctx.arc(p.x, p.y, 6.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${edgeFade * (wire.stage === major ? .75 : .40)})`;
+      ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Stage output nodes make the graph inspectable, without stealing focus.
+    for (let col = 0; col < columnCount; col += 1) {
+      for (let i = 0; i < N; i += 1) {
+        const activeNode = col === major || col === major + 1;
+        const alpha = activeNode ? 0.34 : .13;
+        ctx.beginPath();
+        ctx.fillStyle = activeNode ? `rgba(61,106,84,${alpha})` : `rgba(85,117,96,${alpha})`;
+        ctx.arc(x[col], y[i], activeNode ? 2.3 : 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // A gentle focus ring reacts to the active network stage.
+    const focusX = (x[major] + x[major + 1]) / 2;
+    const shimmer = 0.5 + 0.5 * Math.sin(elapsed * .65);
+    ctx.beginPath();
+    ctx.ellipse(focusX, centerY, (x[1] - x[0]) * 0.73, (y[N - 1] - y[0]) * .52, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(137,153,126,${.035 + shimmer * .016})`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  function renderFrame(timestamp) {
+    raf = 0;
+    if (!active || document.hidden) return;
+    if (!lastTimestamp) lastTimestamp = timestamp;
+    const delta = Math.min(timestamp - lastTimestamp, 100);
+    lastTimestamp = timestamp;
+    if (!paused) time += delta / 1000;
+    if (!paused && timestamp > manualStageUntil && Math.floor(time / 8) !== Math.floor((time - delta / 1000) / 8)) {
+      changeStage((stage + 1) % stageCount, false, timestamp);
+    }
+    // Refresh no more than ~40fps, enough for smooth but restrained motion.
+    if (timestamp - lastFrame >= 25 || lastFrame < 0) {
+      draw(time);
+      lastFrame = timestamp;
+    }
+    if (!paused && !document.hidden) raf = window.requestAnimationFrame(renderFrame);
+  }
+
+  function start() {
+    if (raf || !active || paused || document.hidden) return;
+    lastTimestamp = 0;
+    raf = window.requestAnimationFrame(renderFrame);
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    scale = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    draw(time);
+    if (!paused && active) start();
+  }
+
+  function changeStage(nextStage, manual = true, timestamp = performance.now()) {
+    stage = ((nextStage % stageCount) + stageCount) % stageCount;
+    if (manual) manualStageUntil = timestamp + 23000;
+    onStageChanged(stage, stageDescriptions[stage]);
+    draw(time);
+  }
+
+  function setMotion(nextPaused) {
+    paused = Boolean(nextPaused);
+    if (paused) {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      draw(time);
+    } else {
+      start();
+    }
+    return paused;
+  }
+
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(canvas);
+  const motionPreferenceChanged = event => setMotion(event.matches);
+  reducedMotion.addEventListener('change', motionPreferenceChanged);
+  const visibilityChanged = () => {
+    if (document.hidden) {
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+    } else if (!paused) start();
+  };
+  document.addEventListener('visibilitychange', visibilityChanged);
+  const pointerMoved = event => {
+    const rect = canvas.getBoundingClientRect();
+    mouseX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    mouseY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+  };
+  window.addEventListener('pointermove', pointerMoved, { passive: true });
+  resize();
+  changeStage(0, false);
+
+  return {
+    get stage() { return stage; },
+    get paused() { return paused; },
+    setStage: (next) => changeStage(next),
+    nextStage: () => changeStage(stage + 1),
+    previousStage: () => changeStage(stage - 1),
+    toggleMotion: () => setMotion(!paused),
+    setActive(next) {
+      active = Boolean(next);
+      if (!active) {
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = 0;
+      } else {
+        resize();
+        if (!paused) start();
+      }
+    },
+    destroy() {
+      resizeObserver.disconnect();
+      reducedMotion.removeEventListener('change', motionPreferenceChanged);
+      document.removeEventListener('visibilitychange', visibilityChanged);
+      window.removeEventListener('pointermove', pointerMoved);
+      if (raf) window.cancelAnimationFrame(raf);
+    },
+  };
+}
+
+
+/** A minimal, mathematically faithful three-panel motivation for the DFT.
+ * No UI controls, no extra cases, and no hidden numerical approximations.
+ */
+function createDFTLab(section) {
+  const svg = section.querySelector('#intro-graphic');
+  const NS = 'http://www.w3.org/2000/svg';
+  const wave = svg.querySelector('#intro-wave');
+  const halo = svg.querySelector('#intro-wave-halo');
+  const nodes = svg.querySelector('#intro-sample-points');
+  const wires = svg.querySelector('#intro-wires');
+  const spectrum = svg.querySelector('#intro-spectrum');
+  const tracer = svg.querySelector('#intro-tracer');
+  const tracerHalo = svg.querySelector('#intro-tracer-halo');
+  const pa = svg.querySelector('#intro-particle-a');
+  const pb = svg.querySelector('#intro-particle-b');
+  const caption = section.querySelector('#intro-caption');
+  const reduced = window.matchMedia('(prefers-reduced-motion:reduce)');
+  const text = [
+    'A signal composed of two frequencies.',
+    '64 equally spaced samples turn the signal into data.',
+    'Each coefficient combines every sample through the DFT.',
+    'Its spectrum reveals components at 3 Hz and 8 Hz.',
+  ];
+  const el = (tag,attrs={})=>{
+    const e=document.createElementNS(NS,tag);
+    Object.entries(attrs).forEach(([key,val])=>e.setAttribute(key,String(val)));
+    return e;
+  };
+  const x0=78,x1=385,base=195,amp=56;
+  const point = t => ({x:x0+(x1-x0)*t,y:base-amp*signal(t)});
+  const commands=[];
+  for(let j=0;j<=800;j++){
+    const p=point(j/800);
+    commands.push(`${j?'L':'M'}${p.x.toFixed(2)},${p.y.toFixed(2)}`);
+  }
+  const d=commands.join(' ');
+  wave.setAttribute('d',d);halo.setAttribute('d',d);
+  for(let n=0;n<N;n++){
+    const p=point(n/N);
+    const c=el('circle',{cx:p.x,cy:p.y,r:n%8===0?5:2.5});
+    c.style.transitionDelay=`${Math.round(n*11)}ms`;
+    nodes.appendChild(c);
+  }
+  const leftWires=[], rightWires=[];
+  for(let j=0;j<5;j++){
+    const y=137+j*29;
+    const a=el('path',{'class':'input-wire',d:`M 458 ${y} L 508 ${y} Q 551 ${y} 578 ${195}`});
+    const b=el('path',{'class':'output-wire',d:`M 635 195 Q 659 ${y} 697 ${y} L 745 ${y}`});
+    wires.append(a,b);leftWires.push(a);rightWires.push(b);
+  }
+  const baseBar=277;
+  const s0=818,s1=1120;
+  const bx = k=>s0+(s1-s0)*k/16;
+  const line=el('line',{x1:s0-3,y1:baseBar,x2:s1+3,y2:baseBar,stroke:'#7d8c80','stroke-opacity':'.24','stroke-width':'1'});
+  spectrum.append(line);
+  for(let k=0;k<=16;k++){
+    const x=bx(k);const amplitude=oneSidedAmplitude(k);
+    const h=amplitude*165;
+    const zero=el('line',{'class':'bar-zero',x1:x,y1:baseBar,x2:x,y2:baseBar-4});
+    spectrum.appendChild(zero);
+    if(h>1e-4){
+      const bar=el('line',{'class':'bar peak',x1:x,y1:baseBar,x2:x,y2:baseBar-h});
+      bar.style.transitionDelay = `${k===3?100:300}ms`;
+      spectrum.appendChild(bar);
+    }
+  }
+  for(const k of [3,8]){
+    const a=oneSidedAmplitude(k),x=bx(k),h=a*165;
+    const label=el('text',{x,y:baseBar-h-24,'text-anchor':'middle'});
+    label.textContent=`${k} Hz`;
+    spectrum.appendChild(label);
+  }
+  const lane1=leftWires[2],lane2=rightWires[2];
+  let step=0,active=false,motion=!reduced.matches,frame=0,timestamp0=0;
+  function setStep(next){
+    step=Math.max(0,Math.min(3,Number(next)||0));
+    section.dataset.step=String(step);
+    caption.textContent=text[step];
+  }
+  function draw(ms){
+    frame=0;
+    if(!active || document.hidden)return;
+    if(!timestamp0) timestamp0=ms;
+    const elapsed=motion?(ms-timestamp0)/1000:0;
+    const t=motion?(elapsed*.16)%1:0.31;
+    const p=point(t);
+    tracer.setAttribute('cx',p.x);tracer.setAttribute('cy',p.y);
+    tracerHalo.setAttribute('cx',p.x);tracerHalo.setAttribute('cy',p.y);
+    if(step>=2){
+      const q=(elapsed*.28)%1;
+      const v=lane1.getPointAtLength(lane1.getTotalLength()*q);
+      const w=lane2.getPointAtLength(lane2.getTotalLength()*((q+.4)%1));
+      pa.setAttribute('cx',v.x);pa.setAttribute('cy',v.y);
+      pb.setAttribute('cx',w.x);pb.setAttribute('cy',w.y);
+    }
+    if(motion)frame=requestAnimationFrame(draw);
+  }
+  const schedule=()=>{if(active&&!frame){timestamp0=0;frame=requestAnimationFrame(draw);}};
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){cancelAnimationFrame(frame);frame=0;}
+    else schedule();
+  });
+  reduced.addEventListener('change',e=>{motion=!e.matches;cancelAnimationFrame(frame);frame=0;schedule();});
+  setStep(0);
+  return {
+    get step(){return step;},
+    setStep,
+    get active(){return active;},
+    activate(){active=true;schedule();},
+    deactivate(){active=false;cancelAnimationFrame(frame);frame=0;},
+    toggleMotion(){motion=!motion;cancelAnimationFrame(frame);frame=0;schedule();},
+    selectFrequency(){/* No numerical controls in the motivational scene. */},
+  };
+}
+
+
+const PRESENTATION = {
+  presenter: 'David Esteban Martínez Costa',
+};
+document.querySelectorAll('[data-presenter]').forEach(node => {
+  node.textContent = PRESENTATION.presenter;
+});
+
+const butterfly = createButterfly(document.getElementById('butterfly'));
+const dftLab = createDFTLab(document.getElementById('signal-to-spectrum'));
+
+/* Each future .scene is a full-screen scene. Each [data-reveal] within it is
+ * exposed in order before navigation proceeds to the following scene. */
+class PresentationDeck {
+  constructor() {
+    this.scenes = [...document.querySelectorAll('.scene')];
+    const hash = decodeURIComponent(location.hash).slice(1);
+    const initial = this.scenes.findIndex(scene => scene.id === hash);
+    this.index = initial >= 0 ? initial : Math.max(0, this.scenes.findIndex(scene => scene.classList.contains('is-active')));
+    this.counter = document.getElementById('slide-counter');
+    this.total = document.getElementById('slide-total');
+    this.progress = document.getElementById('pagination-fill');
+    this.update();
+  }
+  update() {
+    this.scenes.forEach((scene, i) => {
+      const active = i === this.index;
+      scene.classList.toggle('is-active', active);
+      scene.setAttribute('aria-hidden', String(!active));
+      if (active && location.hash !== `#${scene.id}`) history.replaceState(null, '', `#${scene.id}`);
+    });
+    butterfly.setActive(this.scenes[this.index]?.id === 'opening');
+    if (this.scenes[this.index]?.id === 'signal-to-spectrum') dftLab.activate();
+    else dftLab.deactivate();
+    this.counter.textContent = String(this.index + 1).padStart(2, '0');
+    this.total.textContent = String(this.scenes.length).padStart(2, '0');
+    this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
+  }
+  next() {
+    const scene = this.scenes[this.index];
+    if (scene.id === 'signal-to-spectrum' && dftLab.step < 3) {
+      dftLab.setStep(dftLab.step + 1);
+      return;
+    }
+    const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
+    if (reveal) { reveal.classList.add('is-revealed'); return; }
+    if (this.index < this.scenes.length - 1) {
+      this.index += 1;
+      if (this.scenes[this.index].id === 'signal-to-spectrum') dftLab.setStep(0);
+      this.update();
+    }
+  }
+  previous() {
+    const scene = this.scenes[this.index];
+    if (scene.id === 'signal-to-spectrum' && dftLab.step > 0) {
+      dftLab.setStep(dftLab.step - 1);
+      return;
+    }
+    const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
+    if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
+    if (this.index > 0) { this.index -= 1; this.update(); }
+  }
+  jumpTo(id) {
+    const index = this.scenes.findIndex(scene => scene.id === id);
+    if (index < 0) return;
+    this.index = index; this.update();
+  }
+}
+const deck = new PresentationDeck();
+
+// Presenter shortcuts remain available without adding visual interface clutter.
+document.addEventListener('keydown', event => {
+  const target = event.target;
+  if (target instanceof HTMLElement && (target.matches('input,textarea,select') || target.isContentEditable)) return;
+  if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+    event.preventDefault(); deck.next();
+  } else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+    event.preventDefault(); deck.previous();
+  } else if (event.key.toLowerCase() === 'f' && !event.ctrlKey && !event.metaKey) {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else document.documentElement.requestFullscreen?.();
+  } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
+    butterfly.toggleMotion();
+    dftLab.toggleMotion();
+  }
+});
+window.addEventListener('hashchange', () => {
+  const next = deck.scenes.findIndex(scene => `#${scene.id}` === location.hash);
+  if (next >= 0 && next !== deck.index) { deck.index = next; deck.update(); }
+});
+window.CooleyTukeyLecture = {
+  next: () => deck.next(),
+  previous: () => deck.previous(),
+  chooseStage: stage => butterfly.setStage(stage - 1),
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); },
+  selectFrequency: k => dftLab.selectFrequency(k),
+  chooseDFTStep: s => dftLab.setStep(s),
+  jumpToScene: id => deck.jumpTo(id),
+};
+
+</script>
   </body>
 </html>
