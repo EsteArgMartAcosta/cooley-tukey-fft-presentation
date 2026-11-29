@@ -51,4 +51,11 @@ for(let k=0;k<8;k++){
 }
 const recurrence=(N,c)=>N===1?0:2*recurrence(N/2,c)+c*N;
 for(const N of [1,2,4,8,16,32,64])for(const c of [1,3,2.5])close(recurrence(N,c),c*N*Math.log2(N));
-console.log('Bit reversal, DIT FFT, impulse example, butterfly counts, and normalized recurrence verified.');
+for(const N of [2,4,8,16,32,64,128])for(const C of [0.5,1,3]){
+  const m=Math.log2(N);
+  const levels=Array.from({length:m},(_,j)=>(2**j)*C*(N/(2**j)));
+  levels.forEach(v=>close(v,C*N));
+  close(levels.reduce((sum,v)=>sum+v,0),C*N*m);
+  close(levels.reduce((sum,v)=>sum+v,0),recurrence(N,C));
+}
+console.log('Bit reversal, DIT FFT, butterfly counts and level-by-level recurrence verified.');

@@ -37,9 +37,19 @@
     {chapter:'OPERATION COUNT',lead:'Multiply butterflies per stage by the number of stages.',foot:'For eight samples: 4 × 3 = 12 butterflies.',lines:[math(symbols.B),`<div class="fft11-math-line sub">B(8) = 4 × 3 = <strong>12</strong></div>`]},
     {chapter:'OPERATION COUNT',lead:'Each butterfly uses one complex product and two sums/subtractions.',foot:'These counts include trivial twiddles such as multiplication by 1.',lines:[math(symbols.M),math(symbols.A)]},
     {chapter:'SOLVING THE RECURRENCE',lead:'Two half-size problems, followed by linear-time combination.',foot:'The base case T(1)=0; c>0 measures combination work per element.',lines:[math(symbols.Rec),math(row(T(mn(1)),mo('='),mn(0)))]},
-    {chapter:'SOLVING THE RECURRENCE',lead:'The total work at each internal recursion level is cN.',foot:'At depth j: 2ʲ subproblems of size N/2ʲ. Their combined work is cN.',lines:[math(row(sup(mn(2),mi('j')),mo('·'),frac(row(c,N),sup(mn(2),mi('j'))),mo('='),c,N)),`<div class="fft11-math-line sub">There are log₂ N internal levels.</div>`]},
-    {chapter:'SOLVING THE RECURRENCE',lead:'Solve the recurrence explicitly by dividing by the problem size.',foot:'Let N=2ᵐ, gₘ=T(2ᵐ)/2ᵐ. Then g₀=0.',lines:[math(row(frac(T(sup(mn(2),mi('m'))),sup(mn(2),mi('m'))),mo('='),frac(T(sup(mn(2),row(mi('m'),mo('−'),mn(1)))),sup(mn(2),row(mi('m'),mo('−'),mn(1)))),mo('+'),c)), math(row(sub(mi('g'),mi('m')),mo('='),sub(mi('g'),row(mi('m'),mo('−'),mn(1))),mo('+'),c))]},
-    {chapter:'SOLVING THE RECURRENCE',lead:'Iterating the normalized recurrence gives the exact growth rate.',foot:'The FFT evaluates the same DFT with Θ(N log₂ N) work.',lines:[math(row(sub(mi('g'),mi('m')),mo('='),mi('m'),c)),`<div class="fft11-math-line hero">${math(symbols.tN)}</div>`]},
+
+    {chapter:'SOLVING THE RECURRENCE',lead:'Every internal level performs exactly the same amount of work.',foot:'At depth j, there are 2ʲ subproblems of size N/2ʲ, so their total combination work is cN.',lines:["<div class=\"fft11-level-table\" role=\"table\" aria-label=\"Cost at each internal recursion level\"><div class=\"fft11-level-row heading\" role=\"row\"><span>LEVEL</span><span>PROBLEMS</span><span>SIZE</span><span>WORK</span></div><div class=\"fft11-level-row\" role=\"row\" style=\"--row-index:0\"><span>0</span><span>1</span><span>N</span><strong>cN</strong></div><div class=\"fft11-level-row\" role=\"row\" style=\"--row-index:1\"><span>1</span><span>2</span><span>N/2</span><strong>cN</strong></div><div class=\"fft11-level-row\" role=\"row\" style=\"--row-index:2\"><span>2</span><span>4</span><span>N/4</span><strong>cN</strong></div><div class=\"fft11-level-row general\" role=\"row\" style=\"--row-index:3\"><span>j</span><span>2ʲ</span><span>N/2ʲ</span><strong>cN</strong></div></div>", math(row(sup(mn(2),mi('j')),mo('·'),c,par(frac(N,sup(mn(2),mi('j')))),mo('='),c,N))]},
+    {chapter:'SOLVING THE RECURRENCE',lead:'How many levels? Keep halving the size until it reaches one.',foot:'Only the m = log₂N internal levels require combination work; leaves have T(1) = 0.',lines:[
+      math(row(N,mo('→'),frac(N,mn(2)),mo('→'),frac(N,mn(4)),mo('→'),mo('…'),mo('→'),mn(1))),
+      math(row(frac(N,sup(mn(2),mi('m'))),mo('='),mn(1),mo('⇒'),sup(mn(2),mi('m')),mo('='),N)),
+      math(row(mi('m'),mo('='),logN))
+    ]},
+    {chapter:'SOLVING THE RECURRENCE',lead:'Multiply the cost per level by the number of combining levels.',foot:'Thus T(N) = cN log₂N exactly for powers of two, and T(N) = Θ(N log N).',lines:[
+      "<div class=\"fft11-cost-product\"><span class=\"fft11-cost-term\"><strong>cN</strong><small>WORK PER LEVEL</small></span><span class=\"fft11-cost-times\">×</span><span class=\"fft11-cost-term\"><strong>log₂ N</strong><small>COMBINING LEVELS</small></span></div>",
+      math(row(T(N),mo('='),c,N,logN)),
+      math(row(T(N),mo('='),mi('Θ'),par(row(N,logN))))
+    ]},
+
   ];
   const total=config.length;
   window.createBitReversalCostScene=function(section){
