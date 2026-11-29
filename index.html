@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="Cooley–Tukey FFT — Numerical Analysis, IMPA. An immersive mathematical presentation.">
+    <meta property="og:title" content="Cooley–Tukey FFT · Numerical Analysis · IMPA">
+    <meta property="og:description" content="An immersive, animated mathematical presentation.">
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="./assets/styles.css">
+    <title>Cooley–Tukey FFT | IMPA</title>
+    
+  </head>
+  <body>
+    <div class="app-shell" id="app">
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="background-grid" aria-hidden="true"></div>
+
+      <main id="presentation" class="presentation" aria-label="Cooley–Tukey FFT presentation">
+        <!-- Future scenes can be added here, each with optional data-reveal steps. -->
+        <section class="scene scene-cover is-active" id="opening" data-scene-title="Opening" aria-label="Cover: Cooley–Tukey FFT">
+          <div class="visual-field" aria-hidden="true">
+            <div class="visual-halo"></div>
+            <div class="visual-halo visual-halo-secondary"></div>
+            <canvas id="butterfly" class="butterfly-canvas"></canvas>
+            <div class="visual-fade"></div>
+          </div>
+
+          <div class="hero-content">
+            <h1 class="hero-title" aria-label="Cooley–Tukey FFT">
+              <span class="hero-title-first">Cooley<span class="en-dash">–</span>Tukey</span>
+              <span class="hero-title-second">FFT</span>
+            </h1>
+            <div class="hero-accent" aria-hidden="true"></div>
+            <div class="hero-metadata">
+              <div class="meta-group">
+                <span class="meta-label">COURSE</span>
+                <strong>Numerical Analysis</strong>
+              </div>
+              <div class="meta-group">
+                <span class="meta-label">INSTITUTE</span>
+                <strong>IMPA</strong>
+              </div>
+              <div class="meta-group meta-presenter">
+                <span class="meta-label">PRESENTED BY</span>
+                <strong data-presenter>David Esteban Martínez Costa</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="presentation-footer" aria-label="Presentation progress">
+        <div class="footer-center" aria-label="Presentation slide status">
+          <span id="slide-counter">01</span>
+          <span class="footer-pagination-line"><span id="pagination-fill"></span></span>
+          <span id="slide-total">01</span>
+        </div>
+      </footer>
+    </div>
+  <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>

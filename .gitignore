@@ -1,0 +1,5 @@
+# Static site source; build artifacts are ignored.
+_site/
+.DS_Store
+node_modules/
+*.log
