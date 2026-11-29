@@ -73,8 +73,8 @@
   ];
   const trans=[
     {tag:'FROM SAMPLES TO FREQUENCIES',t:0,lead:'We already know the tool: the radix-2 FFT.',detail:'Start with 64 samples. Cooley–Tukey computes exactly the same discrete Fourier transform as the direct formula, with fewer operations.',formula:'samples → <strong>FFT</strong> → Fourier coefficients',stage:1},
-    {tag:'THE FFT IS NOT THE PDE SOLVER',t:0,lead:'The FFT converts the spatial data into modes.',detail:'Each frequency has its own coefficient. The transformed heat equation will tell us how that coefficient evolves.',formula:'<i>u</i>(<i>x</i>,<i>t</i>) = Σ <i>c</i><sub>k</sub>(<i>t</i>) <i>e</i><sup>ikx</sup>',stage:1},
-    {tag:'THE KEY IDENTITITY',t:0,lead:'Spatial derivatives become simple multipliers.',detail:'Differentiating a Fourier mode twice multiplies it by minus its frequency squared.',formula:'∂<sub>xx</sub> <i>e</i><sup>ikx</sup> = <strong>−<i>k</i><sup>2</sup></strong> <i>e</i><sup>ikx</sup>',stage:2},
+    {tag:'THE FFT IS NOT THE PDE SOLVER',t:0,lead:'The FFT converts the spatial data into modes.',detail:'Each frequency has its own coefficient. The transformed heat equation will tell us how that coefficient evolves.',formula:'<i>u</i>(<i>x</i>,<i>t</i>) = Σ <i>c</i><sub>k</sub>(<i>t</i>) <i>e</i><sup>ikx</sup>',stage:2},
+    {tag:'THE KEY IDENTITY',t:0,lead:'Spatial derivatives become simple multipliers.',detail:'Differentiating a Fourier mode twice multiplies it by minus its frequency squared.',formula:'∂<sub>xx</sub> <i>e</i><sup>ikx</sup> = <strong>−<i>k</i><sup>2</sup></strong> <i>e</i><sup>ikx</sup>',stage:2},
     {tag:'A SIMPLE DIFFERENTIAL EQUATION',t:0,lead:'One independent equation for each frequency.',detail:'The original PDE is now a family of scalar ordinary differential equations.',formula:'<i>c</i>′<sub>k</sub>(<i>t</i>) = −<i>k</i><sup>2</sup> <i>c</i><sub>k</sub>(<i>t</i>)',stage:2},
     {tag:'SOLVE IN FOURIER SPACE',t:0.04,lead:'Every mode receives one exponential factor.',detail:'The mean mode has k = 0 and does not decay. Higher frequencies are damped increasingly strongly.',formula:'<i>c</i><sub>k</sub>(<i>t</i>) = <strong><i>e</i><sup>−k²t</sup></strong> <i>c</i><sub>k</sub>(0)',stage:3},
     {tag:'SEE THE FILTERING',t:0.12,lead:'The fourth mode fades much faster than the first.',detail:'These bars show cosine amplitudes, not raw complex FFT coefficients. There are only two nonzero oscillatory modes.',formula:'<i>a</i><sub>1</sub>(<i>t</i>) = <i>e</i><sup>−t</sup>; &nbsp; <i>a</i><sub>4</sub>(<i>t</i>) = ½<i>e</i><sup>−16t</sup>',stage:3},
@@ -102,7 +102,7 @@
      '<div class="h12-chart-wrap"><svg id="h12-physical-chart" viewBox="0 0 900 400" aria-label="Animated initial and current temperature curves on a periodic domain"></svg></div>'+
      '<div class="h12-legend"><span><i class="h12-l-initial"></i>initial state</span><span><i class="h12-l-current"></i>temperature at time t</span><span id="h12-sample-caption">CONTINUOUS PROFILE</span></div>'+
      '<div class="h12-rod-shell"><div class="h12-rod-title"><span>THE SAME TEMPERATURE AS A ROD</span><span>PERIODIC BOUNDARY</span></div><div class="h12-rod" id="h12-rod"></div></div>'+
-     '<div class="h12-time"><span class="h12-time-name">TIME</span><div class="h12-time-track"><span class="h12-time-progress" id="h12-time-progress"></span><span class="h12-time-thumb" id="h12-time-thumb"></span></div><span class="h12-time-val" id="h12-time-val">t = 0.00</span></div>', 'h12-primary')+
+     '<div class="h12-time"><span class="h12-time-name">TIME</span><div class="h12-time-track"><span class="h12-time-progress" id="h12-time-progress"></span><span class="h12-time-thumb" id="h12-time-thumb"></span><input class="h12-time-input" id="h12-time-slider" type="range" min="0" max="0.32" step="0.005" value="0" aria-label="Explore time for heat diffusion"></div><span class="h12-time-val" id="h12-time-val">t = 0.00</span></div>', 'h12-primary')+
      panel('THE MODEL · ONE EQUATION',
        '<div class="h12-aside-main"><div><span class="h12-eyeline" id="h12-intro-tag"></span><h3 class="h12-focus" id="h12-intro-lead"></h3><p class="h12-description" id="h12-intro-detail"></p></div>'+
        '<div class="h12-equation" id="h12-intro-equation"></div>'+
@@ -138,7 +138,7 @@
         '<div class="h12-panel-top">NUMBER OF COMPLEX PRODUCTS · N = <span id="h12-ops-n">16</span></div>'+
         '<div class="h12-op-row"><span>Direct DFT</span><div class="h12-op-track"><div class="h12-op-bar dft" id="h12-dft-bar"></div></div><strong id="h12-dft-n"></strong></div>'+
         '<div class="h12-op-row"><span>Radix-2 FFT</span><div class="h12-op-track"><div class="h12-op-bar fft" id="h12-fft-bar"></div></div><strong id="h12-fft-n"></strong></div>'+
-        '<div class="h12-analytics-tabs"><span class="h12-chip" data-choice="16">N=16</span><span class="h12-chip" data-choice="64">N=64</span><span class="h12-chip" data-choice="256">N=256</span></div>'+
+        '<div class="h12-analytics-tabs"><button type="button" class="h12-chip" data-choice="16">N=16</button><button type="button" class="h12-chip" data-choice="64">N=64</button><button type="button" class="h12-chip" data-choice="256">N=256</button></div>'+
         '<div class="h12-meaning">Theoretical complex-product counts—not measured runtimes. Trivial twiddle multiplications are included.</div>','')+
        panel('WHAT THE COMPARISON ACTUALLY MEANS',
         '<span class="h12-eyeline" id="h12-analysis-part"></span><h3 class="h12-focus" id="h12-analysis-lead"></h3>'+
@@ -250,6 +250,7 @@
       previous(){if(beat>0){setStep(beat-1);return true;}return false;},
       reset(){current=0;setStep(0);start();},
       setStep:setStep,
+      setTime(value){current=target=clamp(Number(value)||0,0,.32);handler(beat,current,items[beat],false);start();},
       toggleMotion(){paused=!paused;if(paused)current=target;handler(beat,current,items[beat],false);}
     };
   }
@@ -264,7 +265,7 @@
       tag:p1.querySelector('#h12-intro-tag'),lead:p1.querySelector('#h12-intro-lead'),
       detail:p1.querySelector('#h12-intro-detail'),eq:p1.querySelector('#h12-intro-equation'),
       val:p1.querySelector('#h12-time-val'),progress:p1.querySelector('#h12-time-progress'),
-      thumb:p1.querySelector('#h12-time-thumb'),caption:p1.querySelector('#h12-sample-caption'),
+      thumb:p1.querySelector('#h12-time-thumb'),slider:p1.querySelector('#h12-time-slider'),caption:p1.querySelector('#h12-sample-caption'),
       m1:p1.querySelector('#h12-mode1'),m4:p1.querySelector('#h12-mode4'),
       m1n:p1.querySelector('#h12-mode1-n'),m4n:p1.querySelector('#h12-mode4-n'),
       rod:p1.querySelector('#h12-rod')
@@ -284,7 +285,7 @@
       if(!force && Math.abs(introState.t-t)<.0003)return;
       introState.t=t;drawCurve(g,t,beat>=3);drawRod(I.rod,t,false);
       const percent=100*t/.32;
-      I.val.textContent='t = '+t.toFixed(2);I.progress.style.width=percent+'%';I.thumb.style.left=percent+'%';
+      I.val.textContent='t = '+t.toFixed(2);I.progress.style.width=percent+'%';I.thumb.style.left=percent+'%';I.slider.value=String(t);
       const a=Math.exp(-t),b=.5*Math.exp(-16*t);
       I.m1.style.width=100*a+'%';I.m4.style.width=100*b/.5+'%';
       I.m1n.textContent=a.toFixed(3);I.m4n.textContent=b.toFixed(3);
@@ -335,6 +336,9 @@
     const first=makeController(p1,intro,updateI);
     const second=makeController(p2,trans,updateF);
     const third=makeController(p3,analysis,updateA);
+    I.slider.addEventListener('input',e=>first.setTime(e.target.value));
+    I.slider.addEventListener('change',e=>e.target.blur());
+    p3.querySelectorAll('[data-choice]').forEach(e=>e.addEventListener('click',()=>third.setStep(({16:2,64:3,256:4})[Number(e.dataset.choice)])));
     return {problem:first,fourier:second,analysis:third};
   };
 })();
