@@ -76,3 +76,15 @@
 @media(max-width:850px){.fftend-scene{overflow-y:auto}.fftend-scene .fftend-shell{height:auto;min-height:100%;padding:22px 14px 82px}.fftend-scene .fftend-frame{display:flex;flex-direction:column}.fftend-scene .fftend-viz{min-height:385px}.fftend-scene .fftend-viz-inner{min-height:280px}.fftend-scene .fftend-main-copy{min-height:380px}.fftend-scene .fftend-final-body{height:400px;min-height:400px;flex:none}.fftend-scene .fftend-final-copy{min-height:180px}.fftend-scene .fftend-final-title{font-size:clamp(40px,7vw,64px)}}
 @media(max-width:560px){.fftend-scene .fftend-heading{font-size:36px}.fftend-scene .fftend-number{font-size:26px}.fftend-scene .fftend-final-title{font-size:39px}.fftend-scene .fftend-final-body{height:340px;min-height:340px}.fftend-scene .fftend-final-overlays{left:8px;right:8px;bottom:9px}.fftend-scene .fftend-math-chip{font-size:11px;padding:7px}.fftend-scene .fftend-qualifier{padding:9px}.fftend-scene .fftend-final-copy{min-height:182px}}
 @media(prefers-reduced-motion:reduce){.fftend-scene *, .fftend-scene *:before,.fftend-scene *:after{animation:none!important;transition:none!important}}
+
+/* Final, quiet theatrical reveal. The complete mathematics fades into a clean thank-you. */
+.fftend-scene .fftend-thanks{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:clamp(7px,1.5vh,16px);background:radial-gradient(ellipse at center,rgba(8,33,24,.96) 0%,rgba(8,33,24,.87) 57%,rgba(8,33,24,.65) 100%);opacity:0;visibility:hidden;transform:scale(.95);transition:opacity 1s ease,visibility 1s ease,transform 1.2s cubic-bezier(.16,.75,.25,1);pointer-events:none}
+.fftend-scene[data-beat="6"] .fftend-thanks{opacity:1;visibility:visible;transform:scale(1)}
+.fftend-scene .fftend-thanks-eyebrow{font:600 11px "DM Sans",sans-serif;letter-spacing:.28em;color:#86c6a6}
+.fftend-scene .fftend-thanks-title{font:400 clamp(72px,10.8vw,185px)/.95 "STIX Two Text",Georgia,serif;color:#f1f5e9;letter-spacing:-.075em;text-shadow:0 0 100px rgba(87,216,144,.23)}
+.fftend-scene .fftend-thanks-title em{font-weight:400;color:#a4e5bd}
+.fftend-scene .fftend-thanks-rule{width:min(260px,44vw);height:1px;background:linear-gradient(90deg,transparent,#e4c087,transparent);margin:7px 0}
+.fftend-scene .fftend-thanks-person{font:400 clamp(18px,1.55vw,26px) "STIX Two Text",Georgia,serif;letter-spacing:.015em;color:#e0d7c2}
+.fftend-scene[data-beat="6"] .fftend-final-overlays{opacity:0}
+.fftend-scene .fftend-final-overlays{transition:opacity .6s ease}
+@media(max-width:560px){.fftend-scene .fftend-thanks-title{font-size:clamp(62px,16vw,98px)}.fftend-scene .fftend-thanks-eyebrow{font-size:8px;letter-spacing:.15em}.fftend-scene .fftend-thanks-person{font-size:16px;padding:0 14px}}
