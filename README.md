@@ -41,3 +41,9 @@ No third-party JavaScript dependencies; fonts use online Google Fonts with syste
 ## Scene 03 — Why direct evaluation is quadratic
 
 A fully animated, eight-input/eight-output DFT dependency graph highlights each of the 64 terms of the direct transform in order. The currently evaluated coefficient `X_k` and all eight symbolic terms `x_n ω_8^(kn)` update together. For each of the 8 coefficients, the straightforward sum uses 8 complex products and 7 additions: 64 products and 56 additions in total. This demonstrates `Θ(N²)` for straightforward, unoptimized direct evaluation, without implying that every DFT algorithm needs quadratic time. Use the Right/Left arrow keys to advance between coefficient rows, or press **R** to replay the 64-term animation. No extra on-screen buttons.
+
+## Scene 04 — The Cooley–Tukey idea
+
+A conceptual, animated bridge from the dense direct DFT to a structured radix-2 computation. Eight inputs and outputs are shown in two side-by-side graphical representations. Over four visual beats the right-hand side moves from an open question to **even/odd splitting**, **recursive transforms of lengths 4 and 2**, and a **three-stage eight-point butterfly** with bit-reversed input indices. The Fourier transform is unchanged; only its computation is reorganized. A small final note contrasts the direct quadratic cost with the radix-2 (O(N\log N)) complexity. No proof is claimed here; the algebra follows in the next scene.
+
+The palette matches the preceding dark-green scenes. The scene animates without visible buttons, supports Right/Left to advance or rewind and **R** to replay, and presents zoomed stage views on small screens. The animated diagram is implemented in `assets/scene04-v1.js` and `assets/scene04-v1.css`.
