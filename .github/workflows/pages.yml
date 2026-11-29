@@ -32,9 +32,11 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp index.html _site/presentation.html
           cp -R assets _site/assets
           touch _site/.nojekyll
           test -s _site/index.html
+          test -s _site/presentation.html
           test -s _site/assets/app.js
           test -s _site/assets/butterfly.js
           test -s _site/assets/styles.css
