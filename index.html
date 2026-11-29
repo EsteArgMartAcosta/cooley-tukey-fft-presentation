@@ -561,6 +561,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     <link rel="stylesheet" href="./assets/fourier-modes.css">
     <link rel="stylesheet" href="./assets/foundations.css">
     <link rel="stylesheet" href="./assets/cooley-general.css">
+    <link rel="stylesheet" href="./assets/polynomial-09.css">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -594,7 +595,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
               </div>
               <div class="meta-group meta-presenter">
                 <span class="meta-label">PRESENTED BY</span>
-                <strong data-presenter>David Esteban Martínez Costa</strong>
+                <strong data-presenter>David Esteban Martin Acosta</strong>
               </div>
             </div>
           </div>
@@ -890,6 +891,16 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   </div>
   <div class="ctg-footer"><div class="ctg-timeline" aria-label="Proof progression"><div class="ctg-timeline-segment active"><span>01 INDEX</span><i></i></div><div class="ctg-timeline-segment"><span>02 FACTOR</span><i></i></div><div class="ctg-timeline-segment"><span>03 REUSE</span><i></i></div><div class="ctg-timeline-segment"><span>04 KRONECKER</span><i></i></div><div class="ctg-timeline-segment"><span>05 MATRIX</span><i></i></div></div><div class="ctg-control-hint">← &nbsp; → &nbsp; <b>R</b> REPLAY</div></div>
 </section>
+      <section class="scene pr2-scene" id="polynomial-radix2" data-step="0" data-scene-title="Polynomial view of radix-2" aria-label="Exact polynomial interpretation of the DFT, the even-odd split and paired evaluations on opposite roots">
+  <div class="pr2-wash" aria-hidden="true"></div>
+  <div class="pr2-meta"><div class="pr2-id"><span class="pr2-num">09</span><span class="pr2-divider"></span><span>RADIX-2 · POLYNOMIAL VIEW</span></div><div class="pr2-number"><span id="pr2-step-number">01</span><i></i>18</div></div>
+  <header class="pr2-head"><h2 id="pr2-title">A signal becomes a polynomial.</h2><p id="pr2-subtitle">Associate a vector with a polynomial of degree less than N.</p></header>
+  <div class="pr2-stage">
+    <div class="pr2-viz"><div class="pr2-viz-top"><span><i class="pr2-led"></i><span id="pr2-view-title">THE SAME COEFFICIENTS</span></span><span class="pr2-viz-meta" id="pr2-view-meta">p(z)</span></div><canvas id="pr2-canvas" role="img" aria-label="Animated roots of unity, separation of even and odd coefficients, and opposite point evaluations"></canvas><div class="pr2-viz-caption" id="pr2-view-caption">The data become polynomial coefficients.</div></div>
+    <div class="pr2-proof" aria-label="Step-by-step algebra from the mathematical study notes"><div class="pr2-proof-header"><span id="pr2-tag">6.1 · POLYNOMIAL</span><span>EXACT ALGEBRA</span></div><div class="pr2-equations" id="pr2-equations" aria-live="polite"></div><div class="pr2-takeaway" id="pr2-takeaway">The coefficients of p are precisely the entries of x.</div></div>
+  </div>
+  <div class="pr2-footer"><div class="pr2-progress" aria-label="Three mathematical chapters"><div class="pr2-progress-item active"><span>01 · POLYNOMIAL</span><i></i></div><div class="pr2-progress-item"><span>02 · EVEN / ODD</span><i></i></div><div class="pr2-progress-item"><span>03 · PAIRED ROOTS</span><i></i></div></div><div class="pr2-shortcut">← &nbsp; → &nbsp; <b>R</b> REPLAY</div></div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -905,6 +916,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   <script src="./assets/fourier-modes.js"></script>
   <script src="./assets/foundations.js"></script>
   <script src="./assets/cooley-general.js"></script>
+  <script src="./assets/polynomial-09.js"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1476,7 +1488,7 @@ function createDFTLab(section) {
 
 
 const PRESENTATION = {
-  presenter: 'David Esteban Martínez Costa',
+  presenter: 'David Esteban Martin Acosta',
 };
 document.querySelectorAll('[data-presenter]').forEach(node => {
   node.textContent = PRESENTATION.presenter;
@@ -1490,6 +1502,7 @@ const matrixStory = window.createMatrixStory(document.getElementById('dft-linear
 const modeScene = window.createFourierModesScene(document.getElementById('fourier-modes'));
 const foundationsScene = window.createFourierFoundationsScene(document.getElementById('fourier-foundations'));
 const generalScene = window.createGeneralFactorizationScene(document.getElementById('cooley-general'));
+const polynomialScene = window.createPolynomialScene(document.getElementById('polynomial-radix2'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1526,6 +1539,8 @@ class PresentationDeck {
     else foundationsScene.deactivate();
     if (this.scenes[this.index]?.id === 'cooley-general') generalScene.activate();
     else generalScene.deactivate();
+    if (this.scenes[this.index]?.id === 'polynomial-radix2') polynomialScene.activate();
+    else polynomialScene.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1542,6 +1557,7 @@ class PresentationDeck {
     if (scene.id === 'fourier-modes' && modeScene.next()) return;
     if (scene.id === 'fourier-foundations' && foundationsScene.next()) return;
     if (scene.id === 'cooley-general' && generalScene.next()) return;
+    if (scene.id === 'polynomial-radix2' && polynomialScene.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1562,6 +1578,7 @@ class PresentationDeck {
     if (scene.id === 'fourier-modes' && modeScene.previous()) return;
     if (scene.id === 'fourier-foundations' && foundationsScene.previous()) return;
     if (scene.id === 'cooley-general' && generalScene.previous()) return;
+    if (scene.id === 'polynomial-radix2' && polynomialScene.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1597,6 +1614,8 @@ document.addEventListener('keydown', event => {
     foundationsScene.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'cooley-general' && !event.ctrlKey && !event.metaKey) {
     generalScene.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'polynomial-radix2' && !event.ctrlKey && !event.metaKey) {
+    polynomialScene.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
@@ -1606,6 +1625,7 @@ document.addEventListener('keydown', event => {
     modeScene.toggleMotion();
     foundationsScene.toggleMotion();
     generalScene.toggleMotion();
+    polynomialScene.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1616,12 +1636,14 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); polynomialScene.toggleMotion(); },
   replayFFTFlow: () => fftFlow.reset(),
   replayDFTMatrix: () => matrixStory.reset(),
   replayFourierModes: () => modeScene.reset(),
   replayFourierFoundations: () => foundationsScene.reset(),
   replayGeneralCooleyTukey: () => generalScene.reset(),
+  replayPolynomialRadix2: () => polynomialScene.reset(),
+  choosePolynomialRadix2Step: step => polynomialScene.setStep(step),
   chooseGeneralCooleyTukeyStep: s => generalScene.setStep(s),
   chooseFourierFoundationsStep: s => foundationsScene.setStep(s),
   chooseFourierBeat: b => modeScene.setBeat(b,true),

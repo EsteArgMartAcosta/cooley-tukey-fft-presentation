@@ -28,6 +28,7 @@ jobs:
         run: |
           node tests-dft.mjs
           node tests-cooley-general.mjs
+          node tests-polynomial.mjs
           for f in assets/*.js; do node --check "$f"; done
       - name: Prepare static site
         run: |
