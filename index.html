@@ -562,6 +562,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     <link rel="stylesheet" href="./assets/foundations.css">
     <link rel="stylesheet" href="./assets/cooley-general.css">
     <link rel="stylesheet" href="./assets/polynomial-09.css">
+    <link rel="stylesheet" href="./assets/butterfly-10.css">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -901,6 +902,24 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   </div>
   <div class="pr2-footer"><div class="pr2-progress" aria-label="Three mathematical chapters"><div class="pr2-progress-item active"><span>01 · POLYNOMIAL</span><i></i></div><div class="pr2-progress-item"><span>02 · EVEN / ODD</span><i></i></div><div class="pr2-progress-item"><span>03 · PAIRED ROOTS</span><i></i></div></div><div class="pr2-shortcut">← &nbsp; → &nbsp; <b>R</b> REPLAY</div></div>
 </section>
+      <section class="scene bt10-scene" id="radix2-butterfly" data-step="0" data-scene-title="The radix-2 butterfly" aria-label="Exact derivation of two radix-2 DFT outputs directly from the sum, the butterfly operation as a complex 2 by 2 linear map, and the proof that it loses no information">
+  <div class="bt10-wash" aria-hidden="true"></div>
+  <div class="bt10-meta"><div class="bt10-meta-left"><span class="bt10-meta-number">10</span><span class="bt10-meta-rule"></span><span>RADIX-2 · THE BUTTERFLY</span></div><div class="bt10-counter"><span id="bt10-step-number">01</span><i></i>21</div></div>
+  <header class="bt10-head"><h2 id="bt10-title">The polynomial gave us a clue.</h2><p id="bt10-subtitle">We now derive the same identity directly from the DFT.</p></header>
+  <div class="bt10-stage">
+    <div class="bt10-viz" aria-label="Animated even-odd partition, opposite roots, and a reversible two-output butterfly">
+      <div class="bt10-viz-top"><span><i class="bt10-led"></i><span id="bt10-viz-title">THE RADIX-2 BUTTERFLY</span></span><span id="bt10-viz-note" class="bt10-viz-note">Eₖ ± ωₙᵏ Oₖ</span></div>
+      <canvas id="bt10-canvas" role="img" aria-label="Animated diagram of an N equals eight input split, phase factor, two crossed butterfly wires with plus and minus outputs, and reverse information flow"></canvas>
+      <div id="bt10-viz-foot" class="bt10-viz-foot">From the previous section</div>
+    </div>
+    <div class="bt10-proof" aria-label="Step by step proof of the butterfly formulas">
+      <div class="bt10-proof-header"><span id="bt10-tag">7.1 · CONTINUITY</span><span>EXACT ALGEBRA</span></div>
+      <div class="bt10-lines" id="bt10-lines" aria-live="polite"></div>
+      <div class="bt10-takeaway" id="bt10-takeaway">The same two-output identity follows from the original DFT.</div>
+    </div>
+  </div>
+  <div class="bt10-footer"><div class="bt10-progress" aria-label="Three mathematical parts"><div class="bt10-chapter current"><span>01 · DERIVE BOTH OUTPUTS</span><i></i></div><div class="bt10-chapter"><span>02 · BUTTERFLY OPERATOR</span><i></i></div><div class="bt10-chapter"><span>03 · EXACT REVERSIBILITY</span><i></i></div></div><div class="bt10-keys">← &nbsp; → &nbsp;&nbsp; <b>R</b> REPLAY</div></div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -917,6 +936,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   <script src="./assets/foundations.js"></script>
   <script src="./assets/cooley-general.js"></script>
   <script src="./assets/polynomial-09.js"></script>
+  <script src="./assets/butterfly-10.js"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1503,6 +1523,7 @@ const modeScene = window.createFourierModesScene(document.getElementById('fourie
 const foundationsScene = window.createFourierFoundationsScene(document.getElementById('fourier-foundations'));
 const generalScene = window.createGeneralFactorizationScene(document.getElementById('cooley-general'));
 const polynomialScene = window.createPolynomialScene(document.getElementById('polynomial-radix2'));
+const butterflyProof = window.createButterflyProofScene(document.getElementById('radix2-butterfly'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1541,6 +1562,8 @@ class PresentationDeck {
     else generalScene.deactivate();
     if (this.scenes[this.index]?.id === 'polynomial-radix2') polynomialScene.activate();
     else polynomialScene.deactivate();
+    if (this.scenes[this.index]?.id === 'radix2-butterfly') butterflyProof.activate();
+    else butterflyProof.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1558,6 +1581,7 @@ class PresentationDeck {
     if (scene.id === 'fourier-foundations' && foundationsScene.next()) return;
     if (scene.id === 'cooley-general' && generalScene.next()) return;
     if (scene.id === 'polynomial-radix2' && polynomialScene.next()) return;
+    if (scene.id === 'radix2-butterfly' && butterflyProof.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1579,6 +1603,7 @@ class PresentationDeck {
     if (scene.id === 'fourier-foundations' && foundationsScene.previous()) return;
     if (scene.id === 'cooley-general' && generalScene.previous()) return;
     if (scene.id === 'polynomial-radix2' && polynomialScene.previous()) return;
+    if (scene.id === 'radix2-butterfly' && butterflyProof.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1616,6 +1641,8 @@ document.addEventListener('keydown', event => {
     generalScene.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'polynomial-radix2' && !event.ctrlKey && !event.metaKey) {
     polynomialScene.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'radix2-butterfly' && !event.ctrlKey && !event.metaKey) {
+    butterflyProof.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
@@ -1626,6 +1653,7 @@ document.addEventListener('keydown', event => {
     foundationsScene.toggleMotion();
     generalScene.toggleMotion();
     polynomialScene.toggleMotion();
+    butterflyProof.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1636,13 +1664,15 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); polynomialScene.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); foundationsScene.toggleMotion(); generalScene.toggleMotion(); polynomialScene.toggleMotion(); butterflyProof.toggleMotion(); },
   replayFFTFlow: () => fftFlow.reset(),
   replayDFTMatrix: () => matrixStory.reset(),
   replayFourierModes: () => modeScene.reset(),
   replayFourierFoundations: () => foundationsScene.reset(),
   replayGeneralCooleyTukey: () => generalScene.reset(),
   replayPolynomialRadix2: () => polynomialScene.reset(),
+  replayRadix2Butterfly: () => butterflyProof.reset(),
+  chooseRadix2ButterflyStep: step => butterflyProof.setStep(step),
   choosePolynomialRadix2Step: step => polynomialScene.setStep(step),
   chooseGeneralCooleyTukeyStep: s => generalScene.setStep(s),
   chooseFourierFoundationsStep: s => foundationsScene.setStep(s),

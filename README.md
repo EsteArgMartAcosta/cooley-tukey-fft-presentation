@@ -77,3 +77,8 @@ Twenty-five arrow-key proof steps in one responsive dark-green scene. Covers the
 ## Scene 09 — Polynomial evaluation and radix-2 split (sections 6.1–6.3)
 
 Eighteen keyboard-stepped, algebraically exact moments in one dark-green animated scene. The unit circle is drawn dynamically, with N=8 as a visual illustration of symbolic N. First, p(z)=Σxₙzⁿ and p(ωₙᵏ)=Xₖ; then the exhaustive even/odd grouping p(z)=E(z²)+zO(z²) and p(−z)=E(z²)−zO(z²); finally squaring, half-turn and opposite-root identities for N=2M, culminating in the paired formulas Xₖ=E(ωₘᵏ)+ωₙᵏO(ωₘᵏ), Xₖ₊ₘ=E(ωₘᵏ)−ωₙᵏO(ωₘᵏ). Animations deliberately stop short of proving the butterfly of section 7. All formulas precompiled to native MathML; no runtime math CDN. Left/Right advances and reverses; R replays and B toggles background motion. Tests check the polynomial DFT and both output identities across several sizes. Presenter corrected to **David Esteban Martin Acosta**.
+
+
+## Scene 10 — Radix-2 butterfly (7.1–7.3)
+
+An immersive 21-step animation that follows the mathematical study notes, deriving the butterfly directly from the DFT sum: even/odd split, length-M sums Eₖ and Oₖ, periodicity and the crucial negative sign in the second output, then the N=8,k=1 example, the 2×2 matrix B(w)=[[1,w],[1,−w]], and exact inverse a=(y₀+y₁)/2, b=conj(w)(y₀−y₁)/2. The diagram animates both crossing paths, shared twiddle rotation, two outputs and a reverse information flow. English typography, native MathML, no external math-rendering dependency, existing scenes intact. Left/Right steps; R replay, B pause motion, F fullscreen. Regression tests verify the formulas for N=2,4,8,16,32 and several complex phases.
