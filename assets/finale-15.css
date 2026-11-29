@@ -88,3 +88,22 @@
 .fftend-scene[data-beat="6"] .fftend-final-overlays{opacity:0}
 .fftend-scene .fftend-final-overlays{transition:opacity .6s ease}
 @media(max-width:560px){.fftend-scene .fftend-thanks-title{font-size:clamp(62px,16vw,98px)}.fftend-scene .fftend-thanks-eyebrow{font-size:8px;letter-spacing:.15em}.fftend-scene .fftend-thanks-person{font-size:16px;padding:0 14px}}
+
+/* Absolute final beat: an uninterrupted full-viewport Thank you, without metadata, counters or decorative text. */
+#fft-conclusion[data-beat="6"] .fftend-final-body{
+  position:fixed;inset:0;width:100vw;height:100dvh;min-height:0;max-height:none;
+  border:0;border-radius:0;z-index:1000;box-shadow:none;margin:0;background:#071b15;
+}
+#fft-conclusion[data-beat="6"] .fftend-thanks{
+  background:radial-gradient(ellipse 70% 62% at 50% 53%,rgba(20,72,50,.40),transparent 80%),#071b15;
+}
+#fft-conclusion[data-beat="6"] .fftend-thanks-eyebrow,
+#fft-conclusion[data-beat="6"] .fftend-thanks-rule,
+#fft-conclusion[data-beat="6"] .fftend-thanks-person{display:none}
+#fft-conclusion[data-beat="6"] .fftend-thanks-title{
+  font-size:clamp(72px,11vw,190px);letter-spacing:-.072em;line-height:1;white-space:nowrap;
+}
+.app-shell:has(#fft-conclusion.is-active[data-beat="6"]) .presentation-footer{
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+@media(max-width:600px){#fft-conclusion[data-beat="6"] .fftend-thanks-title{font-size:clamp(54px,14vw,90px)}}
