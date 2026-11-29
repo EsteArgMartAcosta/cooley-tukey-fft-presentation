@@ -37,3 +37,7 @@ Run mathematical tests with `node tests-dft.mjs`. Tests check sample values, the
 - `.github/workflows/pages.yml` — static publication workflow
 
 No third-party JavaScript dependencies; fonts use online Google Fonts with system fallbacks. This is educational demonstration code, not an official IMPA publication.
+
+## Scene 03 — Why direct evaluation is quadratic
+
+A fully animated, eight-input/eight-output DFT dependency graph highlights each of the 64 terms of the direct transform in order. The currently evaluated coefficient `X_k` and all eight symbolic terms `x_n ω_8^(kn)` update together. For each of the 8 coefficients, the straightforward sum uses 8 complex products and 7 additions: 64 products and 56 additions in total. This demonstrates `Θ(N²)` for straightforward, unoptimized direct evaluation, without implying that every DFT algorithm needs quadratic time. Use the Right/Left arrow keys to advance between coefficient rows, or press **R** to replay the 64-term animation. No extra on-screen buttons.

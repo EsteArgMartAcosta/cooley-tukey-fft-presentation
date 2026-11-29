@@ -402,6 +402,160 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
 @media(prefers-reduced-motion:reduce){.scene-frequency *{animation:none!important;transition:none!important;}}
 </style>
     <title>Cooley–Tukey FFT | IMPA</title>
+    <style>
+/* Scene 03 — direct DFT cost, immersive academic presentation. */
+.cost-scene {
+  overflow: hidden;
+  color: #e4eee6;
+  isolation: isolate;
+  background: radial-gradient(ellipse 60% 73% at 73% 45%, rgba(64,107,82,.20), transparent 74%),
+              radial-gradient(ellipse 56% 72% at 3% 90%, rgba(152,118,77,.105), transparent 76%),
+              #122720;
+}
+.cost-scene::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(to right, rgba(211,230,207,.038) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(211,230,207,.038) 1px, transparent 1px);
+  background-size: 78px 78px; mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 83%, transparent);
+}
+.cost-shell { height: 100%; min-height: 0; max-width: 1920px; margin: 0 auto; padding: clamp(26px,4.8vh,54px) clamp(30px,5vw,96px) clamp(66px,10vh,96px); display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: clamp(11px,2vh,26px); }
+.cost-header { position: relative; z-index: 2; }
+.cost-eyebrow { margin: 0 0 11px; color: #88b49e; font: 600 10px/1.3 var(--ui); letter-spacing: .23em; }
+.cost-eyebrow b { color: #d5a87e; font-weight: 600; margin-right: 13px; }
+.cost-heading { margin: 0; color: #f1f4eb; font: 400 clamp(42px,5vw,75px)/1.06 var(--display); letter-spacing: -.048em; }
+.cost-heading em { font-weight: 400; color: #bce1ca; font-style: italic; }
+.cost-subheading { color: #92b7a3; font: 400 clamp(13px,1.05vw,17px)/1.48 var(--ui); margin: 11px 0 0; max-width: 840px; }
+.cost-main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(27px,3.3vw,60px); min-height: 0; align-items: stretch; }
+.cost-map { position: relative; min-height: 0; height: 100%; display: flex; flex-direction: column; padding: 18px 10px 0 0; }
+.cost-map-title { display: flex; justify-content: space-between; align-items: baseline; padding: 0 36px 0 34px; color: #96b2a2; font: 600 10px/1.3 var(--ui); letter-spacing: .16em; }
+.cost-network { width: 100%; height: 100%; min-height: 0; overflow: visible; display: block; flex: 1 1 auto; }
+.cost-network .cost-wire { stroke: #7bb298; stroke-width: .9; stroke-opacity: .12; transition: stroke-opacity .22s ease, stroke-width .22s ease; fill: none; }
+.cost-network .cost-wire.is-complete { stroke-opacity: .29; stroke: #94b5a1; stroke-width: 1.08; }
+.cost-network .cost-wire.is-active { stroke-opacity: .95; stroke: #efc29a; stroke-width: 2.7; filter: url(#cost-wire-glow); }
+.cost-network .cost-node { fill: #184334; stroke: #92b49f; stroke-width: 1.5; transition: fill .2s, stroke .2s; }
+.cost-network .cost-node.is-active { fill: #e2b78d; stroke: #f3d8b5; }
+.cost-network .cost-node.is-complete { fill: #8fbaa0; stroke: #b4d0bb; }
+.cost-network .cost-label { fill: #b7d4c3; font: italic 26px var(--display); }
+.cost-network .cost-label.is-active { fill: #f2c99e; }
+.cost-network .cost-label.is-complete { fill: #d1ead8; }
+.cost-network .cost-track { stroke: #96af9f; stroke-opacity: .1; stroke-width: 1.2; }
+.cost-network .cost-pulse { fill: #f4d1a5; filter: url(#cost-pulse-glow); }
+.cost-network .cost-work-label { fill: #9eb7a5; font: 600 13px var(--ui); letter-spacing: .12em; }
+.cost-map-caption { color: #6f9d85; font: 600 10px/1.4 var(--ui); letter-spacing: .15em; margin-left: 16px; }
+.cost-detail { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid rgba(182,223,193,.18); padding: clamp(9px,1.6vh,25px) 0 0 clamp(24px,3vw,55px); }
+.cost-detail-kicker { color: #a9c9b5; font: 600 10px/1.5 var(--ui); letter-spacing: .18em; margin-bottom: 7px; }
+.cost-detail-title { margin: 0; color: #f4f1e7; font: 400 clamp(39px,4.7vw,74px)/1 var(--display); letter-spacing: -.03em; }
+.cost-detail-title sub { font-size: .55em; vertical-align: -.18em; }
+.cost-output-index { color: #83af97; font: 500 12px/1.6 var(--ui); letter-spacing: .1em; margin-left: 17px; }
+.cost-formula { color: #b7d0bf; font: italic 400 clamp(20px,2vw,30px)/1.5 var(--display); padding: 9px 0 17px; border-bottom: 1px solid rgba(181,216,191,.16); white-space: nowrap; }
+.cost-formula .cost-sum { font-style: normal; font-size: 1.35em; vertical-align: -.05em; margin: 0 5px 0 7px; }
+.cost-formula .cost-bounds { font-size: .48em; font-style: normal; display: inline-flex; flex-direction: column; vertical-align: middle; position: relative; top: -.05em; margin-left: -1.0em; margin-right: .28em; align-items: center; line-height: 1.4; }
+.cost-formula .cost-symbol { color: #ebc3a1; }
+.cost-term-grid { flex: 1 1 auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(4,1fr); align-content: stretch; min-height: 0; padding: 16px 0; gap: 4px 12px; }
+.cost-term { display: flex; align-items: center; gap: 11px; min-height: 0; padding: 0 10px; border-left: 2px solid rgba(133,173,148,.17); border-radius: 1px; color: #708d7c; opacity: .52; transition: color .18s, background .18s, opacity .18s, border .18s; white-space: nowrap; }
+.cost-term .cost-term-number { width: 20px; flex: 0 0 20px; color: #638b76; font: 600 10px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.cost-term .cost-term-math { font: italic clamp(19px,1.6vw,25px)/1.1 var(--display); }
+.cost-term .cost-term-math sup { font-size: .62em; vertical-align: .52em; }
+.cost-term .cost-term-math sub { font-size: .6em; vertical-align: -.13em; }
+.cost-term.is-complete { opacity: .95; color: #c3d6c7; border-left-color: #7baf95; }
+.cost-term.is-current { opacity: 1; color: #ffe1b8; border-left-color: #e7b78c; background: rgba(244,188,133,.075); }
+.cost-term.is-current .cost-term-number { color: #d5b292; }
+.cost-detail-bottom { min-height: 47px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; color: #9dbea9; gap: 10px; border-top: 1px solid rgba(181,216,191,.15); padding-top: 11px; }
+.cost-detail-bottom span { font: 500 12px/1.5 var(--ui); }
+.cost-detail-bottom b { color: #f2d2b0; font-weight: 500; }
+.cost-strokes { display: flex; gap: 6px; align-items: center; }
+.cost-strokes > i { display: block; height: 2px; width: clamp(10px,1.7vw,26px); background: rgba(137,178,152,.2); border-radius: 2px; }
+.cost-strokes > i.is-done { background: #8fbaa1; }
+.cost-strokes > i.is-current { background: #e5b991; }
+.cost-summary { display: grid; grid-template-columns: 1fr 1fr minmax(230px,1.25fr); gap: clamp(18px,3.5vw,55px); align-items: center; border-top: 1px solid rgba(166,207,177,.19); padding-top: 17px; min-height: 80px; }
+.cost-metric { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; min-width: 0; }
+.cost-metric div { display: flex; flex-direction: column; gap: 6px; }
+.cost-metric .cost-metric-label { color: #95b4a2; font: 600 10px/1 var(--ui); letter-spacing: .14em; }
+.cost-metric strong { font: 400 clamp(32px,3.15vw,49px)/1 var(--display); color: #f4efdf; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.cost-metric .cost-metric-cap { color: #82a88e; font: 400 17px var(--display); white-space: nowrap; }
+.cost-final { color: #bdcebf; min-width: 0; font: 400 clamp(15px,1.45vw,21px)/1.4 var(--display); font-style: italic; transition: opacity .45s ease, transform .45s ease; opacity: .35; }
+.cost-final .cost-landmark { display: block; color: #e4c7a4; font: 400 clamp(25px,2.5vw,40px)/1.1 var(--display); margin-bottom: 6px; letter-spacing: -.02em; }
+.cost-final.is-finished { opacity: 1; transform: none; }
+.cost-final:not(.is-finished) .cost-landmark { opacity: .38; }
+.app-shell:has(.cost-scene.is-active) .footer-center { color: #aac5b2; }
+.app-shell:has(.cost-scene.is-active) .footer-pagination-line { background: rgba(191,221,202,.28); }
+.app-shell:has(.cost-scene.is-active) .footer-pagination-line span { background: #c9b394; }
+
+@media (max-height: 740px) and (min-width: 820px) {
+  .cost-shell { padding-top: 28px; padding-bottom: 64px; gap: 8px; }
+  .cost-heading { font-size: clamp(39px,4.4vw,61px); }
+  .cost-subheading { margin-top: 4px; font-size: 12px; }
+  .cost-map { padding-top: 7px; }
+  .cost-detail { padding-top: 5px; }
+  .cost-formula { padding: 4px 0 8px; font-size: clamp(19px,2vw,26px); }
+  .cost-term-grid { padding: 6px 0; }
+  .cost-term .cost-term-math { font-size: 19px; }
+  .cost-summary { padding-top: 11px; min-height: 66px; }
+  .cost-metric strong { font-size: 34px; }
+}
+@media (max-width: 1050px) and (min-width: 691px) {
+  .cost-shell { padding-left: 40px; padding-right: 40px; }
+  .cost-main { gap: 16px; grid-template-columns: 1.04fr .96fr; }
+  .cost-detail { padding-left: 24px; }
+  .cost-term-grid { column-gap: 3px; }
+  .cost-term { padding-left: 5px; gap: 5px; }
+  .cost-formula { font-size: clamp(17px,2.1vw,25px); }
+  .cost-map-title { padding: 0 10px; }
+  .cost-heading { font-size: clamp(36px,5vw,56px); }
+}
+@media (max-width: 690px) {
+  .cost-shell { padding: 21px 18px 49px; grid-template-rows: auto minmax(0,1fr) auto; gap: 9px; }
+  .cost-eyebrow { font-size: 9px; margin-bottom: 8px; }
+  .cost-heading { font-size: clamp(30px,9.3vw,51px); line-height: 1.08; }
+  .cost-subheading { font-size: 11px; margin-top: 7px; }
+  .cost-main { display: grid; grid-template-columns: 1fr; grid-template-rows: minmax(0,.96fr) minmax(0,1.04fr); gap: 8px; }
+  .cost-map { padding: 0; }
+  .cost-map-title { padding: 0 16px; font-size: 8px; }
+  .cost-network { width: 100%; height: 100%; min-height: 0; }
+  .cost-map-caption { font-size: 8px; margin-left: 6px; }
+  .cost-detail { padding: 7px 0 0; border-left: 0; border-top: 1px solid rgba(182,223,193,.18); }
+  .cost-detail-kicker { font-size: 8px; margin-bottom: 2px; }
+  .cost-detail-title { font-size: 34px; }
+  .cost-output-index { font-size: 10px; margin-left: 9px; }
+  .cost-formula { font-size: 18px; padding: 0 0 6px; }
+  .cost-term-grid { grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: repeat(2,1fr); padding: 6px 0; gap: 1px 3px; }
+  .cost-term { padding: 0 2px; gap: 0; min-width: 0; }
+  .cost-term .cost-term-number { display: none; }
+  .cost-term .cost-term-math { font-size: clamp(15px,4.2vw,21px); }
+  .cost-detail-bottom { min-height: 28px; padding-top: 3px; }
+  .cost-detail-bottom span { font-size: 10px; }
+  .cost-strokes { gap: 3px; }
+  .cost-strokes > i { width: 12px; }
+  .cost-summary { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 6px 22px; padding-top: 8px; min-height: 89px; }
+  .cost-metric { gap: 4px; }
+  .cost-metric .cost-metric-label { font-size: 8px; }
+  .cost-metric strong { font-size: 29px; }
+  .cost-metric .cost-metric-cap { font-size: 13px; }
+  .cost-final { grid-column: 1/-1; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .cost-final .cost-landmark { display: inline; white-space: nowrap; font-size: 21px; margin: 0; }
+}
+@media (max-width: 690px) and (max-height: 730px) {
+  .cost-shell { padding-top: 14px; padding-bottom: 42px; }
+  .cost-heading { font-size: clamp(28px,8vw,38px); }
+  .cost-subheading { display: none; }
+  .cost-main { grid-template-rows: minmax(0,1.02fr) minmax(0,.98fr); }
+  .cost-detail-title { font-size: 29px; }
+  .cost-term-grid { padding: 2px 0; }
+  .cost-detail-bottom { min-height: 21px; }
+  .cost-summary { min-height: 74px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cost-scene *, .cost-scene *::before, .cost-scene *::after { animation: none!important; transition: none!important; }
+}
+
+/* Native MathML keeps the summation bounds mathematically correct and crisp. */
+.cost-formula math { display: inline math; font-size: .95em; vertical-align: middle; color: #c9e2ce; }
+.cost-formula math mo { color: #ecc6a4; }
+.cost-root-definition { display: inline-block; margin-left: clamp(14px,1.5vw,30px); font: italic .52em/1 var(--display); color: #84ac96; vertical-align: middle; }
+.cost-root-definition sub, .cost-root-definition sup { font-size: .73em; }
+@media(max-width:1050px){ .cost-root-definition { display: block; margin: 0; padding: 0 0 3px; font-size: .62em; } }
+@media(max-width:690px){ .cost-formula math { font-size: 1.03em; } .cost-root-definition { display: inline; margin-left: 8px; font-size: .63em; } }
+</style>
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -495,6 +649,41 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
           </div>
           <div class="intro-interaction-hint" aria-hidden="true">← &nbsp; →</div>
         </section>
+      <section class="scene cost-scene" id="direct-dft-cost" data-scene-title="Direct DFT Cost" aria-label="The quadratic cost of evaluating the discrete Fourier transform directly">
+  <div class="cost-shell">
+    <header class="cost-header">
+      <p class="cost-eyebrow"><b>03</b> THE COST OF A DIRECT DFT</p>
+      <h2 class="cost-heading">Every output. <em>Every input.</em></h2>
+      <p class="cost-subheading">Eight samples. Eight Fourier coefficients. What must be computed to obtain them all?</p>
+    </header>
+    <div class="cost-main">
+      <div class="cost-map">
+        <div class="cost-map-title"><span>INPUT SAMPLES</span><span>FOURIER COEFFICIENTS</span></div>
+        <svg id="cost-network" class="cost-network" viewBox="0 0 720 460" role="img" aria-label="Eight input nodes each connected to eight output nodes. The 64 products are highlighted one after another."></svg>
+        <div class="cost-map-caption">EACH OUTPUT USES ALL EIGHT INPUTS</div>
+      </div>
+      <div class="cost-detail">
+        <span class="cost-detail-kicker">COMPUTING THE COEFFICIENT</span>
+        <h3 class="cost-detail-title"><i>X</i><sub id="cost-k">0</sub> <span class="cost-output-index" id="cost-output-name">01 / 08</span></h3>
+        <div class="cost-formula" role="math" aria-label="X sub k equals the sum from n equals 0 to 7 of x sub n times omega sub 8 to the k n">
+          <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>X</mi><mi>k</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mn>7</mn></munderover><msub><mi>x</mi><mi>n</mi></msub><msubsup><mi>ω</mi><mn>8</mn><mrow><mi>k</mi><mi>n</mi></mrow></msubsup></math>
+          <span class="cost-root-definition">ω<sub>8</sub> = e<sup>−2πi/8</sup></span>
+        </div>
+        <div id="cost-term-grid" class="cost-term-grid" aria-label="The eight individual terms of the current coefficient"></div>
+        <div class="cost-detail-bottom">
+          <span id="cost-term-counter">01 / 08 terms in X0</span>
+          <span>for each <i>X</i><sub>k</sub>: <b>8 products · 7 additions</b></span>
+          <div id="cost-strokes" class="cost-strokes" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cost-summary" aria-live="polite">
+      <div class="cost-metric"><div><span class="cost-metric-label">COMPLEX PRODUCTS</span><strong id="cost-products">01</strong></div><span class="cost-metric-cap">/ 64</span></div>
+      <div class="cost-metric"><div><span class="cost-metric-label">COMPLEX ADDITIONS</span><strong id="cost-additions">00</strong></div><span class="cost-metric-cap">/ 56</span></div>
+      <div id="cost-final" class="cost-final"><span class="cost-landmark">Θ(N²)</span><span>Must we compute every contribution independently?</span></div>
+    </div>
+  </div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -506,6 +695,139 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
       </footer>
     </div>
   <script>
+/* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
+   This visual counts work in the straightforward, unoptimized evaluation of the sum.
+   No numerical sample amplitudes are invented; x_0,...,x_7 are symbolic inputs. */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;');
+  window.createCostScene = function createCostScene(section) {
+    const N = 8, EVENT = 265, HOLD = 450, ROW = N*EVENT + HOLD;
+    const svg = section.querySelector('#cost-network');
+    const terms = section.querySelector('#cost-term-grid');
+    const outputIndex = section.querySelector('#cost-k');
+    const outputName = section.querySelector('#cost-output-name');
+    const products = section.querySelector('#cost-products');
+    const adds = section.querySelector('#cost-additions');
+    const termCounter = section.querySelector('#cost-term-counter');
+    const result = section.querySelector('#cost-final');
+    const workStrokes = section.querySelector('#cost-strokes');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const create = (tag, attrs={}) => { const e=document.createElementNS(NS,tag); for (const [name,value] of Object.entries(attrs)) e.setAttribute(name,String(value)); return e; };
+    const x0=104, x1=612, y0=74, dy=43, wires=[], inputNodes=[], outputNodes=[], inputLabels=[], outputLabels=[];
+    const defs=create('defs'), glow=create('filter',{id:'cost-wire-glow',x:'-40%',y:'-40%',width:'180%',height:'180%'});
+    glow.append(create('feGaussianBlur',{stdDeviation:'1.5',result:'blur'}));
+    const merge=create('feMerge'); merge.append(create('feMergeNode',{in:'blur'}),create('feMergeNode',{in:'SourceGraphic'}));glow.append(merge);defs.append(glow);
+    const pGlow=create('filter',{id:'cost-pulse-glow',x:'-200%',y:'-200%',width:'500%',height:'500%'});
+    pGlow.append(create('feGaussianBlur',{stdDeviation:'3.0',result:'blur'}));
+    const pMerge=create('feMerge');pMerge.append(create('feMergeNode',{in:'blur'}),create('feMergeNode',{in:'SourceGraphic'}));pGlow.append(pMerge);defs.append(pGlow);svg.append(defs);
+    for(let k=0;k<N;k++){
+      const l=create('line',{x1:83,y1:y0+k*dy,x2:635,y2:y0+k*dy,class:'cost-track'});
+      svg.append(l);
+    }
+    const connections=create('g',{'aria-hidden':'true'});
+    // Output-major order: the first eight terms feed X_0, the next eight feed X_1, etc.
+    for(let k=0;k<N;k++)for(let n=0;n<N;n++){
+      const line=create('line',{x1:x0,y1:y0+n*dy,x2:x1,y2:y0+k*dy,class:'cost-wire','data-index':k*N+n});
+      connections.append(line);wires.push(line);
+    }
+    svg.append(connections);
+    for(let n=0;n<N;n++){
+      const cy=y0+n*dy;
+      const node=create('circle',{cx:x0,cy,r:5.8,class:'cost-node'}), label=create('text',{x:x0-19,y:cy+8,'text-anchor':'end',class:'cost-label'});
+      label.textContent=`x${'₀₁₂₃₄₅₆₇'[n]}`;svg.append(node,label);inputNodes.push(node);inputLabels.push(label);
+      const out=create('circle',{cx:x1,cy,r:5.8,class:'cost-node'}), text=create('text',{x:x1+20,y:cy+8,'text-anchor':'start',class:'cost-label'});
+      text.textContent=`X${'₀₁₂₃₄₅₆₇'[n]}`;svg.append(out,text);outputNodes.push(out);outputLabels.push(text);
+    }
+    const pulse=create('circle',{cx:x0,cy:y0,r:5.3,class:'cost-pulse'});svg.append(pulse);
+    const termEls=[];
+    for(let n=0;n<N;n++){
+      const span=document.createElement('div');span.className='cost-term';
+      span.innerHTML=`<span class="cost-term-number">${String(n+1).padStart(2,'0')}</span><span class="cost-term-math" id="cost-term-${n}"><i>x</i><sub>${n}</sub><i>ω</i><sub>8</sub><sup>0</sup></span>`;
+      terms.append(span);termEls.push(span);
+      const st=document.createElement('i');workStrokes.append(st);
+    }
+    let active=false,motion=!reducedMotion.matches,elapsed=0,last=0,raf=0,shownIndex=-1,done=false;
+    const cap=(v,min,max)=>Math.max(min,Math.min(max,v));
+    function emit(k,n,complete){
+      const index=complete?64:k*8+n;
+      if (shownIndex===index && done===complete)return;
+      shownIndex=index;done=complete;
+      const activeK=complete?7:k,activeN=complete?7:n;
+      wires.forEach((line,i)=>{line.classList.toggle('is-complete',i<index || complete);line.classList.toggle('is-active',!complete && i===index);});
+      for(let i=0;i<N;i++){
+        inputNodes[i].classList.toggle('is-active',!complete && i===activeN);
+        outputNodes[i].classList.toggle('is-active',!complete && i===activeK);
+        outputNodes[i].classList.toggle('is-complete',complete || i<activeK);
+        inputLabels[i].classList.toggle('is-active',!complete && i===activeN);
+        outputLabels[i].classList.toggle('is-active',!complete && i===activeK);
+        outputLabels[i].classList.toggle('is-complete',complete || i<activeK);
+        const symbol=termEls[i].querySelector('.cost-term-math');
+        symbol.innerHTML=`<i>x</i><sub>${i}</sub><i>ω</i><sub>8</sub><sup>${activeK*i}</sup>`;
+        termEls[i].classList.toggle('is-complete',complete || i<activeN);
+        termEls[i].classList.toggle('is-current',!complete && i===activeN);
+        workStrokes.children[i].className=complete||i<activeN?'is-done':i===activeN?'is-current':'';
+      }
+      outputIndex.textContent=String(activeK);
+      outputName.textContent=`${String(activeK+1).padStart(2,'0')} / 08`;
+      products.textContent=String(complete?64:index+1).padStart(2,'0');
+      adds.textContent=String(complete?56:activeK*7+activeN).padStart(2,'0');
+      termCounter.textContent=complete?'8 terms × 8 outputs':`${String(activeN+1).padStart(2,'0')} / 08 terms in X${activeK}`;
+      result.classList.toggle('is-finished',complete);
+      section.dataset.complete=complete?'true':'false';
+      pulse.style.opacity=complete?'0':'1';
+    }
+    function render(){
+      let k,n,complete=false,progress=0;
+      if(elapsed>=N*ROW){complete=true;k=7;n=7;progress=1;}
+      else{
+        k=Math.floor(elapsed/ROW);
+        const inRow=elapsed-k*ROW;
+        n=Math.min(7,Math.floor(inRow/EVENT));
+        progress=cap((inRow-n*EVENT)/EVENT,0,1);
+      }
+      emit(k,n,complete);
+      if(!complete){
+        const px=x0+(x1-x0)*progress,py=y0+(n+(k-n)*progress)*dy;
+        pulse.setAttribute('cx',px.toFixed(2));pulse.setAttribute('cy',py.toFixed(2));
+      }
+    }
+    function tick(timestamp){
+      raf=0;if(!active || document.hidden)return;
+      if(!last)last=timestamp;
+      const dt=cap(timestamp-last,0,80);last=timestamp;
+      if(motion)elapsed=Math.min(N*ROW,elapsed+dt);
+      render();
+      // Keep frames alive while the scene is shown, so pausing/resuming works.
+      raf=requestAnimationFrame(tick);
+    }
+    function start(){if(active&&!raf){last=0;raf=requestAnimationFrame(tick);}}
+    function seekCoefficient(k){elapsed=cap(Math.floor(k),0,N)*ROW;shownIndex=-1;render();last=0;start();}
+    function next(){
+      if(done)return false;
+      const k=Math.floor(elapsed/ROW);
+      if(k===N-1){seekCoefficient(N);return true;}
+      seekCoefficient(k+1);return true;
+    }
+    function previous(){
+      if(elapsed<=ROW*.1)return false;
+      const k=Math.floor(elapsed/ROW);
+      seekCoefficient(Math.max(0,k-1));return true;
+    }
+    reducedMotion.addEventListener('change',e=>{motion=!e.matches;if(!motion){elapsed=N*ROW;}shownIndex=-1;render();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;}else start();});
+    if(!motion)elapsed=N*ROW;
+    render();
+    return {
+      get complete(){return done;},
+      next, previous,
+      reset(){seekCoefficient(0);},
+      activate(){active=true;start();},
+      deactivate(){active=false;cancelAnimationFrame(raf);raf=0;last=0;},
+      toggleMotion(){motion=!motion;last=0;start();},
+    };
+  };
+})();
 /**
  * Discrete Fourier Transform demonstration, with an exact test signal.
  * One second sampled at Fs=64 Hz => N=64. The nonzero positive-frequency
@@ -951,6 +1273,7 @@ document.querySelectorAll('[data-presenter]').forEach(node => {
 
 const butterfly = createButterfly(document.getElementById('butterfly'));
 const dftLab = createDFTLab(document.getElementById('signal-to-spectrum'));
+const costLab = window.createCostScene(document.getElementById('direct-dft-cost'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -975,6 +1298,8 @@ class PresentationDeck {
     butterfly.setActive(this.scenes[this.index]?.id === 'opening');
     if (this.scenes[this.index]?.id === 'signal-to-spectrum') dftLab.activate();
     else dftLab.deactivate();
+    if (this.scenes[this.index]?.id === 'direct-dft-cost') costLab.activate();
+    else costLab.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -985,6 +1310,7 @@ class PresentationDeck {
       dftLab.setStep(dftLab.step + 1);
       return;
     }
+    if (scene.id === 'direct-dft-cost' && costLab.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -999,6 +1325,7 @@ class PresentationDeck {
       dftLab.setStep(dftLab.step - 1);
       return;
     }
+    if (scene.id === 'direct-dft-cost' && costLab.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1022,9 +1349,12 @@ document.addEventListener('keydown', event => {
   } else if (event.key.toLowerCase() === 'f' && !event.ctrlKey && !event.metaKey) {
     if (document.fullscreenElement) document.exitFullscreen?.();
     else document.documentElement.requestFullscreen?.();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'direct-dft-cost' && !event.ctrlKey && !event.metaKey) {
+    costLab.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
+    costLab.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1035,7 +1365,8 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); },
+  resetCostScene: () => costLab.reset(),
   selectFrequency: k => dftLab.selectFrequency(k),
   chooseDFTStep: s => dftLab.setStep(s),
   jumpToScene: id => deck.jumpTo(id),
