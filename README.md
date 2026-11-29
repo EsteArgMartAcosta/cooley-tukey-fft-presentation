@@ -100,3 +100,13 @@ Three integrated, keyboard-controlled, full-screen animated scenes (English, no 
 For each scene, **← →** advances or reverses mathematical beats, **R** restarts the scene, **F** toggles fullscreen, and **B** toggles animated transitions. Links: \`#heat-problem\`, \`#heat-fourier\`, \`#heat-analysis\`. The existing 11 scenes and presenter name remain intact.
 
 The heat-application tests run in the GitHub Pages workflow as \`node tests-heat-application.mjs\` and check FFT vs direct DFT, inverse reconstruction, exact heat evolution at sample points, mean conservation, and finite-difference convergence. The periodic/smooth/resolved-data assumptions are essential; FFT accelerates transforms but is not itself a guarantee of spatial accuracy.
+
+
+## Scenes 15–16 — Limits, synthesis and final thanks
+
+- **Scene 15 · Fast—but under what conditions?** Six animated beats distinguish the exact DFT identity and radix-2 constraints from sampling assumptions, aliasing, spectral/discretization errors and actual runtimes. A true identity is visualized at N=16: sin(x_j) = sin(17 x_j) for x_j = 2πj/16, even though the continuous functions differ.
+- **Scene 16 · From a sum to a solver.** A final animated synthesis progresses from dense DFT to reversible butterfly stages, Θ(N log N) complexity and the spectral heat equation application, before a clean final **Thank you.** with the presenter's full name.
+
+The English scenes preserve the global controls: Left/Right navigate, R replays, F toggles fullscreen and B toggles animated motion. Direct anchors: #fft-limitations and #fft-conclusion.
+
+The GitHub Pages workflow runs tests-finale.mjs to verify HTML structure, integration into navigation, aliasing, operation counts and the final thanks transition, alongside the preceding mathematical and heat-equation tests.
