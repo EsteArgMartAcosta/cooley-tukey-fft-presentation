@@ -57,3 +57,8 @@ A full-screen, six-beat animated transition from a dense DFT dependency network 
 ## Scene 05 — The discrete Fourier transform as a linear map
 
 Six seamless mathematical beats, styled to match the forest-green narrative, with native MathML (no math-rendering CDN). The sequence reveals x∈ℂᴺ, Fₙ:ℂᴺ→ℂᴺ, the full symbolic N×N Fourier matrix, ωₙ=e^(−2πi/N), the nonzero/unit-magnitude entry property, and a precise four-point matrix-vector example. In the last beat, the highlighted row and its explicit computation advance one at a time. All text is English. Arrow keys reveal or reverse steps; R restarts and B pauses. Native MathML provides selectable mathematical content. Existing scenes remain unchanged.
+
+
+## Scene 06 — Unit circle, Fourier modes, and sixteen-sample spectrum
+
+An animated, single-screen sequence with seven keyboard-controlled beats: the roots of unity on the complex unit circle; the positive-exponent mode vectors v_k; the Hermitian inner product X_k=⟨v_k,x⟩ and the negative-exponent DFT; geometric cancellation for orthogonality; the real sixteen-sample signal cos(2π·3n/16)+0.45 cos(2π·5n/16); its Euler exponential decomposition; and the exact four spectral peaks X3=X13=8, X5=X11=3.6. The circle and the plotted data are generated mathematically by JavaScript; they are not screenshot images. Original scenes and their interactive controls are preserved. All rendered text is in English; requested legacy 2.1–2.2 and 'Roots, modes, and Fourier coordinates' headings are absent.

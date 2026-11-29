@@ -558,6 +558,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
 </style>
     <link rel="stylesheet" href="./assets/fft-flow.css">
     <link rel="stylesheet" href="./assets/matrix-story.css">
+    <link rel="stylesheet" href="./assets/fourier-modes.css">
   </head>
   <body>
     <div class="app-shell" id="app">
@@ -743,6 +744,123 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
   </div>
   <div class="ms-bottom"><div class="ms-bottom-caption" id="ms-caption">Begin with N complex-valued inputs.</div><div class="ms-beat-index">0<span id="ms-beat-counter">1</span> <span class="ms-beat-dash"></span> 06</div></div>
 </section>
+      <section class="scene fm-scene" id="fourier-modes" data-beat="0" data-scene-title="Fourier modes and the 16-sample example" aria-label="Fourier roots of unity, modes, orthogonality, and a 16-sample Fourier spectrum">
+  <div class="fm-atmosphere" aria-hidden="true"></div>
+  <div class="fm-topline">
+    <div class="fm-chapter"><span class="fm-number">06</span><span class="fm-hairline"></span><span class="fm-theme">FOURIER STRUCTURE</span></div>
+    <div class="fm-step" aria-label="Animation step"><span id="fm-current-beat">01</span><span class="fm-step-line"></span>07</div>
+  </div>
+  <div class="fm-heading" aria-live="polite">
+    <h2 id="fm-heading">A basis built from rotation.</h2>
+    <p id="fm-subtitle">The geometry behind each discrete oscillation.</p>
+  </div>
+
+  <div class="fm-geometry fm-view" aria-label="Animated complex unit circle and Fourier identities">
+    <div class="fm-circle-card">
+      <div class="fm-field-label"><span class="fm-tag-dot"></span><span id="fm-circle-label">THE UNIT CIRCLE</span><span class="fm-geometry-note" id="fm-geometry-note">N = 16</span></div>
+      <svg id="fm-unit-svg" viewBox="0 0 640 500" role="img" aria-label="Sixteen unit roots, Fourier modes, and an animated phasor sum">
+        <defs>
+          <linearGradient id="fm-circle-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5e9da"/><stop offset=".52" stop-color="#5bbcae"/><stop offset="1" stop-color="#e2c089"/></linearGradient>
+          <radialGradient id="fm-core-glow"><stop offset="0" stop-color="#7be1be" stop-opacity=".17"/><stop offset="1" stop-color="#7be1be" stop-opacity="0"/></radialGradient>
+          <filter id="fm-circ-glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <circle cx="310" cy="244" r="250" fill="url(#fm-core-glow)"/>
+        <line x1="70" y1="244" x2="558" y2="244" class="fm-axis"/>
+        <line x1="310" y1="14" x2="310" y2="465" class="fm-axis"/>
+        <circle cx="310" cy="244" r="169" class="fm-unit-ring"/>
+        <circle cx="310" cy="244" r="2.5" fill="#f4f4e8"/>
+        <text x="558" y="231" class="fm-axis-text">Re</text>
+        <text x="319" y="28" class="fm-axis-text">Im</text>
+        <text x="490" y="265" class="fm-axis-text">1</text>
+        <g id="fm-root-dots"></g><g id="fm-mode-lines"></g><g id="fm-phasor-lines"></g>
+        <g id="fm-pointer"><circle cx="479" cy="244" r="12" fill="#94d7c7" opacity=".13"/><circle cx="479" cy="244" r="4.8" fill="#e4bd84"/></g>
+        <g class="fm-circle-caption">
+          <text x="309" y="490" text-anchor="middle" id="fm-live-caption">unit modulus · equally spaced angles</text>
+        </g>
+      </svg>
+    </div>
+    <div class="fm-math-card">
+      <div class="fm-math-kicker" id="fm-math-kicker">ROOTS OF UNITY</div>
+      <div class="fm-math-pages">
+        <div class="fm-math-page" data-panel="0">
+          <div class="fm-equation fm-equation-major"><math display="block"><msub><mi>ω</mi><mi>N</mi></msub><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi></mrow><mi>N</mi></mfrac></mrow></msup></math></div>
+          <div class="fm-rule"></div>
+          <div class="fm-math-lead">A single complex rotation generates all the roots of unity.</div>
+          <div class="fm-math-small"><math display="block"><mn>1</mn><mo>,</mo><msub><mi>ω</mi><mi>N</mi></msub><mo>,</mo><msubsup><mi>ω</mi><mi>N</mi><mn>2</mn></msubsup><mo>,</mo><mo>…</mo><mo>,</mo><msubsup><mi>ω</mi><mi>N</mi><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msubsup></math></div>
+          <div class="fm-subformula"><math display="block"><msubsup><mi>ω</mi><mi>N</mi><mi>N</mi></msubsup><mo>=</mo><mn>1</mn><mspace width="1.5em"/><mo>|</mo><msub><mi>ω</mi><mi>N</mi></msub><mo>|</mo><mo>=</mo><mn>1</mn></math></div>
+        </div>
+        <div class="fm-math-page" data-panel="1">
+          <div class="fm-math-label">ONE OSCILLATION FOR EACH INTEGER k</div>
+          <div class="fm-equation fm-equation-major"><math display="block"><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><msup><mi>e</mi><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi></mrow><mi>N</mi></mfrac></msup><mo>,</mo><mo>…</mo><mo>,</mo><msup><mi>e</mi><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>N</mi></mfrac></msup><mo>)</mo></math></div>
+          <div class="fm-verse">Equivalently, with our negative-exponent convention:</div>
+          <div class="fm-equation fm-equation-medium"><math display="block"><msub><mi>v</mi><mi>k</mi></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>,</mo><msubsup><mi>ω</mi><mi>N</mi><mrow><mo>−</mo><mi>k</mi></mrow></msubsup><mo>,</mo><msubsup><mi>ω</mi><mi>N</mi><mrow><mo>−</mo><mn>2</mn><mi>k</mi></mrow></msubsup><mo>,</mo><mo>…</mo><mo>,</mo><msubsup><mi>ω</mi><mi>N</mi><mrow><mo>−</mo><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>k</mi></mrow></msubsup><mo>)</mo></math></div>
+          <p class="fm-verse">Each step rotates by <em>2πk/N</em>. The orbit can visit roots in a different order.</p>
+        </div>
+        <div class="fm-math-page" data-panel="2">
+          <div class="fm-math-label">THE k-TH FOURIER COEFFICIENT</div>
+          <div class="fm-equation fm-equation-major"><math display="block"><msub><mi>X</mi><mi>k</mi></msub><mo>=</mo><mo>⟨</mo><msub><mi>v</mi><mi>k</mi></msub><mo>,</mo><mi>x</mi><mo>⟩</mo></math></div>
+          <div class="fm-rule"></div>
+          <div class="fm-equation fm-equation-medium"><math display="block"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><mover><msub><mi>v</mi><mrow><mi>k</mi><mo>,</mo><mi>n</mi></mrow></msub><mo>¯</mo></mover><msub><mi>x</mi><mi>n</mi></msub></math></div>
+          <div class="fm-equation fm-equation-medium fm-focus-formula"><math display="block"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>x</mi><mi>n</mi></msub><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mi>n</mi></mrow><mi>N</mi></mfrac></mrow></msup></math></div>
+          <div class="fm-math-lead">Conjugating the mode produces the negative exponent in the DFT.</div>
+        </div>
+        <div class="fm-math-page" data-panel="3">
+          <div class="fm-math-label">ORTHOGONALITY BY ROTATIONAL SYMMETRY</div>
+          <div class="fm-equation fm-equation-medium"><math display="block"><mo>⟨</mo><msub><mi>v</mi><mi>k</mi></msub><mo>,</mo><msub><mi>v</mi><mi>ℓ</mi></msub><mo>⟩</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>e</mi><mfrac><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo>(</mo><mi>ℓ</mi><mo>−</mo><mi>k</mi><mo>)</mo><mi>n</mi></mrow><mi>N</mi></mfrac></msup></math></div>
+          <div class="fm-rule"></div>
+          <div class="fm-equation fm-equation-major"><math display="block"><mo>⟨</mo><msub><mi>v</mi><mi>k</mi></msub><mo>,</mo><msub><mi>v</mi><mi>ℓ</mi></msub><mo>⟩</mo><mo>=</mo><mrow><mo>{</mo><mtable rowspacing=".45em"><mtr><mtd><mi>N</mi></mtd><mtd><mtext>if</mtext><mspace width=".3em"/><mi>k</mi><mo>=</mo><mi>ℓ</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>if</mtext><mspace width=".3em"/><mi>k</mi><mo>≠</mo><mi>ℓ</mi></mtd></mtr></mtable></mrow></math></div>
+          <div class="fm-math-lead">For k = 3 and ℓ = 5, sixteen unit phasors form a closed sum.</div>
+        </div>
+      </div>
+      <div class="fm-tiny-note" id="fm-tiny-note">Each root lies exactly on the unit circle.</div>
+    </div>
+  </div>
+
+  <div class="fm-example fm-view" aria-label="Animated 16-sample signal and its four-point Fourier spectrum">
+    <div class="fm-example-grid">
+      <div class="fm-wave-card">
+        <div class="fm-field-label"><span class="fm-tag-dot"></span><span>16 SAMPLES</span><span class="fm-geometry-note">n = 0,…,15</span></div>
+        <svg id="fm-wave-svg" viewBox="0 0 720 455" role="img" aria-label="Signal built by adding a cosine of frequency three and another cosine of frequency five; sixteen sample locations">
+          <defs><linearGradient id="fm-signal-gradient" x1="0" x2="1"><stop offset="0" stop-color="#81dac9"/><stop offset="1" stop-color="#d1f4dd"/></linearGradient></defs>
+          <g id="fm-plot-grid"></g><path id="fm-wave-first" class="fm-wave-component"/><path id="fm-wave-second" class="fm-wave-component fm-wave-gold"/><path id="fm-wave-total" class="fm-wave-total"/><g id="fm-sample-dots"></g><g id="fm-wave-marks"></g>
+        </svg>
+        <div class="fm-graph-legend"><span><i class="fm-legend-cyan"></i>3 cycles</span><span><i class="fm-legend-gold"></i>5 cycles · 0.45</span><span><i class="fm-legend-white"></i>combined signal</span></div>
+      </div>
+      <div class="fm-example-formulas" data-example-view="4">
+        <div class="fm-example-info fm-information-signal">
+          <div class="fm-math-kicker">A REAL SIGNAL OF SIXTEEN SAMPLES</div>
+          <div class="fm-equation fm-example-definition"><math display="block"><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mi>cos</mi><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mn>3</mn><mi>n</mi></mrow><mn>16</mn></mfrac><mo>)</mo><mo>+</mo><mn>0.45</mn><mi>cos</mi><mo>(</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mo>·</mo><mn>5</mn><mi>n</mi></mrow><mn>16</mn></mfrac><mo>)</mo></math></div>
+          <p class="fm-verse">Two different oscillations are combined into a single real-valued sequence.</p>
+          <div class="fm-example-big-number">16 <span>equally spaced samples</span></div>
+        </div>
+        <div class="fm-example-info fm-information-euler">
+          <div class="fm-math-kicker">EULER REVEALS FOUR COMPLEX MODES</div>
+          <div class="fm-equation fm-euler-identity"><math display="block"><mi>cos</mi><mo>⁡</mo><mi>θ</mi><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mi>i</mi><mi>θ</mi></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>θ</mi></mrow></msup></mrow><mn>2</mn></mfrac></math></div>
+          <div class="fm-exp-lines">
+            <div class="fm-exp-pair"><span class="fm-exp-color-cyan">k = 3, 13</span>
+              <div class="fm-exp-equation"><span class="fm-exp-term"><span class="fm-small-frac"><span>1</span><span>2</span></span><span class="fm-exp-pow"><i>e</i><sup>2πi·3n/16</sup></span></span><span class="fm-exp-plus">+</span><span class="fm-exp-term"><span class="fm-small-frac"><span>1</span><span>2</span></span><span class="fm-exp-pow"><i>e</i><sup>−2πi·3n/16</sup></span></span></div>
+            </div>
+            <div class="fm-exp-pair"><span class="fm-exp-color-gold">k = 5, 11</span>
+              <div class="fm-exp-equation"><span class="fm-exp-term"><span class="fm-small-frac"><span>0.45</span><span>2</span></span><span class="fm-exp-pow"><i>e</i><sup>2πi·5n/16</sup></span></span><span class="fm-exp-plus">+</span><span class="fm-exp-term"><span class="fm-small-frac"><span>0.45</span><span>2</span></span><span class="fm-exp-pow"><i>e</i><sup>−2πi·5n/16</sup></span></span></div>
+            </div>
+          </div>
+          <p class="fm-verse">Because −3 ≡ 13 and −5 ≡ 11 (mod 16), each cosine produces a conjugate pair.</p>
+        </div>
+        <div class="fm-example-info fm-information-spectrum">
+          <div class="fm-math-kicker">FOURIER SPECTRUM</div>
+          <svg id="fm-spectrum-svg" viewBox="0 0 690 375" role="img" aria-label="Nonzero DFT magnitudes at frequency indices three and thirteen of height eight, and five and eleven of height three point six"><g id="fm-spectral-grid"></g><g id="fm-spectral-bars"></g><g id="fm-spectral-labels"></g></svg>
+          <div class="fm-spectrum-results"><span> <math><msub><mi>X</mi><mn>3</mn></msub><mo>=</mo><msub><mi>X</mi><mn>13</mn></msub><mo>=</mo><mn>8</mn></math> </span><span><math><msub><mi>X</mi><mn>5</mn></msub><mo>=</mo><msub><mi>X</mi><mn>11</mn></msub><mo>=</mo><mn>3.6</mn></math></span></div>
+          <div class="fm-polar"><math display="block"><msub><mi>X</mi><mi>k</mi></msub><mo>=</mo><mo>|</mo><msub><mi>X</mi><mi>k</mi></msub><mo>|</mo><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>θ</mi><mi>k</mi></msub></mrow></msup></math><span>All four nonzero coefficients have phase 0.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fm-bottom">
+    <div id="fm-bottom-caption" aria-live="polite">Every root has modulus one.</div>
+    <div class="fm-progress" aria-hidden="true"><span id="fm-progress-fill"></span></div>
+    <div class="fm-hint">← &nbsp; → <span>R TO REPLAY</span></div>
+  </div>
+</section>
       </main>
 
       <footer class="presentation-footer" aria-label="Presentation progress">
@@ -755,6 +873,7 @@ body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
     </div>
   <script src="./assets/fft-flow.js"></script>
   <script src="./assets/matrix-story.js"></script>
+  <script src="./assets/fourier-modes.js"></script>
   <script>
 /* Scene 03: exhaustive direct-DFT work, with mathematically correct symbolic terms.
    This visual counts work in the straightforward, unoptimized evaluation of the sum.
@@ -1337,6 +1456,7 @@ const dftLab = createDFTLab(document.getElementById('signal-to-spectrum'));
 const costLab = window.createCostScene(document.getElementById('direct-dft-cost'));
 const fftFlow = window.createFFTFlow(document.getElementById('fft-recursion'));
 const matrixStory = window.createMatrixStory(document.getElementById('dft-linear-map'));
+const modeScene = window.createFourierModesScene(document.getElementById('fourier-modes'));
 
 /* Each future .scene is a full-screen scene. Each [data-reveal] within it is
  * exposed in order before navigation proceeds to the following scene. */
@@ -1367,6 +1487,8 @@ class PresentationDeck {
     else fftFlow.deactivate();
     if (this.scenes[this.index]?.id === 'dft-linear-map') matrixStory.activate();
     else matrixStory.deactivate();
+    if (this.scenes[this.index]?.id === 'fourier-modes') modeScene.activate();
+    else modeScene.deactivate();
     this.counter.textContent = String(this.index + 1).padStart(2, '0');
     this.total.textContent = String(this.scenes.length).padStart(2, '0');
     this.progress.style.transform = `scaleX(${(this.index + 1) / this.scenes.length})`;
@@ -1380,6 +1502,7 @@ class PresentationDeck {
     if (scene.id === 'direct-dft-cost' && costLab.next()) return;
     if (scene.id === 'fft-recursion' && fftFlow.next()) return;
     if (scene.id === 'dft-linear-map' && matrixStory.next()) return;
+    if (scene.id === 'fourier-modes' && modeScene.next()) return;
     const reveal = [...scene.querySelectorAll('[data-reveal]')].find(el => !el.classList.contains('is-revealed'));
     if (reveal) { reveal.classList.add('is-revealed'); return; }
     if (this.index < this.scenes.length - 1) {
@@ -1397,6 +1520,7 @@ class PresentationDeck {
     if (scene.id === 'direct-dft-cost' && costLab.previous()) return;
     if (scene.id === 'fft-recursion' && fftFlow.previous()) return;
     if (scene.id === 'dft-linear-map' && matrixStory.previous()) return;
+    if (scene.id === 'fourier-modes' && modeScene.previous()) return;
     const reveals = [...scene.querySelectorAll('[data-reveal].is-revealed')];
     if (reveals.length) { reveals.at(-1).classList.remove('is-revealed'); return; }
     if (this.index > 0) { this.index -= 1; this.update(); }
@@ -1426,12 +1550,15 @@ document.addEventListener('keydown', event => {
     fftFlow.reset();
   } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'dft-linear-map' && !event.ctrlKey && !event.metaKey) {
     matrixStory.reset();
+  } else if (event.key.toLowerCase() === 'r' && deck.scenes[deck.index]?.id === 'fourier-modes' && !event.ctrlKey && !event.metaKey) {
+    modeScene.reset();
   } else if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
     butterfly.toggleMotion();
     dftLab.toggleMotion();
     costLab.toggleMotion();
     fftFlow.toggleMotion();
     matrixStory.toggleMotion();
+    modeScene.toggleMotion();
   }
 });
 window.addEventListener('hashchange', () => {
@@ -1442,9 +1569,11 @@ window.CooleyTukeyLecture = {
   next: () => deck.next(),
   previous: () => deck.previous(),
   chooseStage: stage => butterfly.setStage(stage - 1),
-  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); },
+  toggleMotion: () => { butterfly.toggleMotion(); dftLab.toggleMotion(); costLab.toggleMotion(); fftFlow.toggleMotion(); matrixStory.toggleMotion(); modeScene.toggleMotion(); },
   replayFFTFlow: () => fftFlow.reset(),
   replayDFTMatrix: () => matrixStory.reset(),
+  replayFourierModes: () => modeScene.reset(),
+  chooseFourierBeat: b => modeScene.setBeat(b,true),
   chooseDFTMatrixBeat: b => matrixStory.setBeat(b),
   resetCostScene: () => costLab.reset(),
   selectFrequency: k => dftLab.selectFrequency(k),

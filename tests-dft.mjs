@@ -32,3 +32,18 @@ for(let k=0;k<4;k++){
   near(coeff.im,fourPointExpected[k][1]);
 }
 console.log('Exact four-point DFT matrix-vector example verified.');
+
+// Sixteen-sample signal and Fourier modes, matching the course study notes.
+const sample16=Array.from({length:16},(_,n)=>Math.cos(2*Math.PI*3*n/16)+0.45*Math.cos(2*Math.PI*5*n/16));
+for (let k=0;k<16;k++) {
+  const z=dft(sample16,k);
+  const expected=(k===3||k===13)?8:(k===5||k===11)?3.6:0;
+  near(z.re,expected);
+  near(z.im,0);
+}
+for(let k=0;k<16;k++)for(let l=0;l<16;l++) {
+  let re=0,im=0;
+  for(let j=0;j<16;j++) {const a=2*Math.PI*(l-k)*j/16;re+=Math.cos(a);im+=Math.sin(a);}
+  near(re,k===l?16:0);near(im,0);
+}
+console.log('16-point real-signal Fourier peaks and mode orthogonality verified.');
