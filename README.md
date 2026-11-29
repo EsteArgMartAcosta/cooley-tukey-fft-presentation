@@ -1,6 +1,6 @@
 # Cooley–Tukey FFT — Interactive Lecture
 
-A standalone, animated presentation for **Numerical Analysis · IMPA** by **David Esteban Martínez Costa**.
+A standalone, animated presentation for **Numerical Analysis · IMPA** by **David Esteban Martin Acosta**.
 
 **Live website:** https://esteargmartacosta.github.io/cooley-tukey-fft-presentation/
 
@@ -87,3 +87,16 @@ An immersive 21-step animation that follows the mathematical study notes, derivi
 ## Scene 11 — Bit reversal, iterative FFT, and operation count
 
 Eighteen interactive proof beats with native SVG animations (no image assets): the exact N=8 recursive even/odd index tree and permutation 0,4,2,6,1,5,3,7; explicit binary-digit reversal; the complete three-stage DIT butterfly network (L=2,4,8), N/2 butterflies per stage, exact complex-product/addition counts, and the recurrence T(N)=2T(N/2)+cN. The recurrence is solved by the work-per-level method: at level j there are 2ʲ subproblems of size N/2ʲ, each costing cN/2ʲ to combine, so the level costs cN. Halving until N/2ᵐ=1 gives m=log₂N internal levels. Total cost is therefore T(N)=cNlog₂N=Θ(NlogN). No large top or bottom slogan/banner from the design references. Left/Right advances, R resets, F fullscreen, B toggles motion. Mathematical tests compare the actual iterative FFT with the direct DFT, verify the bit-reversal indexing, complex operation counts, impulse spectrum, and recurrence.
+
+
+## Scenes 12–14 — Heat diffusion, Fourier solution, and numerical analysis
+
+Three integrated, keyboard-controlled, full-screen animated scenes (English, no external images):
+
+1. **Heat in motion** — periodic \(u_t=u_{xx}\) on \(0\le x<2\pi\), initial condition \(f(x)=2+\cos x+\tfrac12\cos(4x)\). A responsive temperature chart and color-coded periodic rod show the evolution while the amplitudes of the two cosine modes update. 64 sampling points appear explicitly.
+2. **Solve in frequencies** — the second derivative multiplies a Fourier mode by \(-k^2\), so \(c_k(t)=e^{-k^2t}c_k(0)\). Genuine radix-2 FFT, mode-wise exponential multiplication, and inverse FFT reconstruct each sampled temperature profile. The spectrum is labeled as *one-sided cosine amplitudes* (not raw FFT coefficients).
+3. **Speed and accuracy** — compare exact arithmetic counts for one forward transform: direct DFT \(N^2\) complex multiplications versus radix-2 \(\tfrac N2\log_2 N\) butterfly multiplications, including trivial factors. At \(N=64\), these are 4096 vs 192; at \(N=256\), 65536 vs 1024. No unmeasured runtime claims. Independently, compare the reconstructed Fourier spectral solution against the known exact heat solution and a second-order centered-difference spatial discretization integrated *exactly in time*. The example resolves the only nonzero Fourier modes already for \(N\ge16\), hence the Fourier spectral error is near rounding precision; the finite-difference error decreases like \(O(h^2)\).
+
+For each scene, **← →** advances or reverses mathematical beats, **R** restarts the scene, **F** toggles fullscreen, and **B** toggles animated transitions. Links: \`#heat-problem\`, \`#heat-fourier\`, \`#heat-analysis\`. The existing 11 scenes and presenter name remain intact.
+
+The heat-application tests run in the GitHub Pages workflow as \`node tests-heat-application.mjs\` and check FFT vs direct DFT, inverse reconstruction, exact heat evolution at sample points, mean conservation, and finite-difference convergence. The periodic/smooth/resolved-data assumptions are essential; FFT accelerates transforms but is not itself a guarantee of spatial accuracy.
