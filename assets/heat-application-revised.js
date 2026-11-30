@@ -1,4 +1,4 @@
-/* Four visible Portuguese slides of the heat application, aligned with the verified
+/* Three visible English slides of the heat application, aligned with the verified
    November 2026 experiment. Replaces the legacy heat slide factory; the original
    mathematical FFT kernel is reused. Browser plots are recomputed from that kernel.
    Timings below are labeled as Python experimental measurements, NOT browser timings. */
@@ -58,7 +58,7 @@ const scene12=[
     'app26-formulation'),
   panel('ONE PROFILE, TWO FREQUENCIES',
     '<div class="app26-plot-wrap"><svg id="app26-problem-plot" viewBox="0 0 880 420" role="img" aria-label="Initial profile and temperature at the selected time"></svg></div>'+
-    '<div class="app26-key"><span><i class="app26-line app26-grey"></i>t = 0</span><span><i class="app26-line app26-green"></i>selected time</span><b id="app26-problem-time">t = 1,00</b></div>'+
+    '<div class="app26-key"><span><i class="app26-line app26-grey"></i>t = 0</span><span><i class="app26-line app26-green"></i>selected time</span><b id="app26-problem-time">t = 1.00</b></div>'+
     '<div class="app26-range"><span>0</span><input id="app26-problem-slider" type="range" min="0" max="4" step="0.1" value="1" aria-label="Heat evolution time"><span>4</span></div>'+
     '<div class="app26-note">The frequency-3 mode decays faster because the rate is proportional to k².</div>',
     'app26-graph-panel'),
@@ -74,7 +74,7 @@ const scene13=[
     rowEquation('Time-dependent amplitude','A′<sub>k</sub>(t) = −0.1k² A<sub>k</sub>(t)')+
     rowEquation('Mode evolution','A<sub>k</sub>(t) = e<sup>−0.1k²t</sup>A<sub>k</sub>(0)')+
     '<div class="app26-highlight"><div class="app26-cond-label">Exact solution for the two sine waves</div>'+
-    '<div class="app26-math app26-exact">u(x,t) = e<sup>−0.1t</sup> sin(x)<br>+ 0.5e<sup>−0,9t</sup> sin(3x)</div></div>'+
+    '<div class="app26-math app26-exact">u(x,t) = e<sup>−0.1t</sup> sin(x)<br>+ 0.5e<sup>−0.9t</sup> sin(3x)</div></div>'+
     '<p class="app26-explain">The decay exponent of the k = 3 mode is <b>9 times larger</b> than for k = 1.</p>',
     'app26-formulation'),
   panel('ALGORITHM AND VALIDATION',
@@ -130,7 +130,7 @@ const scene14=[
  'app26-graph-panel'),
  panel('WHAT WE MEASURED',
  '<div class="app26-result-grid"><div><small>N = 1024 · DFT</small><b>70.96 ms</b></div><div><small>COOLEY–TUKEY</small><b>4.89 ms</b></div><div><small>NumPy FFT</small><b>0.0229 ms</b></div></div>'+
- '<div class="app26-number"><strong>14.5 ×</strong><span>Direct DFT / Cooley–Tukey em Python, N=1024</span></div>'+
+ '<div class="app26-number"><strong>14.5 ×</strong><span>Direct DFT / Cooley–Tukey in Python, N=1024</span></div>'+
  '<p class="app26-explain">Measured in Python: direct DFT with a NumPy matrix (including its construction), custom radix-2 FFT, and the NumPy FFT library. Implementation overheads differ.</p>'+
  '<div class="app26-note">Runtimes depend on hardware and implementation. The theory predicts O(N²) versus O(N log N), not a fixed timing ratio.</div>',
  'app26-formulation'),
@@ -140,7 +140,7 @@ const scene14=[
 ].join('');
 function plotLines(svg,lines,ymin,ymax,opts={}){
  svg.innerHTML='';
- const W=900,H=opts.h||430,L=66,R=26,T=30,B=48,cw=W-L-R,ch=H-T-B;
+ const W=880,H=opts.h||420,L=66,R=26,T=30,B=48,cw=W-L-R,ch=H-T-B;
  const xf=x=>L+cw*x/PI2, yf=y=>T+ch*(ymax-y)/(ymax-ymin);
  for(let i=0;i<=4;i++){
    const y=ymin+(ymax-ymin)*i/4,p=yf(y);
