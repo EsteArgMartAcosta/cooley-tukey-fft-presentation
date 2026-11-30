@@ -43,99 +43,99 @@ function panel(title,content,cls){
   return '<article class="app26-panel '+(cls||'')+'"><div class="app26-panel-title">'+title+'</div>'+content+'</article>';
 }
 const scene12=[
-  '<section class="scene app26-scene" id="heat-problem" data-scene-title="12 · Problema do calor" aria-label="Equação do calor, domínio periódico, condições de contorno e condição inicial">',
+  '<section class="scene app26-scene" id="heat-problem" data-scene-title="12 · Heat equation" aria-label="Heat equation, periodic domain, boundary conditions, and initial condition">',
   '<div class="app26-shell">',
-  head('APLICAÇÃO · EQUAÇÃO DIFERENCIAL PARCIAL','O problema: <em>calor em um anel</em>','Conhecemos a temperatura inicial e queremos calcular sua evolução no tempo.',12),
+  head('APPLICATION · PARTIAL DIFFERENTIAL EQUATION','The problem: <em>heat on a ring</em>','We know the initial temperature profile and want to predict how it evolves over time.',12),
   '<div class="app26-columns">',
-  panel('FORMULAÇÃO MATEMÁTICA',
-    rowEquation('Equação do calor','u<sub>t</sub>(x,t) = <b>0,1</b> u<sub>xx</sub>(x,t)','app26-hero-formula')+
+  panel('MATHEMATICAL FORMULATION',
+    rowEquation('Heat equation','u<sub>t</sub>(x,t) = <b>0.1</b> u<sub>xx</sub>(x,t)','app26-hero-formula')+
     '<div class="app26-duo">'+
-    rowEquation('Domínio','x ∈ [0, 2π), &nbsp; t &gt; 0')+
-    rowEquation('Difusividade','κ = 0,1 &gt; 0')+'</div>'+
-    rowEquation('Condições periódicas','u(0,t) = u(2π,t)<div class="app26-eq-second">u<sub>x</sub>(0,t) = u<sub>x</sub>(2π,t)</div>')+
-    rowEquation('Condição inicial · validação','u(x,0) = sen(x) + 0,5 sen(3x)','app26-input-formula')+
-    '<div class="app26-note"><b>Interpretação:</b> os extremos representam o mesmo ponto do anel. A temperatura aqui é relativa; pode ser positiva ou negativa.</div>',
+    rowEquation('Domain','x ∈ [0, 2π), &nbsp; t &gt; 0')+
+    rowEquation('Diffusivity','κ = 0.1 &gt; 0')+'</div>'+
+    rowEquation('Periodic boundary conditions','u(0,t) = u(2π,t)<div class="app26-eq-second">u<sub>x</sub>(0,t) = u<sub>x</sub>(2π,t)</div>')+
+    rowEquation('Initial condition · validation','u(x,0) = sin(x) + 0.5 sin(3x)','app26-input-formula')+
+    '<div class="app26-note"><b>Interpretation:</b> the endpoints are the same point on the ring. Temperature is measured relative to a reference and may be positive or negative.</div>',
     'app26-formulation'),
-  panel('UMA DISTRIBUIÇÃO, DUAS FREQUÊNCIAS',
-    '<div class="app26-plot-wrap"><svg id="app26-problem-plot" viewBox="0 0 880 420" role="img" aria-label="Perfil inicial e perfil de temperatura no tempo selecionado"></svg></div>'+
-    '<div class="app26-key"><span><i class="app26-line app26-grey"></i>t = 0</span><span><i class="app26-line app26-green"></i>t selecionado</span><b id="app26-problem-time">t = 1,00</b></div>'+
-    '<div class="app26-range"><span>0</span><input id="app26-problem-slider" type="range" min="0" max="4" step="0.1" value="1" aria-label="Tempo de evolução térmica"><span>4</span></div>'+
-    '<div class="app26-note">O termo de frequência 3 diminui mais rapidamente porque sua taxa de decaimento é proporcional a k².</div>',
+  panel('ONE PROFILE, TWO FREQUENCIES',
+    '<div class="app26-plot-wrap"><svg id="app26-problem-plot" viewBox="0 0 880 420" role="img" aria-label="Initial profile and temperature at the selected time"></svg></div>'+
+    '<div class="app26-key"><span><i class="app26-line app26-grey"></i>t = 0</span><span><i class="app26-line app26-green"></i>selected time</span><b id="app26-problem-time">t = 1,00</b></div>'+
+    '<div class="app26-range"><span>0</span><input id="app26-problem-slider" type="range" min="0" max="4" step="0.1" value="1" aria-label="Heat evolution time"><span>4</span></div>'+
+    '<div class="app26-note">The frequency-3 mode decays faster because the rate is proportional to k².</div>',
     'app26-graph-panel'),
-  '</div><div class="app26-bottom">OBJETIVO: encontrar u(x,t) sem resolver numericamente uma EDO temporal para cada ponto da malha.</div></div></section>'
+  '</div><div class="app26-bottom">GOAL: compute u(x,t) without integrating a time-dependent ODE at every grid point.</div></div></section>'
 ].join('');
 const scene13=[
-  '<section class="scene app26-scene" id="heat-fourier" data-scene-title="13 · Solução com FFT" aria-label="Solução exata verificada e procedimento FFT, evolução, IFFT">',
+  '<section class="scene app26-scene" id="heat-fourier" data-scene-title="13 · Solution with FFT" aria-label="Verified exact solution and FFT–evolution–IFFT workflow">',
   '<div class="app26-shell">',
-  head('APLICAÇÃO · A ESTRUTURA QUE TORNA O MÉTODO EFICIENTE','Da equação à <em>FFT</em>','Apresentamos a solução e o algoritmo. A demonstração completa pode ser feita no quadro, se necessário.',13),
+  head('APPLICATION · THE STRUCTURE BEHIND THE METHOD','From the equation <em>to the FFT</em>','We display the solution and algorithm, emphasizing the mathematical connection.',13),
   '<div class="app26-columns">',
-  panel('SOLUÇÃO MATEMÁTICA',
-    rowEquation('Cada modo de Fourier','∂<sub>xx</sub> e<sup>ikx</sup> = −k² e<sup>ikx</sup>')+
-    rowEquation('Amplitude temporal','A′<sub>k</sub>(t) = −0,1k² A<sub>k</sub>(t)')+
-    rowEquation('Evolução do modo','A<sub>k</sub>(t) = e<sup>−0,1k²t</sup>A<sub>k</sub>(0)')+
-    '<div class="app26-highlight"><div class="app26-cond-label">Solução exata para os dois senos</div>'+
-    '<div class="app26-math app26-exact">u(x,t) = e<sup>−0,1t</sup> sen(x)<br>+ 0,5e<sup>−0,9t</sup> sen(3x)</div></div>'+
-    '<p class="app26-explain">A componente k = 3 decai <b>9 vezes</b> mais rapidamente no expoente do que a componente k = 1.</p>',
+  panel('MATHEMATICAL SOLUTION',
+    rowEquation('Each Fourier mode','∂<sub>xx</sub> e<sup>ikx</sup> = −k² e<sup>ikx</sup>')+
+    rowEquation('Time-dependent amplitude','A′<sub>k</sub>(t) = −0.1k² A<sub>k</sub>(t)')+
+    rowEquation('Mode evolution','A<sub>k</sub>(t) = e<sup>−0.1k²t</sup>A<sub>k</sub>(0)')+
+    '<div class="app26-highlight"><div class="app26-cond-label">Exact solution for the two sine waves</div>'+
+    '<div class="app26-math app26-exact">u(x,t) = e<sup>−0.1t</sup> sin(x)<br>+ 0.5e<sup>−0,9t</sup> sin(3x)</div></div>'+
+    '<p class="app26-explain">The decay exponent of the k = 3 mode is <b>9 times larger</b> than for k = 1.</p>',
     'app26-formulation'),
-  panel('ALGORITMO E VERIFICAÇÃO',
+  panel('ALGORITHM AND VALIDATION',
     '<div class="app26-pipeline">'+
-    '<div><small>01 · AMOSTRAS</small><b>u(xⱼ,0)</b></div><i>→</i>'+
-    '<div><small>02 · FFT</small><b>coeficientes</b></div><i>→</i>'+
-    '<div><small>03 · EVOLUÇÃO</small><b>e<sup>−0,1k²t</sup></b></div><i>→</i>'+
+    '<div><small>01 · SAMPLES</small><b>u(xⱼ,0)</b></div><i>→</i>'+
+    '<div><small>02 · FFT</small><b>coefficients</b></div><i>→</i>'+
+    '<div><small>03 · EVOLUTION</small><b>e<sup>−0.1k²t</sup></b></div><i>→</i>'+
     '<div><small>04 · IFFT</small><b>u(xⱼ,t)</b></div></div>'+
-    '<div class="app26-math app26-algorithm">u(t) = IFFT[ e<sup>−0,1k²t</sup> · FFT(u₀) ]</div>'+
-    '<div class="app26-plot-wrap app26-plot-short"><svg id="app26-verification-plot" viewBox="0 0 880 350" role="img" aria-label="Solução analítica e 64 pontos calculados com FFT em t igual a 1"></svg></div>'+
-    '<div class="app26-key"><span><i class="app26-line app26-green"></i>solução analítica</span><span><i class="app26-dot"></i>FFT, N = 64</span></div>'+
-    '<div class="app26-number"><strong>5,55 × 10<sup>−16</sup></strong><span>Erro máximo · t = 1 · medição em NumPy</span></div>'+
-    '<div class="app26-note">A FFT calcula os coeficientes. O fator exponencial resolve a evolução de cada modo. Não confundimos velocidade com precisão.</div>',
+    '<div class="app26-math app26-algorithm">u(t) = IFFT[ e<sup>−0.1k²t</sup> · FFT(u₀) ]</div>'+
+    '<div class="app26-plot-wrap app26-plot-short"><svg id="app26-verification-plot" viewBox="0 0 880 350" role="img" aria-label="Analytical solution and 64 FFT points at t = 1"></svg></div>'+
+    '<div class="app26-key"><span><i class="app26-line app26-green"></i>analytical solution</span><span><i class="app26-dot"></i>FFT, N = 64</span></div>'+
+    '<div class="app26-number"><strong>5.55 × 10<sup>−16</sup></strong><span>Maximum error · t = 1 · NumPy measurement</span></div>'+
+    '<div class="app26-note">The FFT computes the coefficients; exponential factors evolve each mode. Speed and accuracy are distinct.</div>',
     'app26-graph-panel'),
-  '</div><div class="app26-bottom">COMPLEXIDADE: duas transformadas de custo O(N log₂N) e uma multiplicação de custo O(N).</div></div></section>'
+  '</div><div class="app26-bottom">COMPLEXITY: two O(N log₂N) transforms plus O(N) elementwise multiplication.</div></div></section>'
 ].join('');
 const scene14=[
- '<section class="scene app26-scene" id="heat-analysis" data-scene-title="14 · Experimentos" aria-label="Resultados da difusão localizada, convergência espacial e tempos efetivamente medidos">',
+ '<section class="scene app26-scene" id="heat-analysis" data-scene-title="14 · Experiments" aria-label="Localized heat diffusion, spatial convergence, and measured runtimes">',
  '<div class="app26-shell">',
- head('RESULTADOS NUMÉRICOS · TRÊS PERGUNTAS','Experimentos e <em>evidências</em>','Verificamos a solução, a convergência espacial e o ganho computacional.',14),
- '<div class="app26-tabs" role="group" aria-label="Escolher o experimento">',
- '<button type="button" data-app26-tab="0" class="is-active">01 · PICO DE CALOR</button>',
- '<button type="button" data-app26-tab="1">02 · CONVERGÊNCIA</button>',
- '<button type="button" data-app26-tab="2">03 · TEMPO DE EXECUÇÃO</button></div>',
+ head('NUMERICAL RESULTS · THREE QUESTIONS','Experiments and <em>evidence</em>','We examine accuracy, spatial convergence, and computational speedup.',14),
+ '<div class="app26-tabs" role="group" aria-label="Select experiment">',
+ '<button type="button" data-app26-tab="0" class="is-active">01 · HEAT PULSE</button>',
+ '<button type="button" data-app26-tab="1">02 · CONVERGENCE</button>',
+ '<button type="button" data-app26-tab="2">03 · RUNTIME</button></div>',
  '<div class="app26-experiment is-active" data-app26-view="0">',
- panel('PICO LOCALIZADO · N = 256 · κ = 0,1',
- '<div class="app26-plot-wrap app26-exp-plot"><svg id="app26-hot-chart" viewBox="0 0 900 460" role="img" aria-label="Evolução de um pico inicial com o método espectral e FFT"></svg></div>'+
- '<div class="app26-key app26-compact-key"><span style="color:#eebc77">t=0</span><span style="color:#b0c3cf">t=0,15</span><span style="color:#6bd4b9">t=0,5</span><span style="color:#60a9e9">t=1,5</span><span style="color:#d4a2d6">t=4</span></div>',
+ panel('LOCALIZED HEAT PULSE · N = 256 · κ = 0.1',
+ '<div class="app26-plot-wrap app26-exp-plot"><svg id="app26-hot-chart" viewBox="0 0 900 460" role="img" aria-label="Evolution of a localized heat pulse using the FFT spectral method"></svg></div>'+
+ '<div class="app26-key app26-compact-key"><span style="color:#eebc77">t=0</span><span style="color:#b0c3cf">t=0.15</span><span style="color:#6bd4b9">t=0.5</span><span style="color:#60a9e9">t=1.5</span><span style="color:#d4a2d6">t=4</span></div>',
  'app26-graph-panel'),
- panel('CONDIÇÃO INICIAL E INTERPRETAÇÃO',
- rowEquation('Segundo experimento','u(x,0) = e<sup>20(cos(x)−1)</sup>','app26-input-formula')+
- '<p class="app26-explain">Um pico de temperatura concentrado próximo de x = 0 se espalha ao longo do anel. Diferentemente de dois senos, essa condição contém <b>muitos modos de Fourier</b>.</p>'+
- '<div class="app26-number"><strong>FFT → e<sup>−0,1k²t</sup> → IFFT</strong><span>Mesmo método para dados iniciais mais gerais.</span></div>'+
- '<div class="app26-note">O gráfico foi calculado numericamente em uma malha periódica de 256 pontos, sem passo temporal explícito.</div>',
+ panel('INITIAL CONDITION AND INTERPRETATION',
+ rowEquation('Second experiment','u(x,0) = e<sup>20(cos(x)−1)</sup>','app26-input-formula')+
+ '<p class="app26-explain">A heat pulse concentrated near x = 0 spreads around the ring. Unlike the two-sine case, it involves <b>many Fourier modes</b>.</p>'+
+ '<div class="app26-number"><strong>FFT → e<sup>−0.1k²t</sup> → IFFT</strong><span>The same method for more general initial data.</span></div>'+
+ '<div class="app26-note">This plot uses a periodic grid with 256 points and no explicit time stepping.</div>',
  'app26-formulation')
  ,'</div>',
  '<div class="app26-experiment" data-app26-view="1">',
- panel('ERRO MÁXIMO VERSUS REFINAMENTO',
- '<div class="app26-plot-wrap app26-exp-plot"><svg id="app26-convergence-chart" viewBox="0 0 900 460" role="img" aria-label="Convergência da solução espectral para o pico de calor"></svg></div>',
+ panel('MAXIMUM ERROR VS GRID REFINEMENT',
+ '<div class="app26-plot-wrap app26-exp-plot"><svg id="app26-convergence-chart" viewBox="0 0 900 460" role="img" aria-label="Convergence of the spectral heat-pulse solution"></svg></div>',
  'app26-graph-panel'),
- panel('PROTOCOLO E RESULTADO',
- rowEquation('Referência numérica','N<sub>ref</sub> = 4096, &nbsp; t = 0,5')+
- rowEquation('Erro avaliado','max<sub>j</sub> |u<sub>N</sub>(xⱼ,t) − u<sub>ref</sub>(xⱼ,t)|')+
- '<div class="app26-result-grid"><div><small>N = 16</small><b>1,28 × 10<sup>−2</sup></b></div><div><small>N = 32</small><b>9,37 × 10<sup>−8</sup></b></div><div><small>N ≥ 64</small><b>≈ 10<sup>−16</sup></b></div></div>'+
- '<p class="app26-explain">O erro cai rapidamente quando refinamos a malha e depois fica próximo do limite de arredondamento. Isto ocorre neste exemplo suave e periódico.</p>'+
- '<div class="app26-note">Valores obtidos por comparação nas posições da malha mais grossa; a referência fina não é uma solução analítica.</div>',
+ panel('PROTOCOL AND RESULTS',
+ rowEquation('Numerical reference','N<sub>ref</sub> = 4096, &nbsp; t = 0.5')+
+ rowEquation('Measured error','max<sub>j</sub> |u<sub>N</sub>(xⱼ,t) − u<sub>ref</sub>(xⱼ,t)|')+
+ '<div class="app26-result-grid"><div><small>N = 16</small><b>1.28 × 10<sup>−2</sup></b></div><div><small>N = 32</small><b>9.37 × 10<sup>−8</sup></b></div><div><small>N ≥ 64</small><b>≈ 10<sup>−16</sup></b></div></div>'+
+ '<p class="app26-explain">Error decreases rapidly under grid refinement and then approaches roundoff precision for this smooth periodic example.</p>'+
+ '<div class="app26-note">Errors are compared at the coarse-grid points; the fine-grid reference is numerical, not analytical.</div>',
  'app26-formulation'),
  '</div>',
  '<div class="app26-experiment" data-app26-view="2">',
- panel('TEMPO MEDIANO POR TRANSFORMADA · ESCALA LOGARÍTMICA',
- '<div class="app26-plot-wrap app26-exp-plot"><svg id="app26-benchmark-chart" viewBox="0 0 900 460" role="img" aria-label="DFT direta, Cooley Tukey em Python e NumPy FFT: tempos experimentais"></svg></div>'+
- '<div class="app26-key app26-compact-key"><span style="color:#ecb07f">DFT direta</span><span style="color:#6bd4b9">Cooley–Tukey (Python)</span><span style="color:#78aefa">NumPy FFT</span></div>',
+ panel('MEDIAN TIME PER TRANSFORM · LOG SCALE',
+ '<div class="app26-plot-wrap app26-exp-plot"><svg id="app26-benchmark-chart" viewBox="0 0 900 460" role="img" aria-label="Measured runtimes: direct DFT, Python Cooley–Tukey, and NumPy FFT"></svg></div>'+
+ '<div class="app26-key app26-compact-key"><span style="color:#ecb07f">Direct DFT</span><span style="color:#6bd4b9">Cooley–Tukey (Python)</span><span style="color:#78aefa">NumPy FFT</span></div>',
  'app26-graph-panel'),
- panel('O QUE MEDIMOS',
- '<div class="app26-result-grid"><div><small>N = 1024 · DFT</small><b>70,96 ms</b></div><div><small>COOLEY–TUKEY</small><b>4,89 ms</b></div><div><small>FFT NumPy</small><b>0,0229 ms</b></div></div>'+
- '<div class="app26-number"><strong>14,5 ×</strong><span>DFT direta / Cooley–Tukey em Python, N=1024</span></div>'+
- '<p class="app26-explain">Tempos medidos em Python: DFT direta por matriz NumPy (com construção da matriz), implementação radix-2 própria e biblioteca NumPy. Os métodos têm custos de implementação diferentes.</p>'+
- '<div class="app26-note">Medições dependem do hardware e não são uma garantia universal. A teoria prevê O(N²) versus O(N log N), não um fator fixo de tempo.</div>',
+ panel('WHAT WE MEASURED',
+ '<div class="app26-result-grid"><div><small>N = 1024 · DFT</small><b>70.96 ms</b></div><div><small>COOLEY–TUKEY</small><b>4.89 ms</b></div><div><small>NumPy FFT</small><b>0.0229 ms</b></div></div>'+
+ '<div class="app26-number"><strong>14.5 ×</strong><span>Direct DFT / Cooley–Tukey em Python, N=1024</span></div>'+
+ '<p class="app26-explain">Measured in Python: direct DFT with a NumPy matrix (including its construction), custom radix-2 FFT, and the NumPy FFT library. Implementation overheads differ.</p>'+
+ '<div class="app26-note">Runtimes depend on hardware and implementation. The theory predicts O(N²) versus O(N log N), not a fixed timing ratio.</div>',
  'app26-formulation'),
  '</div>',
- '<div class="app26-bottom">CONCLUSÃO EXPERIMENTAL: a FFT acelera a transformada; a qualidade da solução depende da resolução espacial e dos dados.</div>',
+ '<div class="app26-bottom">EXPERIMENTAL CONCLUSION: the FFT accelerates the transform; PDE accuracy depends on grid resolution and the data.</div>',
  '</div></section>'
 ].join('');
 function plotLines(svg,lines,ymin,ymax,opts={}){
@@ -156,8 +156,8 @@ function plotLines(svg,lines,ymin,ymax,opts={}){
    svg.appendChild(node('path',{d,fill:'none',stroke:line.color,'stroke-width':line.width||3,'stroke-opacity':line.opacity||1,'stroke-dasharray':line.dash||'','stroke-linejoin':'round'}));
    if(line.dots)line.dots.forEach(p=>svg.appendChild(node('circle',{cx:xf(p.x),cy:yf(p.y),r:4.1,fill:'#ebbf81',stroke:'#0d2520','stroke-width':1})));
  });
- svg.appendChild(node('text',{x:W-R,y:20,'text-anchor':'end',class:'app26-axis-label'},'posição x no anel'));
- svg.appendChild(node('text',{x:L,y:19,class:'app26-axis-label'},opts.ylabel||'temperatura u(x,t)'));
+ svg.appendChild(node('text',{x:W-R,y:20,'text-anchor':'end',class:'app26-axis-label'},'position x on the ring'));
+ svg.appendChild(node('text',{x:L,y:19,class:'app26-axis-label'},opts.ylabel||'temperature u(x,t)'));
 }
 function plotLog(svg,data,series,yrange,subtitle){
   svg.innerHTML='';const W=900,H=460,L=83,R=34,T=34,B=65,cw=W-L-R,ch=H-T-B;
@@ -189,8 +189,8 @@ window.createHeatApplicationScenes=function(){
    plotLines($(p,'#app26-problem-plot'),[
       {fn:val,color:'#9aa9a9',width:2.5,dash:'10 7'},
       {fn:x=>exact(x,t),color:'#69d9b8',width:4}
-    ],-1.6,1.6,{ylabel:'temperatura relativa'});
-   $(p,'#app26-problem-time').textContent='t = '+Number(t).toFixed(2).replace('.',',');
+    ],-1.6,1.6,{ylabel:'relative temperature'});
+   $(p,'#app26-problem-time').textContent='t = '+Number(t).toFixed(2);
  }
  const slider=$(p,'#app26-problem-slider');
  slider.addEventListener('input',()=>updateP(Number(slider.value)));updateP(1);
@@ -202,9 +202,9 @@ window.createHeatApplicationScenes=function(){
  const timeColors=['#eebc77','#b0c3cf','#6bd4b9','#60a9e9','#d4a2d6'];
  const ts=[0,.15,.5,1.5,4];
  const hotLines=ts.map((t,i)=>({ys:solve(hot,256,t).y.concat([solve(hot,256,t).y[0]]),color:timeColors[i],width:i===0?3.4:2.8}));
- plotLines($(a,'#app26-hot-chart'),hotLines,0,1.05,{h:460,ylabel:'temperatura u(x,t)'});
- plotLog($(a,'#app26-convergence-chart'),convergence,[{key:'e',color:'#6bd4b9'}],[-17,0],'erro máximo · t=0,5 · referência N=4096');
- plotLog($(a,'#app26-benchmark-chart'),bench,[{key:'d',color:'#ecb07f'},{key:'c',color:'#6bd4b9'},{key:'p',color:'#78aefa'}],[-3,2],'tempo por transformada (ms) · medido em Python');
+ plotLines($(a,'#app26-hot-chart'),hotLines,0,1.05,{h:460,ylabel:'temperature u(x,t)'});
+ plotLog($(a,'#app26-convergence-chart'),convergence,[{key:'e',color:'#6bd4b9'}],[-17,0],'maximum error · t=0.5 · reference N=4096');
+ plotLog($(a,'#app26-benchmark-chart'),bench,[{key:'d',color:'#ecb07f'},{key:'c',color:'#6bd4b9'},{key:'p',color:'#78aefa'}],[-3,2],'time per transform (ms) · measured in Python');
  return {problem:controller(p),fourier:controller(f),analysis:controller(a,3)};
 };
 })();
