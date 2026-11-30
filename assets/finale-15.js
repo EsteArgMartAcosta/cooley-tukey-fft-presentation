@@ -216,12 +216,12 @@
     }
     const initial=svg('path',{class:'fftend-initial'}),solution=svg('path',{class:'fftend-solution'});
     heatG.append(initial,solution);
-    heatG.append(svg('text',{x:979,y:420,'text-anchor':'middle'},'uₜ = uₓₓ · periodic domain'));
-    function temperature(x,t){return 2+Math.exp(-t)*Math.cos(x)+.5*Math.exp(-16*t)*Math.cos(4*x);}
+    heatG.append(svg('text',{x:979,y:420,'text-anchor':'middle'},'uₜ = 0.1uₓₓ · periodic domain'));
+    function temperature(x,t){return Math.exp(-0.1*t)*Math.sin(x)+.5*Math.exp(-0.9*t)*Math.sin(3*x);}
     function lineAt(t){
       let p='';
       for(let j=0;j<=150;j++){
-        const x=TAU*j/150,yy=hbottom-hheight*(temperature(x,t)/4);
+        const x=TAU*j/150,yy=250-70*temperature(x,t);
         p+=(j?'L':'M')+(hx0+(hx1-hx0)*j/150).toFixed(3)+' '+yy.toFixed(3)+' ';
       }
       return p;
