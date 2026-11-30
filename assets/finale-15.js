@@ -13,40 +13,40 @@
   const alpha=(x) => clamp(x,0,1);
   const limitSteps=[
     {
-      chapter:'RESULTADO PRINCIPAL',lead:'A mesma DFT, com muito menos operações.',
-      detail:'Cooley–Tukey reorganiza exatamente a transformada discreta de Fourier. O ganho assintótico decorre da reutilização de cálculos em cada etapa.',
+      chapter:'MAIN RESULT',lead:'The same DFT, with substantially less work.',
+      detail:'Cooley–Tukey computes exactly the same discrete Fourier transform by reusing intermediate results. The gain is asymptotic, not a change in the transformation.',
       formula:'<span>Θ(N²)</span> &nbsp;→&nbsp; <strong>Θ(N log₂N)</strong>',
-      hint:'A transformada é a mesma; o algoritmo é mais eficiente',focus:0,alias:false
+      hint:'Same transform · more efficient computation',focus:0,alias:false
     },
     {
-      chapter:'HIPÓTESE DO RADIX-2',lead:'A implementação radix-2 exige potências de dois.',
-      detail:'O método iterativo apresentado divide N repetidamente por dois. A família Cooley–Tukey também inclui outras fatorações para comprimentos compostos.',
-      formula:'<strong>N = 2<sup>m</sup></strong> &nbsp; para radix-2',
-      hint:'Radix-2 é uma possibilidade, não a única FFT',focus:0,alias:false
+      chapter:'RADIX-2 REQUIREMENT',lead:'This radix-2 implementation needs powers of two.',
+      detail:'The iterative radix-2 method repeatedly halves the input. More general Cooley–Tukey factorizations also handle other composite lengths.',
+      formula:'<strong>N = 2<sup>m</sup></strong> &nbsp; for radix-2',
+      hint:'Radix-2 is one FFT variant, not the entire family',focus:0,alias:false
     },
     {
-      chapter:'MODELO E CONDIÇÕES',lead:'Nossa equação do calor tem hipóteses explícitas.',
-      detail:'Estudamos uₜ = 0,1uₓₓ no anel [0,2π), com condições periódicas. No teste de validação, a condição inicial é sen(x)+0,5sen(3x), com apenas dois modos resolvidos.',
-      formula:'u(x,0) = sen(x) + 0,5 sen(3x)',
-      hint:'κ = 0,1 · dados periódicos · solução exata de referência',focus:1,alias:false
+      chapter:'MODEL ASSUMPTIONS',lead:'Our heat equation has explicit assumptions.',
+      detail:'We study uₜ = 0.1uₓₓ on the periodic interval [0,2π). The validation starts from sin(x)+0.5sin(3x), which contains only two resolved modes.',
+      formula:'u(x,0) = sin(x) + 0.5 sin(3x)',
+      hint:'κ = 0.1 · periodic data · exact reference solution',focus:1,alias:false
     },
     {
-      chapter:'LIMITE DE AMOSTRAGEM',lead:'A amostragem pode perder informação.',
-      detail:'Em N=16 pontos, sen(x) e sen(17x) geram exatamente as mesmas amostras, embora sejam funções contínuas diferentes. A FFT não pode recuperar frequências já perdidas.',
-      formula:'sen(17·2πj/16) = <strong>sen(2πj/16)</strong>',
-      hint:'Aliasing: duas funções diferentes, as mesmas amostras',focus:1,alias:true
+      chapter:'SAMPLING LIMIT',lead:'Sampling can lose information before the FFT.',
+      detail:'At N=16 sample points, sin(x) and sin(17x) produce exactly the same samples, although the continuous signals differ. The FFT cannot recover information already lost.',
+      formula:'sin(17·2πj/16) = <strong>sin(2πj/16)</strong>',
+      hint:'Aliasing: different continuous signals · identical samples',focus:1,alias:true
     },
     {
-      chapter:'PRECISÃO DA EDP',lead:'A FFT rápida não garante precisão universal.',
-      detail:'No pico de calor, a convergência depende de N e da regularidade dos dados. A evolução dos coeficientes é exata no tempo para este modelo linear, mas a discretização espacial e o arredondamento produzem erro.',
-      formula:'<strong>Velocidade da FFT</strong> ≠ precisão garantida',
-      hint:'Separar erro espacial, erro de arredondamento e custo',focus:2,alias:false
+      chapter:'PDE ACCURACY',lead:'A faster FFT does not guarantee accurate solutions.',
+      detail:'For the localized heat pulse, convergence depends on grid resolution and smoothness. Fourier coefficients evolve analytically in time for this linear model, but spatial discretization and roundoff remain.',
+      formula:'<strong>FFT speed</strong> ≠ guaranteed accuracy',
+      hint:'Separate spatial error, floating-point error and cost',focus:2,alias:false
     },
     {
-      chapter:'TEMPOS EXPERIMENTAIS',lead:'Contagem de operações não é tempo de execução.',
-      detail:'Na medição em Python para N=1024, a DFT direta levou 70,96 ms e a FFT radix-2 própria levou 4,89 ms: ganho de 14,5×. O resultado depende das implementações e do hardware.',
-      formula:'70,96 ms &nbsp;vs.&nbsp; <strong>4,89 ms</strong>',
-      hint:'Medições específicas; o teorema prevê O(N log N)',focus:3,alias:false
+      chapter:'MEASURED RUNTIME',lead:'Operation counts are not wall-clock timings.',
+      detail:'In the recorded Python run at N=1024, direct DFT took 70.96 ms and the custom radix-2 FFT took 4.89 ms, a 14.5× speedup. Results depend on implementations and hardware.',
+      formula:'70.96 ms &nbsp;vs.&nbsp; <strong>4.89 ms</strong>',
+      hint:'Experiment-specific timings · O(N log N) asymptotic cost',focus:3,alias:false
     }
   ];
   const finaleSteps=[
@@ -63,7 +63,7 @@
       detail:'Each internal level performs O(N) combination work; there are log₂N levels.',
       metric:'T(N) = 2T(N/2) + cN &nbsp;⇒&nbsp; Θ(N log₂N)',activate:3,time:0},
     {chapter:'APPLICATION TO A PDE',lead:'Fourier modes make <em>heat flow simple.</em>',
-      detail:'FFT da temperatura inicial, evolução de cada modo pelo fator exponencial e IFFT para reconstruir a solução.',
+      detail:'Apply the FFT to the initial temperature, evolve each Fourier mode by its exponential factor, and use IFFT to reconstruct the solution.',
       metric:'ûₖ(t) = e⁻⁰·¹ᵏ²ᵗ ûₖ(0)',activate:4,time:.26},
     {chapter:'WHAT NUMERICAL ANALYSIS ADDS',lead:'We verify <em>both speed and accuracy.</em>',
       detail:'A low operation count is a computational advantage; the comparison to an exact solution and mesh refinement establish accuracy for this specific example.',
@@ -75,15 +75,15 @@
   const limitMarkup = [
     '<section class="scene fftend-scene" id="fft-limitations" data-scene-title="Limitations and extensions" aria-label="Animated FFT limitations including spectral assumptions and sampling aliasing">',
     '<div class="fftend-shell"><header class="fftend-header"><div>',
-    '<div class="fftend-kicker">INTERPRETAÇÃO CRÍTICA · ANÁLISE NUMÉRICA</div>',
-    '<h2 class="fftend-heading">Rápido — <em>sob quais hipóteses?</em></h2>',
-    '<p class="fftend-subheading">Um algoritmo mais rápido não elimina os limites de amostragem, modelagem e arredondamento.</p>',
+    '<div class="fftend-kicker">CRITICAL INTERPRETATION · NUMERICAL ANALYSIS</div>',
+    '<h2 class="fftend-heading">Fast—but <em>under what conditions?</em></h2>',
+    '<p class="fftend-subheading">A faster algorithm does not eliminate sampling, modeling or floating-point limitations.</p>',
     '</div><div class="fftend-number">15 / 16</div></header>',
     '<div class="fftend-frame">',
     '<div class="fftend-panel fftend-viz">',
-    '<div class="fftend-panel-title"><span>SINAL CONTÍNUO · AMOSTRAS DISCRETAS</span><span><i class="fftend-glowdot"></i>16 AMOSTRAS</span></div>',
+    '<div class="fftend-panel-title"><span>CONTINUOUS SIGNALS · DISCRETE DATA</span><span><i class="fftend-glowdot"></i>16 SAMPLES</span></div>',
     '<div class="fftend-viz-inner"><svg class="fftend-svg" id="fftend-sampling" viewBox="0 0 980 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sampling aliases sin x and sin 17x for sixteen uniformly spaced sample points"></svg></div>',
-    '<div class="fftend-viz-caption"><span id="fftend-caption">A MESMA DFT · MENOS CÁLCULOS</span><strong id="fftend-alias-status">xⱼ = 2πj/16</strong></div>',
+    '<div class="fftend-viz-caption"><span id="fftend-caption">SAME DFT · LESS REDUNDANT WORK</span><strong id="fftend-alias-status">xⱼ = 2πj/16</strong></div>',
     '</div>',
     '<div class="fftend-panel fftend-main-copy">',
     '<div><div class="fftend-highlight-label" id="fftend-limit-key"></div>',
@@ -91,10 +91,10 @@
     '<p class="fftend-explanation" id="fftend-limit-detail"></p></div>',
     '<div class="fftend-math" id="fftend-limit-math"></div>',
     '<div class="fftend-qualifiers" aria-label="Categories of limitations">',
-    '<div class="fftend-qualifier" data-q="0"><b>01 · Escopo</b><small>Radix-2 e fatorações gerais</small></div>',
-    '<div class="fftend-qualifier" data-q="1"><b>02 · Amostragem</b><small>Periodicidade, resolução e aliasing</small></div>',
-    '<div class="fftend-qualifier" data-q="2"><b>03 · Precisão</b><small>Discretização e arredondamento</small></div>',
-    '<div class="fftend-qualifier" data-q="3"><b>04 · Desempenho</b><small>Operações versus tempo real</small></div>',
+    '<div class="fftend-qualifier" data-q="0"><b>01 · Scope</b><small>Radix-2 and other factorizations</small></div>',
+    '<div class="fftend-qualifier" data-q="1"><b>02 · Sampling</b><small>Periodicity, resolution and aliasing</small></div>',
+    '<div class="fftend-qualifier" data-q="2"><b>03 · Accuracy</b><small>Discretization and roundoff</small></div>',
+    '<div class="fftend-qualifier" data-q="3"><b>04 · Performance</b><small>Operation counts versus runtime</small></div>',
     '</div></div></div>',
     '<div class="fftend-progress"><div class="fftend-progress-text" id="fftend-limit-progress"></div>',
     '<div class="fftend-progress-n" id="fftend-limit-count"></div>',
@@ -121,7 +121,7 @@
     '<div class="fftend-final-overlays">',
     '<div class="fftend-math-chips"><span class="fftend-math-chip" id="fftend-chip-dense">O(N²)</span>',
     '<span class="fftend-math-chip" id="fftend-chip-fast">O(N log N)</span>',
-    '<span class="fftend-math-chip" id="fftend-chip-pde">uₜ = 0,1uₓₓ</span></div>',
+    '<span class="fftend-math-chip" id="fftend-chip-pde">uₜ = 0.1uₓₓ</span></div>',
     '<div class="fftend-footerline"><span id="fftend-last-time">t = 0.00</span></div>',
     '</div></div>',
     '<div class="fftend-final-copy" aria-live="polite">',
