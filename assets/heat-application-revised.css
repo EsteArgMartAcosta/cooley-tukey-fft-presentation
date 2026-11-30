@@ -1,0 +1,62 @@
+/* Slides 12-14: legible 16:9 stage with visible PDE, periodic conditions,
+   verified solution and experimental evidence; keyboard stages only on slide 14. */
+.app26-scene{--a-bg:#081d17;--a-ink:#f1f5ec;--a-muted:#b8c9bf;--a-mint:#85e7c5;--a-line:#285445;--a-serif:"STIX Two Text",Georgia,serif;position:relative;isolation:isolate;background:radial-gradient(ellipse at 10% 15%,#123a2b 0,transparent 54%),radial-gradient(ellipse at 90% 85%,#183b30 0,transparent 58%),var(--a-bg);color:var(--a-ink);overflow:hidden;font-family:"DM Sans",sans-serif}
+.app26-scene *{box-sizing:border-box}
+.app26-shell{height:100%;width:100%;display:flex;flex-direction:column;gap:clamp(11px,1.4vh,18px);padding:clamp(19px,2.2vh,29px) clamp(24px,3vw,58px) clamp(64px,8vh,88px)}
+.app26-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex:none}
+.app26-kicker{color:var(--a-mint);font-size:clamp(10px,.76vw,13px);font-weight:700;letter-spacing:.17em}
+.app26-head h2{font:400 clamp(35px,3.5vw,63px)/1.05 var(--a-serif);letter-spacing:-.038em;margin:7px 0}
+.app26-head h2 em{color:var(--a-mint);font-weight:400}
+.app26-head p{font-size:clamp(12px,1.02vw,17px);color:var(--a-muted);line-height:1.42;margin:0}
+.app26-index{border:1px solid var(--a-line);border-radius:9px;padding:10px 14px;font-size:13px;letter-spacing:.12em;color:#bbdecf;white-space:nowrap}
+.app26-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(13px,1.8vw,26px);min-height:0;flex:1}
+.app26-panel{min-width:0;min-height:0;background:rgba(4,24,17,.76);border:1px solid #34604e;border-radius:18px;padding:clamp(15px,1.55vw,27px);display:flex;flex-direction:column;gap:clamp(9px,1.3vh,14px);overflow:hidden}
+.app26-panel-title{font-weight:700;letter-spacing:.12em;color:#b3d5c5;font-size:clamp(10px,.84vw,14px);margin-bottom:1px}
+.app26-condition{padding:8px 0;border-bottom:1px solid rgba(127,188,153,.18)}
+.app26-cond-label{font-size:clamp(10px,.82vw,13px);font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#a5c7b6;margin-bottom:7px}
+.app26-math{font:400 clamp(19px,1.57vw,29px)/1.28 var(--a-serif);color:#f5f6ed;letter-spacing:-.02em}
+.app26-math b{color:#a3e6c9}
+.app26-hero-formula{font-size:clamp(24px,2.14vw,41px);color:#dff5e3}
+.app26-input-formula{font-size:clamp(21px,1.75vw,33px)}
+.app26-eq-second{margin-top:5px}
+.app26-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.app26-note{border-left:3px solid #6dddb3;background:rgba(91,180,133,.10);padding:10px 13px;border-radius:4px 8px 8px 4px;color:#c5d8cf;font-size:clamp(11px,.94vw,15px);line-height:1.48;margin-top:auto}
+.app26-plot-wrap{flex:1;min-height:0;width:100%}
+.app26-plot-wrap svg{height:100%;width:100%;display:block;overflow:visible}
+.app26-axis{font:12px "DM Sans",sans-serif;fill:#9ab8aa}
+.app26-axis-label{font:600 14px "DM Sans",sans-serif;fill:#c9e3d6}
+.app26-key{display:flex;align-items:center;gap:clamp(14px,1.55vw,29px);flex-wrap:wrap;color:#cbdacf;font-size:clamp(11px,.92vw,14px)}
+.app26-key b{margin-left:auto}
+.app26-line{display:inline-block;width:23px;height:4px;vertical-align:middle;margin-right:6px;border-radius:3px}
+.app26-grey{background:#9aa9a9}.app26-green{background:#69d9b8}
+.app26-dot{display:inline-block;width:9px;height:9px;border-radius:100%;background:#ebbf81;margin-right:6px}
+.app26-range{display:flex;gap:12px;align-items:center;color:#a7c8b5;font-size:12px}
+.app26-range input{flex:1;accent-color:#64d2b0}
+.app26-bottom{border-top:1px solid #335947;color:#b8d6c5;padding-top:8px;letter-spacing:.02em;line-height:1.35;font-size:clamp(11px,.95vw,14px)}
+.app26-highlight{background:rgba(55,137,98,.14);border:1px solid #37765b;border-radius:12px;padding:12px 15px}
+.app26-exact{font-size:clamp(23px,1.88vw,36px);line-height:1.36}
+.app26-explain{color:#c3d8ce;line-height:1.6;font-size:clamp(12px,1.04vw,17px);margin:5px 0}
+.app26-pipeline{display:flex;align-items:stretch;gap:6px}
+.app26-pipeline>div{flex:1;border:1px solid #386c52;background:rgba(34,83,60,.34);padding:10px 7px;border-radius:9px;text-align:center;min-width:0}
+.app26-pipeline small{display:block;letter-spacing:.05em;color:#9fd0b5;font-size:clamp(8px,.62vw,11px);margin-bottom:7px}
+.app26-pipeline b{font-size:clamp(12px,.95vw,15px);color:#e2f3e6}
+.app26-pipeline>i{align-self:center;color:#88dcc0;font-style:normal}
+.app26-algorithm{color:#a7ebcf;text-align:center;border:1px solid #355a48;border-radius:9px;padding:9px 4px;font-size:clamp(18px,1.44vw,28px)}
+.app26-plot-short{flex:1;max-height:34vh}
+.app26-number{display:flex;flex-direction:column;gap:5px;padding:8px 0}
+.app26-number strong{font:500 clamp(26px,2.05vw,40px)/1.2 var(--a-serif);color:#a6f1cf}
+.app26-number span{color:#b3caba;font-size:clamp(10px,.88vw,13px)}
+.app26-tabs{display:flex;gap:9px;flex:none}
+.app26-tabs button{border:1px solid #43715d;background:#103426;color:#c2dacb;padding:11px 18px;border-radius:11px;cursor:pointer;font:700 clamp(11px,.9vw,15px) "DM Sans",sans-serif;letter-spacing:.03em}
+.app26-tabs button.is-active,.app26-tabs button:focus-visible{background:#a5dfc3;color:#133627;border-color:#a5dfc3;outline:none}
+.app26-experiment{display:none;grid-template-columns:minmax(0,1.27fr) minmax(0,.83fr);gap:clamp(13px,1.8vw,26px);flex:1;min-height:0}
+.app26-experiment.is-active{display:grid}
+.app26-exp-plot{flex:1;min-height:0}
+.app26-compact-key{font-size:clamp(10px,.9vw,14px);gap:18px}
+.app26-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.app26-result-grid>div{border:1px solid #3b6a54;border-radius:10px;padding:11px 6px;background:rgba(52,103,77,.20);min-width:0}
+.app26-result-grid small{display:block;font-size:clamp(9px,.72vw,12px);color:#aac8b7;margin-bottom:7px}
+.app26-result-grid b{font-size:clamp(13px,1.15vw,21px);color:#aeeed1;white-space:nowrap}
+@media(max-width:950px){.app26-shell{padding:16px 18px 66px}.app26-head h2{font-size:35px}.app26-panel{padding:13px}.app26-math{font-size:18px}.app26-hero-formula{font-size:25px}.app26-input-formula{font-size:21px}.app26-exact{font-size:21px}.app26-pipeline small{font-size:8px}.app26-tabs button{padding:8px 11px}}
+@media(max-width:670px){.app26-shell{overflow:auto;height:100%;gap:11px}.app26-columns,.app26-experiment.is-active{display:grid;grid-template-columns:1fr;overflow:auto}.app26-panel{min-height:290px}.app26-formulation{overflow:visible}.app26-graph-panel{min-height:320px}.app26-plot-wrap{min-height:195px}.app26-head h2{font-size:31px}.app26-index{font-size:10px}.app26-tabs{flex-wrap:wrap}.app26-tabs button{flex:1}.app26-bottom{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.app26-scene *{animation:none!important;transition:none!important}}
