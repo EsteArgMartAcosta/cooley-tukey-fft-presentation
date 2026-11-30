@@ -79,7 +79,7 @@
   #heat-fourier .app26-pipeline small{font-size:9px;margin-bottom:4px}
   #heat-fourier .app26-pipeline b{font-size:12px}
   #heat-fourier .app26-algorithm{padding:5px;font-size:clamp(17px,1.5vw,24px)}
-  #heat-fourier .app26-graph-panel{display:grid;grid-template-rows:auto auto minmax(100px,1fr) auto auto auto;gap:6px}
+  #heat-fourier .app26-graph-panel{display:grid;grid-template-rows:auto auto auto minmax(90px,1fr) auto auto auto;gap:4px}
   #heat-fourier .app26-plot-short{height:100%;min-height:115px;max-height:none}
   #heat-fourier .app26-key{font-size:11px;gap:12px}
   #heat-fourier .app26-number{padding:2px 0;gap:0}
@@ -107,7 +107,7 @@
 @media (min-width: 851px) and (max-height: 820px) {
   #heat-fourier .app26-head h2,#heat-analysis .app26-head h2{font-size:clamp(32px,3vw,44px)}
   #heat-fourier .app26-shell,#heat-analysis .app26-shell{padding-top:12px;padding-bottom:55px;gap:7px}
-  #heat-fourier .app26-graph-panel{grid-template-rows:auto auto minmax(80px,1fr) auto auto auto}
+  #heat-fourier .app26-graph-panel{grid-template-rows:auto auto auto minmax(80px,1fr) auto auto auto}
   #heat-fourier .app26-plot-short{min-height:85px}
   #heat-analysis .app26-note{padding:6px 8px}
 }
